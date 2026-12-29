@@ -10,7 +10,16 @@ enum AppLocale: String, CaseIterable, Identifiable {
 
     static var systemDefault: AppLocale { Locale.current.language.languageCode?.identifier == "vi" ? .vi : .en }
 
-    @MainActor static var selected: AppLocale { Preferences.shared.language ?? systemDefault }
+    @MainActor static var selected: AppLocale { borrowed ?? Preferences.shared.language ?? systemDefault }
+
+    /// A report can have another language than the app: everything asked for within `body` comes in that one.
+    @MainActor static func speaking<Result>(_ language: AppLocale, _ body: () -> Result) -> Result {
+        borrowed = language
+        defer { borrowed = nil }
+        return body()
+    }
+
+    @MainActor private static var borrowed: AppLocale?
 
     /// For text built as a `String`: `String(localized:)` alone reads the
     /// system's language and ignores `\.locale`.

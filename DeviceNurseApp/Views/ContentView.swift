@@ -19,6 +19,8 @@ struct ContentView: View {
                         switch navigation.page {
                         case .overview: OverviewView()
                         case .group(let group): GroupView(group: group).id(group)
+                        case .report(let date): ReportView(date: date).id(date)
+                        case .history: HistoryView()
                         case .settings: SettingsView()
                         }
                     }
@@ -32,6 +34,11 @@ struct ContentView: View {
             .toolbar {
                 PlainToolbarItem(placement: .navigation) { Text(verbatim: title).font(.system(size: 15, weight: .bold)).foregroundStyle(Theme.text).padding(.leading, 6) }
                 ToolbarGap()
+                if navigation.page == .overview, walk.current == nil {
+                    ToolbarItem(placement: .primaryAction) {
+                        Button("Save Report…") { navigation.page = .report(of: nil) }
+                    }
+                }
                 ToolbarItem(placement: .primaryAction) {
                     Button { checkup.read() } label: {
                         ZStack {
@@ -58,6 +65,8 @@ struct ContentView: View {
         return switch navigation.page {
         case .overview: words("Overview")
         case .group(let group): Wording.name(group)
+        case .report: words("Report")
+        case .history: words("Earlier Checks")
         case .settings: words("Settings")
         }
     }
@@ -78,7 +87,7 @@ private struct PortableStrip: View {
 
 private struct Sidebar: View {
     @Bindable private var navigation = Navigation.shared
-    private let checkup = Checkup.shared
+    private let checkup = Checkup.shared, history = History.shared
 
     var body: some View {
         let board = checkup.board
@@ -89,6 +98,10 @@ private struct Sidebar: View {
                     row(.group(group), Wording.name(group), Wording.symbol(group), board.verdict(group))
                 }
             } header: { Text("Part by part").foregroundStyle(Theme.muted) }
+            Section {
+                row(.report(of: nil), words("Report"), "doc.text", nil)
+                if history.keepsChecks { row(.history, words("Earlier Checks"), "clock.arrow.circlepath", nil) }
+            } header: { Text("Results").foregroundStyle(Theme.muted) }
         }
         .safeAreaInset(edge: .bottom, spacing: 0) { SettingsRow(isSelected: navigation.page == .settings) { navigation.page = .settings } }
         .scrollContentBackground(.hidden)

@@ -10,4 +10,20 @@ enum Installation {
     static func isPortable(_ path: String, home: String) -> Bool {
         !["/Applications/", home + "/Applications/"].contains { path.hasPrefix($0) }
     }
+
+    /// The settings as an installed copy may have left them.
+    @MainActor private static let settingsBefore = UserDefaults.standard.persistentDomain(forName: domain) ?? [:]
+    private static let domain = Bundle.main.bundleIdentifier ?? ""
+
+    @MainActor static func remember() { _ = settingsBefore }
+
+    /// A save panel makes macOS write the last folder into the settings of the app, even when it was cancelled.
+    /// What then remains is an empty file: macOS writes it some seconds after the app has quit.
+    @MainActor static func forget() {
+        guard isPortable else { return }
+        let now = UserDefaults.standard.persistentDomain(forName: domain) ?? [:]
+        for key in now.keys where !(now[key] as AnyObject).isEqual(settingsBefore[key]) {
+            UserDefaults.standard.set(settingsBefore[key], forKey: key)
+        }
+    }
 }

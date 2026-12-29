@@ -16,11 +16,24 @@ enum Rehearsal {
         if let look = value("look").flatMap(Preferences.Appearance.init) { Preferences.shared.appearance = look }
         if let language = value("language").flatMap(AppLocale.init) { Preferences.shared.language = language }
         if let purpose = value("purpose").flatMap(Purpose.init) { Preferences.shared.purpose = purpose }
-        if value("page") == "settings" { Navigation.shared.page = .settings }
+        switch value("page") {
+        case "settings": Navigation.shared.page = .settings
+        case "report": Navigation.shared.page = .report(of: nil)
+        case "history": Navigation.shared.page = .history
+        default: break
+        }
         if let group = value("page").flatMap(CheckGroup.init) { Navigation.shared.page = .group(group) }
         if let tests = value("test") { HandsOn.shared.start(tests.split(separator: ",").compactMap { CheckID(rawValue: String($0)) }) }
         if let line = value("open").flatMap(CheckID.init) { Navigation.shared.open = [line] }
         Navigation.shared.sheet = value("sheet").flatMap(Navigation.Sheet.init)
+    }
+
+    /// Earlier checks of the invented Mac, a third and two thirds of a year ago.
+    static var history: [CheckRecord]? {
+        guard value("history") != nil else { return nil }
+        return [("good", 120.0), ("used", 243)].map { kind, days in
+            CheckRecord(date: .now - days * 86_400, appVersion: "1.0", purpose: .owning, lines: sample(kind).values.flatMap(\.self)).masked()
+        }
     }
 
     static func arrange(_ window: NSWindow) {

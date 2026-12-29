@@ -4,6 +4,7 @@ import AppKit
 final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationWillFinishLaunching(_ notification: Notification) {
         NSWindow.allowsAutomaticWindowTabbing = false
+        Installation.remember()
         #if DEBUG
         Rehearsal.prepare()
         #endif
@@ -15,6 +16,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // macOS remembers a window that was closed before quitting, and would open the app without any.
         DispatchQueue.main.async { if WindowPresenter.window?.isVisible != true { WindowPresenter.show() } }
     }
+
+    func applicationWillTerminate(_ notification: Notification) { Installation.forget() }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
 }

@@ -1,11 +1,17 @@
 import DeviceNurseCore
+import Foundation
 import Observation
 
 /// What the window shows.
 @MainActor
 @Observable
 final class Navigation {
-    enum Page: Hashable { case overview, group(CheckGroup), settings }
+    enum Page: Hashable {
+        case overview, group(CheckGroup), settings
+        /// Of an earlier check, or of this one without a date.
+        case report(of: Date?)
+        case history
+    }
     enum Sheet: String, Identifiable { case seller, certainty; var id: Self { self } }
 
     static let shared = Navigation()

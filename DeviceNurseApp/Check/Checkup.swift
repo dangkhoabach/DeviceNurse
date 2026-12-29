@@ -1,5 +1,6 @@
 import DeviceNurseCore
 import DeviceNurseReaders
+import Foundation
 import Observation
 
 /// The check of this Mac: what has been read so far, and what it means to the person who asks.
@@ -9,7 +10,9 @@ final class Checkup {
     static let shared = Checkup()
 
     private(set) var isReading = false
-    /// How long the last complete reading took.
+    /// When the last complete reading was done.
+    private(set) var date: Date?
+    /// How long it took.
     private(set) var duration: Duration?
     private(set) var groups: [CheckGroup: [Line]] = [:]
     /// What somebody found out by hand, under the test it belongs to. Reading again does not undo it.
@@ -19,11 +22,21 @@ final class Checkup {
         Board(Self.merge(groups, answers), purpose: Preferences.shared.purpose)
     }
 
+    /// The check as it is written down. Not there before everything was read.
+    var record: CheckRecord? {
+        guard let date, !isReading else { return nil }
+        let lines = Self.merge(groups, answers)
+        return CheckRecord(date: date, appVersion: Bundle.main.version, purpose: Preferences.shared.purpose, lines: CheckGroup.allCases.flatMap { lines[$0] ?? [] })
+    }
+
     static func merge(_ groups: [CheckGroup: [Line]], _ answers: [CheckID: [Line]]) -> [CheckGroup: [Line]] {
         groups.mapValues { $0.flatMap { answers[$0.id] ?? [$0] } }
     }
 
-    func keep(_ lines: [Line], for test: CheckID) { answers[test] = lines }
+    func keep(_ lines: [Line], for test: CheckID) {
+        answers[test] = lines
+        record.map(History.shared.keep)
+    }
 
     /// Reads everything. What was read before stays until its new reading is there.
     func read() {
@@ -34,6 +47,7 @@ final class Checkup {
             groups = sample
             isReading = sample.count < CheckGroup.allCases.count
             duration = .milliseconds(400)
+            date = .now
             return
         }
         #endif
@@ -41,7 +55,9 @@ final class Checkup {
             let start = ContinuousClock.now
             for await (group, lines) in Scan.run() { groups[group] = lines }
             duration = .now - start
+            date = .now
             isReading = false
+            record.map(History.shared.keep)
         }
     }
 }

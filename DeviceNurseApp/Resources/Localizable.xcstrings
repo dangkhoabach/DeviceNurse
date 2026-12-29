@@ -99,6 +99,34 @@
         }
       }
     },
+    "%lld checks were done only once and can’t be compared." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld check was done only once and can’t be compared."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld checks were done only once and can’t be compared."
+                }
+              }
+            }
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld phép kiểm chỉ làm ở một lần nên không so được."
+          }
+        }
+      }
+    },
     "%lld cycles" : {
       "localizations" : {
         "en" : {
@@ -235,6 +263,34 @@
         }
       }
     },
+    "%lld things got worse" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld thing got worse"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld things got worse"
+                }
+              }
+            }
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld chỗ đã xấu đi"
+          }
+        }
+      }
+    },
     "%lld things to try" : {
       "localizations" : {
         "en" : {
@@ -341,6 +397,16 @@
         }
       }
     },
+    "A few lines of plain text for a message." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vài dòng chữ để dán vào tin nhắn."
+          }
+        }
+      }
+    },
     "A key goes out as soon as it answers. Use the mouse or the trackpad for the buttons below: here all keys belong to the test." : {
       "localizations" : {
         "vi" : {
@@ -401,6 +467,16 @@
         }
       }
     },
+    "A person" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Người kiểm"
+          }
+        }
+      }
+    },
     "A picture that is bright and moves." : {
       "localizations" : {
         "vi" : {
@@ -447,6 +523,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Có một bộ thu phát không trả lời"
+          }
+        }
+      }
+    },
+    "A report to keep or to pass on" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Báo cáo để giữ lại hoặc gửi đi"
           }
         }
       }
@@ -759,6 +845,16 @@
         }
       }
     },
+    "Back to Earlier Checks" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Về các lần kiểm trước"
+          }
+        }
+      }
+    },
     "Battery" : {
       "localizations" : {
         "vi" : {
@@ -959,12 +1055,32 @@
         }
       }
     },
+    "Check" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phép kiểm"
+          }
+        }
+      }
+    },
     "check the Touch ID sensor" : {
       "localizations" : {
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "kiểm cảm biến Touch ID"
+          }
+        }
+      }
+    },
+    "Checked on %@" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã kiểm %@"
           }
         }
       }
@@ -1055,6 +1171,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kết nối"
+          }
+        }
+      }
+    },
+    "Copied" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã chép"
+          }
+        }
+      }
+    },
+    "Copy Summary" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chép tóm tắt"
           }
         }
       }
@@ -1269,6 +1405,16 @@
         }
       }
     },
+    "Earlier Checks" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Các lần kiểm trước"
+          }
+        }
+      }
+    },
     "Efficiency cores" : {
       "localizations" : {
         "vi" : {
@@ -1315,6 +1461,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Độ đồng đều"
+          }
+        }
+      }
+    },
+    "Every Check" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mọi lần kiểm"
+          }
+        }
+      }
+    },
+    "Every check is kept here. After the next one you can see what has changed." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mỗi lần kiểm đều được lưu ở đây. Sau lần tới bạn sẽ thấy có gì thay đổi."
           }
         }
       }
@@ -1415,6 +1581,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tổng lượng đã đọc từ khi ổ còn mới. Đọc không làm mòn ổ."
+          }
+        }
+      }
+    },
+    "Everything that was looked at" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tất cả những gì đã kiểm"
           }
         }
       }
@@ -1559,6 +1735,16 @@
         }
       }
     },
+    "Found" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kết quả"
+          }
+        }
+      }
+    },
     "Free" : {
       "localizations" : {
         "vi" : {
@@ -1575,6 +1761,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chỗ còn trống cho tập tin mới."
+          }
+        }
+      }
+    },
+    "From" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Từ"
           }
         }
       }
@@ -2277,6 +2473,16 @@
         }
       }
     },
+    "Language of the report" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ngôn ngữ của báo cáo"
+          }
+        }
+      }
+    },
     "Left" : {
       "localizations" : {
         "vi" : {
@@ -2519,6 +2725,16 @@
         }
       }
     },
+    "Mac" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy Mac"
+          }
+        }
+      }
+    },
     "macOS" : {
       "localizations" : {
         "vi" : {
@@ -2669,6 +2885,16 @@
         }
       }
     },
+    "Made with DeviceNurse %@, a free and open app" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tạo bằng DeviceNurse %@, app miễn phí mã nguồn mở"
+          }
+        }
+      }
+    },
     "Make the screen darker, then brighter. The Mac watches the value; you look whether the screen follows without a flicker." : {
       "localizations" : {
         "vi" : {
@@ -2795,6 +3021,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Đưa nắp máy tới lui"
+          }
+        }
+      }
+    },
+    "Move to the Trash" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chuyển vào thùng rác"
           }
         }
       }
@@ -3029,6 +3265,16 @@
         }
       }
     },
+    "Not in order" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chỗ chưa ổn"
+          }
+        }
+      }
+    },
     "Not in order: %@." : {
       "localizations" : {
         "vi" : {
@@ -3089,6 +3335,26 @@
         }
       }
     },
+    "Nothing has changed" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không có gì thay đổi"
+          }
+        }
+      }
+    },
+    "Nothing is sent anywhere. It goes only where you put it." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không có gì được gửi đi. Báo cáo chỉ nằm ở nơi bạn lưu."
+          }
+        }
+      }
+    },
     "Nothing is wrong with that: not every model has it. Skip this step." : {
       "localizations" : {
         "vi" : {
@@ -3125,6 +3391,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chưa thu gì"
+          }
+        }
+      }
+    },
+    "Nothing to compare yet" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chưa có gì để so"
           }
         }
       }
@@ -3355,6 +3631,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tổng quan"
+          }
+        }
+      }
+    },
+    "Page %@ of %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Page %1$@ of %2$@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trang %@ trên %@"
           }
         }
       }
@@ -3609,6 +3901,16 @@
         }
       }
     },
+    "Read by the Mac itself and marked by the person who did the check. This is not a certificate: before you buy, do the check yourself." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do máy tự đọc và người kiểm tự đánh dấu. Đây không phải giấy chứng nhận: trước khi mua, hãy tự kiểm lại."
+          }
+        }
+      }
+    },
     "read in %@" : {
       "localizations" : {
         "vi" : {
@@ -3689,12 +3991,32 @@
         }
       }
     },
+    "Report" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Báo cáo"
+          }
+        }
+      }
+    },
     "Resolution" : {
       "localizations" : {
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Độ phân giải"
+          }
+        }
+      }
+    },
+    "Results" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kết quả"
           }
         }
       }
@@ -3735,6 +4057,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Đang chạy mà không cài đặt: không lưu gì trên máy này."
+          }
+        }
+      }
+    },
+    "Save as Markdown…" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lưu dạng Markdown…"
+          }
+        }
+      }
+    },
+    "Save PDF…" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lưu PDF…"
+          }
+        }
+      }
+    },
+    "Save Report…" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lưu báo cáo…"
           }
         }
       }
@@ -3885,6 +4237,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kiểu bàn phím"
+          }
+        }
+      }
+    },
+    "Share…" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chia sẻ…"
           }
         }
       }
@@ -4045,6 +4407,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Âm thanh, camera"
+          }
+        }
+      }
+    },
+    "Source" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nguồn"
           }
         }
       }
@@ -4319,6 +4691,16 @@
         }
       }
     },
+    "The check of %@" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lần kiểm ngày %@"
+          }
+        }
+      }
+    },
     "The cores for heavy work." : {
       "localizations" : {
         "vi" : {
@@ -4445,6 +4827,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Các dòng dưới đây cho biết thiếu gì và vì sao."
+          }
+        }
+      }
+    },
+    "The Mac" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy tự đọc"
           }
         }
       }
@@ -4809,6 +5201,16 @@
         }
       }
     },
+    "These are two different Macs" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đây là hai máy Mac khác nhau"
+          }
+        }
+      }
+    },
     "These settings last until you quit: DeviceNurse is not installed on this Mac. To keep them, move it to the Applications folder." : {
       "localizations" : {
         "vi" : {
@@ -4863,6 +5265,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mất khoảng %lld phút. Bỏ qua bài nào cũng được."
+          }
+        }
+      }
+    },
+    "Things changed, and nothing got worse" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có thay đổi, nhưng không có gì xấu đi"
           }
         }
       }
@@ -5103,6 +5515,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Số lần mất điện đột ngột"
+          }
+        }
+      }
+    },
+    "To" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đến"
           }
         }
       }
@@ -5377,6 +5799,16 @@
         }
       }
     },
+    "What changes every minute, such as the charge or the temperature, is left out." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Những gì đổi từng phút, như mức sạc hay nhiệt độ, không được tính."
+          }
+        }
+      }
+    },
     "What counts" : {
       "localizations" : {
         "vi" : {
@@ -5547,6 +5979,16 @@
         }
       }
     },
+    "Whole serial number" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ghi đủ số sê-ri"
+          }
+        }
+      }
+    },
     "Wi-Fi" : {
       "localizations" : {
         "vi" : {
@@ -5617,6 +6059,16 @@
         }
       }
     },
+    "Without it the report shows only the last four characters, and can be posted in public." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nếu không chọn, báo cáo chỉ ghi bốn ký tự cuối và đăng công khai được."
+          }
+        }
+      }
+    },
     "Without it the screen no longer adapts to the room. It sits in the screen, so a new screen can be the reason." : {
       "localizations" : {
         "vi" : {
@@ -5643,6 +6095,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Không tính hàng phím trên cùng, vì macOS có thể giữ các phím đó."
+          }
+        }
+      }
+    },
+    "Worked out" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tính ra"
           }
         }
       }

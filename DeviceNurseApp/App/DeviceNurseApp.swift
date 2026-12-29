@@ -20,7 +20,9 @@ struct DeviceNurseApp: App {
             CommandGroup(replacing: .appSettings) {
                 Button(words("Settings…")) { WindowPresenter.show(); navigation.page = .settings }.keyboardShortcut(",")
             }
-            CommandGroup(replacing: .newItem) {}
+            CommandGroup(replacing: .newItem) {
+                Button(words("Save Report…")) { WindowPresenter.show(); navigation.page = .report(of: nil) }.keyboardShortcut("s")
+            }
             CommandGroup(before: .toolbar) {
                 Button(words("Read Again")) { checkup.read() }.keyboardShortcut("r").disabled(checkup.isReading)
                 Divider()
@@ -30,6 +32,7 @@ struct DeviceNurseApp: App {
                 ForEach(Array(Navigation.groups.enumerated()), id: \.element) { index, group in
                     Button(Wording.name(group)) { navigation.page = .group(group) }.keyboardShortcut(KeyEquivalent(Character("\((index + 2) % 10)")))
                 }
+                if History.shared.keepsChecks { Button(words("Earlier Checks")) { navigation.page = .history } }
             }
         }
     }
