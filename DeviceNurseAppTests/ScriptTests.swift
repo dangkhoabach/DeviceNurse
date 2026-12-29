@@ -118,6 +118,17 @@ import Testing
         ])
     }
 
+    /// Somebody threw the reports away: the note macOS keeps about the last panic still tells of it, until it is there twice.
+    @Test func aPanicWhoseReportIsGoneStillCounts() throws {
+        var stage = Stage(), readings = Self.free
+        readings[.panics] = .number(1)
+        let name = "panic-full-\(Date.now.addingTimeInterval(-86_400 * 2).formatted(Date.VerbatimFormatStyle(format: "\(year: .defaultDigits)-\(month: .twoDigits)-\(day: .twoDigits)-\(hour: .twoDigits(clock: .twentyFourHour, hourCycle: .zeroBased))\(minute: .twoDigits)\(second: .twoDigits)", timeZone: .current, calendar: Calendar(identifier: .gregorian)))).0002.panic"
+        stage.lastPanic = name
+        try compare(try script(stage), readings)
+        stage.reports = [("Retired/" + name, "210", -86_400 * 2)]
+        try compare(try script(stage), readings)
+    }
+
     /// A tool that never answers, one that says something new, files that are not there: none of it is good, and none of it is zero.
     @Test func whatCannotBeReadIsSaidToBeUnread() throws {
         var stage = Stage()
@@ -177,6 +188,8 @@ private struct Stage {
     var condition = "Good", smart = "Verified"
     /// The name of a report, its kind, and how many seconds ago it was written.
     var reports: [(name: String, kind: String, ago: Double)]? = []
+    /// The report the note of macOS about the last panic names.
+    var lastPanic: String?
     var isIntel = false, isLaptop = false, isRecovery = false
 
     /// The script as it is, with the places it looks at moved into a folder of its own.
@@ -227,6 +240,7 @@ private struct Stage {
         if let findMy { _ = try plist(["FMMEnabled": findMy], "findmy.plist") }
         if let reports {
             try FileManager.default.createDirectory(at: logs.appending(path: "Retired"), withIntermediateDirectories: true)
+            if let lastPanic { try #"{"log_path":"\/Library\/Logs\/DiagnosticReports\/\#(lastPanic)","panic_string":"panic(cpu 0)"}"#.write(to: logs.appending(path: ".contents.panic"), atomically: true, encoding: .utf8) }
             for report in reports {
                 // Written in another zone than that of this Mac.
                 let format = Date.VerbatimFormatStyle(format: "\(year: .defaultDigits)-\(month: .twoDigits)-\(day: .twoDigits) \(hour: .twoDigits(clock: .twentyFourHour, hourCycle: .zeroBased)):\(minute: .twoDigits):\(second: .twoDigits).00 -0330",

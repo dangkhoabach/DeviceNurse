@@ -260,8 +260,10 @@ count_incidents() {
   for file in "$logs"/*.* "$logs"/Retired/*.*; do
     case $file in *.core_analytics) ;; *) [ -f "$file" ] && [ -r "$file" ] && files+=("$file") ;; esac
   done
-  [ ${#files[@]} -eq 0 ] && { echo 0 0; return; }
-  LC_ALL=C awk -v now="$(date +%s)" -v days=$incidentDays -v zone="$(date +%z)" '
+  # macOS keeps a note about the last panic, also when its report was thrown away.
+  local gone; gone=$(LC_ALL=C sed -n 's/.*"log_path" *: *"[^"]*\/\([^"\/]*\.panic\)".*/\1/p' "$logs/.contents.panic" 2>/dev/null | head -1)
+  [ -e "$logs/$gone" ] || [ -e "$logs/Retired/$gone" ] && gone=
+  LC_ALL=C awk -v gone="$gone" -v now="$(date +%s)" -v days=$incidentDays -v zone="$(date +%z)" '
     # Seconds since 1970 of "2026-12-26 22:20:22", in a zone such as +0700
     function moment(text, zone,   part, y, m) {
       split(text, part, /[^0-9]+/); y = part[1]; m = part[2]
@@ -269,16 +271,20 @@ count_incidents() {
       return (365 * y + int(y / 4) - int(y / 100) + int(y / 400) + int((153 * (m - 3) + 2) / 5) + part[3] - 719469) * 86400 \
         + part[4] * 3600 + part[5] * 60 + part[6] - (substr(zone, 1, 1) == "-" ? -1 : 1) * (substr(zone, 2, 2) * 3600 + substr(zone, 4, 2) * 60)
     }
+    # The moment in a name such as "Kernel_2026-12-26-222022_MacBook.panic"
+    function named(text) {
+      if (!match(text, /20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]-[0-9][0-9][0-9][0-9][0-9][0-9]/)) return 0
+      text = substr(text, RSTART, RLENGTH)
+      return moment(substr(text, 1, 13) "-" substr(text, 14, 2) "-" substr(text, 16, 2), zone)
+    }
+    BEGIN { if (named(gone)) panics[++p] = named(gone) }
     FNR == 1 {
       kind = match($0, /"bug_type" *: *"[0-9]+"/) ? substr($0, RSTART, RLENGTH) : FILENAME ~ /\.panic$/ ? "210" : ""
       if (kind !~ /210|115/) nextfile
       if (match($0, /"timestamp" *: *"[^"]+"/)) {
         text = substr($0, RSTART, RLENGTH - 1); sub(/.*"/, "", text)
         at = moment(substr(text, 1, 19), substr(text, length(text) - 4))
-      } else if (match(FILENAME, /20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]-[0-9][0-9][0-9][0-9][0-9][0-9]/)) {
-        text = substr(FILENAME, RSTART, RLENGTH)
-        at = moment(substr(text, 1, 13) "-" substr(text, 14, 2) "-" substr(text, 16, 2), zone)
-      } else nextfile
+      } else if (!(at = named(FILENAME))) nextfile
       if (kind ~ /210/) panics[++p] = at; else restarts[++r] = at
       nextfile
     }
@@ -291,7 +297,7 @@ count_incidents() {
         restarted += alone
       }
       print stopped + 0, restarted + 0
-    }' "${files[@]}"
+    }' /dev/null "${files[@]}"
 }
 
 incidents() {

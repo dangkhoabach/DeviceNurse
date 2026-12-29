@@ -46,6 +46,18 @@ struct IncidentTests {
     private func incident(_ data: Data, _ name: String) -> Incident? { Incident(head: data.prefix(Incident.headLength), file: URL(filePath: "/reports/\(name)")) }
     private func moment(_ text: String) throws -> Date { try Date(text, strategy: .iso8601) }
 
+    /// What macOS keeps of the last panic after its report is gone.
+    static let note = Data(#"{"files_to_attach":["\/Library\/Logs\/DiagnosticReports\/panic-full-2026-03-04-222022.0002.panic"],"log_path":"\/Library\/Logs\/DiagnosticReports\/panic-full-2026-03-04-222022.0002.panic","panic_string":"panic(cpu 0 caller 0x1): \"AMCC0 error\" @AppleH15PlatformErrorHandler.cpp:3374\nDebugger message: panic\n"}"#.utf8)
+
+    @Test func theNoteAboutAPanicCounts() throws {
+        #expect(Incident.panicFile(named: String(decoding: Self.note, as: UTF8.self)) == "panic-full-2026-03-04-222022.0002.panic")
+        let panic = try #require(incident(Self.note, Incident.panicNote))
+        #expect(panic.kind == .panic && panic.date == Incident.date(inName: "2026-03-04-222022"))
+        let details = try #require(IncidentDetails(.panic, Self.note))
+        #expect(details.cause == .hardware && details.excerpt == "panic(cpu 0 caller 0x1): \"AMCC0 error\" @AppleH15PlatformErrorHandler.cpp:3374")
+        #expect(incident(Data("{}".utf8), Incident.panicNote) == nil)
+    }
+
     @Test func everyKindIsKnown() throws {
         let panic = try #require(incident(Self.panic(), "panic-full-2026-03-04-222022.0002.panic"))
         #expect(panic.kind == .panic && panic.app == nil)

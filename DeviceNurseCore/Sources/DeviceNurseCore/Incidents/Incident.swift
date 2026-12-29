@@ -27,10 +27,24 @@ public struct Incident: Sendable, Equatable, Identifiable {
     /// How much of a file is enough to know what it is about. A panic takes three megabytes.
     public static let headLength = 4_096
 
+    /// Beside its reports macOS keeps a small note about the last panic. The note stays when the
+    /// report itself was thrown away, by macOS, by an app that cleans up, or by somebody who wants to sell the Mac.
+    public static let panicNote = ".contents.panic"
+
+    /// The name of the report that note was written for.
+    public static func panicFile(named note: String) -> String? {
+        note.firstMatch(of: /"log_path" *: *"[^"]*?([^"\/]+\.panic)"/).map { String($0.output.1) }
+    }
+
     /// `nil` for the many reports that are no incident: heavy use of the processor, the drive or
     /// the memory, and the statistics macOS gathers for Apple.
     public init?(head: Data, file: URL) {
         let text = String(decoding: head, as: UTF8.self), name = file.lastPathComponent, type = file.pathExtension
+        if name == Self.panicNote {
+            guard let date = Self.panicFile(named: text).flatMap(Self.date(inName:)) else { return nil }
+            self.init(kind: .panic, date: date, app: nil, file: file)
+            return
+        }
         guard !name.hasPrefix(".") else { return nil }
         let first = text.prefix { !$0.isNewline }
         let header = (try? JSONSerialization.jsonObject(with: Data(first.utf8))) as? [String: Any] ?? [:]

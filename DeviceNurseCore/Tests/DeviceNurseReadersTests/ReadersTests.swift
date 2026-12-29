@@ -155,6 +155,18 @@ struct IncidentsReaderTests {
         #expect(time < .milliseconds(150))
     }
 
+    /// Throwing the report of a panic away does not make it undone, and it does not count twice while the report is there.
+    @Test func aPanicWhoseReportIsGoneStillCounts() throws {
+        try withFolder { folder in
+            let name = "panic-full-2026-03-04-222022.0002.panic", nothing = folder.appending(path: "nothing")
+            try Data("{\"log_path\":\"\\/Library\\/Logs\\/DiagnosticReports\\/\(name)\",\"panic_string\":\"panic(cpu 0)\"}".utf8).write(to: folder.appending(path: Incident.panicNote))
+            #expect(IncidentsReader.read(system: folder, own: nothing).incidents.map(\.kind) == [.panic])
+            let report = folder.appending(path: "Retired/" + name)
+            try Data("{\"bug_type\":\"210\",\"timestamp\":\"2026-03-04 22:20:22.00 +0700\"}\n{}".utf8).write(to: report)
+            #expect(IncidentsReader.read(system: folder, own: nothing).incidents.map(\.file.lastPathComponent) == [name])
+        }
+    }
+
     @Test func aFolderNobodyMayReadIsNotAnEmptyOne() throws {
         try withFolder { folder in
             #expect(IncidentsReader.read(system: folder, own: folder) == IncidentLog([], start: nil))

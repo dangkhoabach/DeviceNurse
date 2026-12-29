@@ -17,6 +17,8 @@ public enum IncidentsReader {
                 files += (try? list(folder.appending(path: "Retired"))) ?? []
             } catch { if folder == system { failure = ReadFailure(error) } }
         }
+        let note = system.appending(path: Incident.panicNote)
+        if let name = head(of: note).flatMap({ Incident.panicFile(named: String(decoding: $0, as: UTF8.self)) }), !files.contains(where: { $0.lastPathComponent == name }) { files.append(note) }
         let paths = files
         // One file at a time for each core, so no more than a few are open at once.
         let found = Collected()

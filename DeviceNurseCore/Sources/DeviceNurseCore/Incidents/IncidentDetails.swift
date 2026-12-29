@@ -33,7 +33,7 @@ public struct IncidentDetails: Sendable, Equatable {
         switch kind {
         case .panic:
             // A panic of macOS on a Mac with a T2 chip is written down by that chip, under another name.
-            let text = Self.string("macOSPanicString", in: data) ?? Self.string("panicString", in: data) ?? String(decoding: data, as: UTF8.self)
+            let text = Self.string("macOSPanicString", in: data) ?? Self.string("panicString", in: data) ?? Self.string("panic_string", in: data) ?? String(decoding: data, as: UTF8.self)
             guard let start = text.range(of: "panic(")?.lowerBound else { return nil }
             let panic = text[start...], first = panic.prefix { !$0.isNewline }
             let extensions = Self.extensions(in: panic)
