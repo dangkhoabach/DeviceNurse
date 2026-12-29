@@ -57,6 +57,8 @@ public enum LoadEnding: String, Sendable, Codable, CaseIterable {
     case finished, stopped, tooHot, batteryLow
     /// An answer that is known in advance came out wrong.
     case processorFault, graphicsFault
+    /// macOS gave the work of the graphics back unfinished. That says nothing about their answers.
+    case graphicsStopped
     /// The Mac went off in the middle. Nobody but the person in front of it can tell.
     case switchedOff
 }

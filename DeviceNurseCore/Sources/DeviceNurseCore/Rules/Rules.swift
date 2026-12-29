@@ -38,7 +38,7 @@ public struct Rules: Sendable {
     /// Whether a line can be good or bad at all, or is only there to be known.
     public static func isJudged(_ id: CheckID) -> Bool {
         switch id {
-        case .activationLock, .mdmEnrollment, .automatedEnrollment, .blockedAppleServers, .managedProfiles, .otherProfiles,
+        case .activationLock, .mdmEnrollment, .blockedAppleServers, .managedProfiles, .otherProfiles,
              .systemIntegrity, .secureBoot, .signedSystemVolume,
              .batteryCapacity, .batteryCycles, .batteryCondition,
              .driveSMART, .driveWear, .driveWarnings, .driveMediaErrors,
@@ -51,7 +51,7 @@ public struct Rules: Sendable {
     }
 
     /// These can raise a suspicion and never clear one, so they are never called good.
-    static func onlyRaisesSuspicion(_ id: CheckID) -> Bool { [.enrollmentTraces, .findMy, .virtualMachine, .loadEnding].contains(id) }
+    static func onlyRaisesSuspicion(_ id: CheckID) -> Bool { [.automatedEnrollment, .enrollmentTraces, .findMy, .virtualMachine, .loadEnding].contains(id) }
 
     private func judge(_ id: CheckID, _ value: Value, among lines: [Line]) -> Judgement {
         switch (id, value) {
@@ -59,8 +59,11 @@ public struct Rules: Sendable {
         // stop. The same goes for the management of an employer or a school.
         case (.activationLock, .flag(let on)):
             return purpose == .buying ? Judgement(on ? .problem : .good) : Judgement(on ? .good : nil)
-        case (.mdmEnrollment, .flag(let on)), (.automatedEnrollment, .flag(let on)):
+        case (.mdmEnrollment, .flag(let on)):
             return Judgement(on ? (purpose == .buying ? .problem : .worthALook) : .good)
+        // This Mac only knows what it was told when it was set up. Apple can have it on record all the same.
+        case (.automatedEnrollment, .flag(let on)):
+            return Judgement(on ? (purpose == .buying ? .problem : .worthALook) : nil)
         case (.managedProfiles, .number(let count)):
             return Judgement(count > 0 ? (purpose == .buying ? .problem : .worthALook) : .good, limit: 0)
         case (.enrollmentTraces, .number(let count)):
@@ -116,7 +119,11 @@ public struct Rules: Sendable {
             return Judgement(isRight ? .good : .problem)
         // A wrong answer is judged where it was given.
         case (.loadEnding, .text(let ending)):
-            return Judgement(ending == LoadEnding.switchedOff.rawValue ? .problem : ending == LoadEnding.tooHot.rawValue ? .worthALook : nil)
+            return switch LoadEnding(rawValue: ending) {
+            case .switchedOff: Judgement(.problem)
+            case .tooHot, .graphicsStopped: Judgement(.worthALook)
+            default: Judgement(nil)
+            }
         case (_, .flag(let isFine)) where id.isHandsOn:
             return Judgement(isFine ? .good : .problem)
 

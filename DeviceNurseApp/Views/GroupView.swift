@@ -142,10 +142,16 @@ private struct LineRow: View {
                     .frame(width: 84, height: 30).padding(.trailing, 16)
                 }
             }
-            if isOpen { details }
+            if isOpen {
+                details
+                if asksApple { Button("How to Be Sure…") { Navigation.shared.sheet = .certainty }.sideButton().padding(.leading, 48).padding(.bottom, 15) }
+            }
         }
         .background(isOpen ? Theme.selection.opacity(0.45) : .clear, in: Rectangle())
     }
+
+    /// "No sign" is not an answer to stop at: there is a way to get one.
+    private var asksApple: Bool { line.id == .automatedEnrollment && line.reading.flag != true && board.purpose == .buying }
 
     private var isMissing: Bool { if case .value = line.reading { false } else { true } }
 
@@ -155,7 +161,7 @@ private struct LineRow: View {
             if let yardstick = Wording.yardstick(line.id, board) { detail(words("What it is held against"), Text(verbatim: yardstick)) }
             detail(words("Where it was read"), line.id.origin.map { Text(verbatim: $0).font(.system(size: 11.5, design: .monospaced)) } ?? Text("By the eyes of whoever does the check"))
         }
-        .padding(.leading, 48).padding(.trailing, 18).padding(.bottom, 15)
+        .padding(.leading, 48).padding(.trailing, 18).padding(.bottom, asksApple ? 10 : 15)
         .textSelection(.enabled)
     }
 

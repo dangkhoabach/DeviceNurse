@@ -123,7 +123,7 @@ extension Wording {
         case .untested, nil:
             // Before the first test and in the middle of them are two different things to say.
             return lines.contains { if case .value = $0.reading { true } else { false } }
-                ? Headline(title: words("Good so far, but not finished"), advice: words("Not tested: \(names(.untested))."))
+                ? Headline(title: words("Good so far, but not finished"), advice: words("Still unknown: \(names(.untested))."))
                 : Headline(title: words("Nobody has tried this yet"), advice: words("A Mac can’t judge these parts alone. Every test takes less than two minutes, and you can skip any of them."))
         }
     }

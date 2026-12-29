@@ -729,12 +729,12 @@
         }
       }
     },
-    "A sound Mac works until the test is over. One that goes off or gets too hot has a fault: cooling, battery, power or main board." : {
+    "A sound Mac works until the test is over. When it goes off or gets too hot, the cooling, the battery, the power or the main board can be the reason." : {
       "localizations" : {
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Máy khoẻ thì chạy được tới hết bài. Máy tự tắt hoặc quá nóng là có lỗi ở tản nhiệt, pin, nguồn hoặc bo mạch chính."
+            "value" : "Máy khoẻ thì chạy được tới hết bài. Máy tự tắt hoặc quá nóng thì có thể do tản nhiệt, pin, nguồn hoặc bo mạch chính."
           }
         }
       }
@@ -2765,12 +2765,12 @@
         }
       }
     },
-    "It must not go off, and not get too hot to go on." : {
+    "It must not go off, get too hot to go on, or lose its graphics." : {
       "localizations" : {
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Không được tự tắt, không được nóng tới mức phải dừng."
+            "value" : "Không được tự tắt, không được nóng tới mức phải dừng, phần đồ hoạ không được ngừng chạy."
           }
         }
       }
@@ -3809,6 +3809,16 @@
         }
       }
     },
+    "No result" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chưa có kết quả"
+          }
+        }
+      }
+    },
     "No sensor answers" : {
       "localizations" : {
         "vi" : {
@@ -4065,22 +4075,22 @@
         }
       }
     },
+    "Not readable" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không đọc được"
+          }
+        }
+      }
+    },
     "Not tested" : {
       "localizations" : {
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chưa thử"
-          }
-        }
-      }
-    },
-    "Not tested: %@." : {
-      "localizations" : {
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chưa thử: %@."
           }
         }
       }
@@ -5451,6 +5461,16 @@
         }
       }
     },
+    "Still unknown: %@." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chưa rõ: %@."
+          }
+        }
+      }
+    },
     "Stop" : {
       "localizations" : {
         "vi" : {
@@ -5577,6 +5597,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cảm biến nhiệt độ"
+          }
+        }
+      }
+    },
+    "That can be chance. Start the Mac again, close other apps and run the test once more. If it happens again, have the Mac looked at." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có thể chỉ là tình cờ. Khởi động lại máy, đóng các app khác rồi chạy bài này lại một lần. Nếu bị lại, hãy đem máy đi kiểm tra."
           }
         }
       }
@@ -5821,12 +5851,42 @@
         }
       }
     },
-    "The graphics gave a wrong answer or stopped working." : {
+    "The graphics gave a wrong answer." : {
       "localizations" : {
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Phần đồ hoạ tính sai hoặc ngừng chạy."
+            "value" : "Phần đồ hoạ tính sai."
+          }
+        }
+      }
+    },
+    "The graphics stopped working" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phần đồ hoạ ngừng chạy"
+          }
+        }
+      }
+    },
+    "The graphics stopped working under load" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phần đồ hoạ ngừng chạy khi tải nặng"
+          }
+        }
+      }
+    },
+    "The graphics stopped working. No wrong answer until then." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phần đồ hoạ ngừng chạy. Tới lúc đó chưa sai lần nào."
           }
         }
       }
@@ -6965,6 +7025,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Giống hệt"
+          }
+        }
+      }
+    },
+    "Unknown" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chưa rõ"
           }
         }
       }

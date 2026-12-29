@@ -55,22 +55,23 @@ final class GraphicsWork: @unchecked Sendable {
         var size = Self.seeds * 4
         let buffer = device.makeBuffer(length: Self.largestPiece * 4, options: .storageModeShared)
         return { [self] in
-            guard let buffer else { return nil }
+            guard let buffer else { return .stopped }
             return autoreleasepool {
                 // Answers left from the last piece would pass for new ones.
                 memset(buffer.contents(), 0, size * 4)
-                guard let commands = queue.makeCommandBuffer(), let encoder = commands.makeComputeCommandEncoder() else { return nil }
+                guard let commands = queue.makeCommandBuffer(), let encoder = commands.makeComputeCommandEncoder() else { return .stopped }
                 encoder.setComputePipelineState(pipeline)
                 encoder.setBuffer(buffer, offset: 0, index: 0)
                 encoder.dispatchThreads(MTLSize(width: size, height: 1, depth: 1), threadsPerThreadgroup: MTLSize(width: pipeline.maxTotalThreadsPerThreadgroup, height: 1, depth: 1))
                 encoder.endEncoding()
                 commands.commit()
                 commands.waitUntilCompleted()
+                guard commands.status == .completed else { return .stopped }
                 let isRight = stride(from: 0, to: size, by: Self.seeds).allSatisfy { memcmp(buffer.contents() + $0 * 4, Self.answers, Self.seeds * 4) == 0 }
-                guard commands.status == .completed, isRight else { return nil }
+                guard isRight else { return .wrong }
                 let done = size / Self.seeds
                 if commands.gpuEndTime - commands.gpuStartTime < Self.pieceSeconds / 2, size < Self.largestPiece { size *= 2 }
-                return done
+                return .done(done)
             }
         }
     }

@@ -20,7 +20,7 @@ struct RulesTests {
         (.driveMediaErrors, .number(0), .good, .number(1), .problem),
         (.activationLock, .flag(false), .good, .flag(true), .problem),
         (.mdmEnrollment, .flag(false), .good, .flag(true), .problem),
-        (.automatedEnrollment, .flag(false), .good, .flag(true), .problem),
+        (.automatedEnrollment, .flag(false), nil, .flag(true), .problem),
         (.blockedAppleServers, .number(0), .good, .number(1), .problem),
         (.managedProfiles, .number(0), .good, .number(1), .problem),
         (.otherProfiles, .number(0), .good, .number(1), .worthALook),
@@ -40,6 +40,7 @@ struct RulesTests {
         (.loadGraphics, .flag(true), .good, .flag(false), .problem),
         (.loadDrive, .flag(true), .good, .flag(false), .problem),
         (.loadEnding, .text("finished"), nil, .text("tooHot"), .worthALook),
+        (.loadEnding, .text("graphicsFault"), nil, .text("graphicsStopped"), .worthALook),
         (.loadEnding, .text("processorFault"), nil, .text("switchedOff"), .problem),
     ])
     func bothSidesOfEveryLimit(id: CheckID, below: Reading, belowVerdict: Verdict?, above: Reading, aboveVerdict: Verdict) {

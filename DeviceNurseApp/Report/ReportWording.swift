@@ -28,7 +28,7 @@ extension Wording {
                 if group == .incidents, let incidents { part.rows += rows(incidents) }
                 return part
             },
-            labels: .init(attention: words("Not in order"), parts: words("Part by part"), details: words("Everything that was looked at"), notTested: words("Not tested"),
+            labels: .init(attention: words("Not in order"), parts: words("Part by part"), details: words("Everything that was looked at"), open: name(Verdict.untested),
                           check: words("Check"), found: words("Found"), limit: words("What it is held against"), source: words("Source"),
                           page: words("Page \("#") of \("##")"), madeWith: words("Made with DeviceNurse \(record.appVersion), a free and open app"),
                           disclaimer: words("Read by the Mac itself and marked by the person who did the check. This is not a certificate: before you buy, do the check yourself.")))

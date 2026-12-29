@@ -9,6 +9,7 @@ extension Wording {
         case .tooHot: words("Stopped: too hot")
         case .batteryLow: words("Stopped: battery nearly empty")
         case .processorFault, .graphicsFault: words("Stopped at a wrong answer")
+        case .graphicsStopped: words("The graphics stopped working")
         case .switchedOff: words("The Mac went off")
         }
     }
@@ -30,7 +31,8 @@ extension Wording {
         case .tooHot: (words("It got too hot, so the test ended."), .worthALook)
         case .batteryLow: (words("The battery is nearly empty. Plug in the charger and start again."), .untested)
         case .processorFault: (words("The processor gave a wrong answer."), .problem)
-        case .graphicsFault: (words("The graphics gave a wrong answer or stopped working."), .problem)
+        case .graphicsFault: (words("The graphics gave a wrong answer."), .problem)
+        case .graphicsStopped: (words("The graphics stopped working. No wrong answer until then."), .worthALook)
         case .switchedOff: (words("The Mac went off."), .problem)
         }
     }
@@ -52,6 +54,9 @@ extension Wording {
         if isProblem(.loadDrive) {
             return Headline(title: words("The drive gives back something else"), advice: words("What was written did not come back the same. Save what is on this drive now."))
         }
+        if board.reading(.loadEnding)?.text == LoadEnding.graphicsStopped.rawValue {
+            return Headline(title: words("The graphics stopped working under load"), advice: words("That can be chance. Start the Mac again, close other apps and run the test once more. If it happens again, have the Mac looked at."))
+        }
         if board.verdict(.load) == .worthALook {
             return Headline(title: words("This Mac gets too hot under load"), advice: words("Its fans or its vents can be blocked. Let it cool down, put it on a table with free air around it, and try once more."))
         }
@@ -61,7 +66,7 @@ extension Wording {
         let kept = board.reading(.loadProcessorKept)?.number.map { " " + words("At the end the processor still had \(percent($0.rounded(.down))) of its first speed.") }
         let open = [CheckID.loadGraphics, .loadDrive].filter { board.judgement($0)?.verdict == .untested }.map { name($0) }.joined(separator: ", ")
         return Headline(title: words("No mistake under load"),
-                        advice: words("Worked hard for: \(value(minutes)).") + (kept ?? "") + (open.isEmpty ? "" : " " + words("Not tested: \(open).")))
+                        advice: words("Worked hard for: \(value(minutes)).") + (kept ?? "") + (open.isEmpty ? "" : " " + words("Still unknown: \(open).")))
     }
 
     static func reasonText(_ obstacle: LoadTest.DriveObstacle) -> String {

@@ -42,7 +42,8 @@ enum Wording {
         case .good: words("Good")
         case .worthALook: words("Worth a look")
         case .problem: words("Problem")
-        case .untested: words("Not tested")
+        // Nobody has tried it, or it could not be read: the lines say which.
+        case .untested: words("Unknown")
         case .notApplicable: words("Not on this Mac")
         }
     }
@@ -294,7 +295,7 @@ enum Wording {
 
         case .loadProcessor: words("Every core works on tasks whose answers are known. One wrong answer means that something inside is faulty: the processor, the memory or their power.")
         case .loadGraphics: words("The same for the graphics. A fault here often shows as stripes, blocks or a frozen screen later on.")
-        case .loadEnding: words("A sound Mac works until the test is over. One that goes off or gets too hot has a fault: cooling, battery, power or main board.")
+        case .loadEnding: words("A sound Mac works until the test is over. When it goes off or gets too hot, the cooling, the battery, the power or the main board can be the reason.")
         case .loadDrive: words("A file is written, read back and compared byte by byte. Then it is deleted.")
         case .loadMinutes: words("The longer, the more it says: some faults only show after minutes of heat.")
         case .loadProcessorKept: words("Compared with its first 20 seconds, while the graphics rest. Every Mac slows down when it gets hot, one without a fan the most. Other apps that work at the same time count too.")
@@ -349,7 +350,7 @@ enum Wording {
         case .restarts: words("None. One is worth a look.")
         case .partsAndService: words("Only genuine parts, or none replaced.")
         case .loadProcessor, .loadGraphics: words("Not a single wrong answer.")
-        case .loadEnding: words("It must not go off, and not get too hot to go on.")
+        case .loadEnding: words("It must not go off, get too hot to go on, or lose its graphics.")
         case .loadDrive: words("Every byte as it was written.")
         default: nil
         }
@@ -384,7 +385,9 @@ enum Wording {
 
     static func value(_ line: Line) -> String {
         switch line.reading {
-        case .unreadable: words("Not tested")
+        case .unreadable(.notTried), .unreadable(.skipped), .unreadable(.notAllowed), .unreadable(.notSetUp): words("Not tested")
+        case .unreadable(.stoppedEarly): words("No result")
+        case .unreadable: words("Not readable")
         case .notApplicable: words("Not on this Mac")
         case .value(.text(let text)): self.text(text, line.id)
         case .value(.flag(let flag)): self.flag(flag, line.id)

@@ -93,7 +93,7 @@ struct ReportTests {
             .init(verdict: .good, name: "Sensors", answer: "Fine", marks: [.good], rows: []),
             .init(verdict: .untested, name: "Screen", answer: "Nobody tried", marks: [.untested], rows: []),
         ],
-        labels: .init(attention: "Not in order", parts: "Parts", details: "Details", notTested: "Not tested", check: "Check", found: "Found", limit: "Held against", source: "Source",
+        labels: .init(attention: "Not in order", parts: "Parts", details: "Details", open: "Not tested", check: "Check", found: "Found", limit: "Held against", source: "Source",
                       page: "Page # of ##", madeWith: "DeviceNurse 1.0", disclaimer: "Not a certificate."))
 
     @Test func theWorstComesFirst() { #expect(Self.report.attention.map(\.name) == ["Self|test", "Holds"]) }

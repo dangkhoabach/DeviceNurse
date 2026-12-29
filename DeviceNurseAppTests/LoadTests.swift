@@ -64,9 +64,12 @@ import Testing
             return Wording.headline(.load, Board(Checkup.merge(Rehearsal.sample("good"), kept.answers), purpose: purpose))
         }
         let good = headline(.finished)
-        #expect(good.title == "No mistake under load" && good.advice == "Worked hard for: 10 minutes. At the end the processor still had 88% of its first speed. Not tested: Writing and reading the drive.")
+        #expect(good.title == "No mistake under load" && good.advice == "Worked hard for: 10 minutes. At the end the processor still had 88% of its first speed. Still unknown: Writing and reading the drive.")
         #expect(headline(.processorFault).title == "This Mac makes mistakes under load" && headline(.graphicsFault).title == headline(.processorFault).title)
         #expect(!headline(.graphicsFault, .owning).advice.contains("buy"))
+        // Without a wrong answer nobody is told that the Mac gives any, nor to leave it.
+        let stopped = headline(.graphicsStopped)
+        #expect(stopped.title == "The graphics stopped working under load" && stopped.advice.contains("once more") && !stopped.advice.contains("buy"))
         #expect(headline(.tooHot).title == "This Mac gets too hot under load")
         #expect(headline(.stopped).title == "Nobody has put this Mac to work yet")
     }

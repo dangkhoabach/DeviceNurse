@@ -83,6 +83,33 @@ import Testing
         }
     }
 
+    /// What was tried and gave nothing is another thing than what nobody has tried.
+    @Test func whatCouldNotBeReadIsNotCalledUntested() {
+        let untried: Set<ReadFailure> = [.notTried, .skipped, .notAllowed, .notSetUp]
+        inBothLanguages { language in
+            for reason in ReadFailure.allCases {
+                let value = Wording.value(Line(.fileVault, .unreadable(reason)))
+                #expect((value == (language == .en ? "Not tested" : "Chưa thử")) == untried.contains(reason), "\(reason)")
+            }
+            #expect(Wording.value(Line(.bluetooth, .unreadable(.switchedOff))) == (language == .en ? "Not readable" : "Không đọc được"))
+        }
+        let changes: [CheckID: Reading] = [.fileVault: .unreadable(.timedOut), .bluetooth: .unreadable(.switchedOff), .panics: .unreadable(.noPermission)]
+        let lines = CheckGroup.allCases.flatMap { Rehearsal.sample("good")[$0] ?? [] }.map { line in changes[line.id].map { Line(line.id, $0) } ?? line }
+        let report = Wording.report(CheckRecord(date: .now, appVersion: "1.0", purpose: .buying, lines: lines), in: .en), rows = report.parts.flatMap(\.rows)
+        for id in changes.keys { #expect(rows.contains { $0.name == name(id) && $0.value == "Not readable" }) }
+        // The number and the short list hold both kinds, so they are called neither.
+        #expect(report.counts.last?.name == "Unknown" && report.summary.contains("? Unknown: ") && !report.summary.contains("Not tested"))
+    }
+
+    private func name(_ id: CheckID) -> String { AppLocale.speaking(.en) { Wording.name(id) } }
+
+    /// Apple can have a Mac on record that shows no sign of it.
+    @Test func noSignOfAnEnrollmentIsNotGood() {
+        let board = board("good", .buying)
+        #expect(board.judgement(.automatedEnrollment)?.verdict == nil && board.reading(.automatedEnrollment) == .flag(false))
+        #expect(board.marks(.locks).count == board.groups[.locks]!.count { Rules.isJudged($0.id) && board.judgement($0.id)?.verdict != nil })
+    }
+
     /// A short history must not look like a clean one, and an unread one not like an empty one.
     @Test func aQuietHistorySaysHowFarItReaches() {
         inBothLanguages { language in

@@ -34,12 +34,12 @@ enum ProcessorWork {
         let (left, right) = factors, expected = product
         var found = [Float](repeating: 0, count: expected.count)
         return {
-            guard block.withUnsafeBytes({ SHA256.hash(data: $0).elementsEqual(digest) }) else { return nil }
+            guard block.withUnsafeBytes({ SHA256.hash(data: $0).elementsEqual(digest) }) else { return .wrong }
             for _ in 0..<products {
                 vDSP_mmul(left, 1, right, 1, &found, 1, vDSP_Length(side), vDSP_Length(side), vDSP_Length(side))
-                guard memcmp(found, expected, expected.count * MemoryLayout<Float>.stride) == 0 else { return nil }
+                guard memcmp(found, expected, expected.count * MemoryLayout<Float>.stride) == 0 else { return .wrong }
             }
-            return 1
+            return .done(1)
         }
     }
 }

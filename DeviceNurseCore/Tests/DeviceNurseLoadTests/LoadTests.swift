@@ -8,14 +8,14 @@ import Testing
 
 /// None of these lets the Mac work hard: one or two threads, for a moment.
 struct LoadRunTests {
-    /// Work that takes a millisecond of waiting, and is wrong from the `wrongAfter`th piece on.
-    private static func idle(wrongAfter: Int = .max) -> @Sendable () -> Workload.Round {
+    /// Work that takes a millisecond of waiting, and ends in `last` after so many pieces.
+    private static func idle(_ last: Workload.Outcome = .wrong, after: Int = .max) -> @Sendable () -> Workload.Round {
         {
             var done = 0
             return {
                 usleep(1_000)
                 done += 1
-                return done > wrongAfter ? nil : 1
+                return done > after ? last : .done(1)
             }
         }
     }
@@ -42,7 +42,7 @@ struct LoadRunTests {
 
     /// One wrong answer ends the run and is a problem of the part that gave it.
     @Test func aWrongAnswerIsAProblem() async {
-        let first = run(30, processor: Self.idle(wrongAfter: 20)), start = ContinuousClock.now
+        let first = run(30, processor: Self.idle(after: 20)), start = ContinuousClock.now
         let result = LoadResult(samples: await samples(first), ending: first.ending!, hasGraphics: first.hasGraphics)
         #expect(ContinuousClock.now - start < .seconds(10))
         #expect(first.ending == .processorFault)
@@ -50,12 +50,21 @@ struct LoadRunTests {
         #expect(rules.judge(lines.first { $0.id == .loadProcessor }!, among: lines).verdict == .problem)
         #expect(rules.judge(lines.first { $0.id == .loadGraphics }!, among: lines).verdict == .untested)
 
-        let second = run(0.2, graphics: { Self.idle(wrongAfter: 0) })
+        let second = run(0.2, graphics: { Self.idle(after: 0) })
         _ = await samples(second)
         #expect(second.ending == .finished || second.ending == .graphicsFault)
-        let third = run(1, graphics: { Self.idle(wrongAfter: 5) })
+        let third = run(1, graphics: { Self.idle(after: 5) })
         _ = await samples(third)
         #expect(third.ending == .graphicsFault)
+    }
+
+    /// Graphics that give up have not calculated wrong: worth a look, and to be tried again.
+    @Test func graphicsThatStopAreNotCalledWrong() async {
+        let run = run(1, graphics: { Self.idle(.stopped, after: 5) })
+        let result = LoadResult(samples: await samples(run), ending: run.ending!, hasGraphics: true), lines = result.processorLines + result.graphicsLines
+        #expect(run.ending == .graphicsStopped)
+        #expect(lines.first { $0.id == .loadGraphics }?.reading == .unreadable(.stoppedEarly))
+        #expect(Board([.load: lines], purpose: .buying).verdict(.load) == .worthALook)
     }
 
     @Test func stoppingIsQuick() async {
@@ -99,14 +108,14 @@ struct WorkTests {
     @Test func theProcessorGivesTheKnownAnswers() {
         #expect(ProcessorWork.block.withUnsafeBytes { Array(SHA256.hash(data: $0)) } == ProcessorWork.digest)
         let round = ProcessorWork.worker(), clock = ContinuousClock()
-        for _ in 0..<5 { #expect(round() == 1) }
+        for _ in 0..<5 { guard case .done(1) = round() else { Issue.record("a wrong answer"); return } }
         #expect(clock.measure { _ = round() } < .milliseconds(200))
     }
 
     /// A Mac that runs the tests can be a virtual one without graphics. One that has them must get its work.
     @Test(.enabled(if: MTLCreateSystemDefaultDevice() != nil)) func theGraphicsGiveTheKnownAnswers() throws {
         let round = try #require(GraphicsWork()).worker()
-        for _ in 0..<5 { #expect((round() ?? 0) > 0) }
+        for _ in 0..<5 { guard case .done(1...) = round() else { Issue.record("a wrong answer, or none"); return } }
     }
 }
 

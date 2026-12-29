@@ -50,18 +50,18 @@ public struct Report: Sendable, Equatable {
 
     /// The words of the report itself.
     public struct Labels: Sendable, Equatable {
-        public var attention, parts, details, notTested: String
+        public var attention, parts, details, open: String
         public var check, found, limit, source: String
         /// "Page # of ##".
         public var page: String
         public var madeWith, disclaimer: String
 
-        public init(attention: String, parts: String, details: String, notTested: String, check: String, found: String, limit: String, source: String,
+        public init(attention: String, parts: String, details: String, open: String, check: String, found: String, limit: String, source: String,
                     page: String, madeWith: String, disclaimer: String) {
             self.attention = attention
             self.parts = parts
             self.details = details
-            self.notTested = notTested
+            self.open = open
             self.check = check
             self.found = found
             self.limit = limit
@@ -144,7 +144,7 @@ extension Report {
         lines += attention.map { "\($0.verdict?.sign ?? "") \(line(of: $0))" }
         let good = parts.filter { $0.verdict == .good }.map(\.name), open = parts.filter { $0.verdict == .untested }.map(\.name)
         if !good.isEmpty { lines.append("✓ " + good.joined(separator: ", ")) }
-        if !open.isEmpty { lines.append("? \(labels.notTested): " + open.joined(separator: ", ")) }
+        if !open.isEmpty { lines.append("? \(labels.open): " + open.joined(separator: ", ")) }
         return (lines + ["", labels.disclaimer, labels.madeWith]).joined(separator: "\n")
     }
 }

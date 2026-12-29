@@ -5,8 +5,16 @@ import os
 
 /// What the Mac is given to do.
 public struct Workload: Sendable {
-    /// Does a piece of work that takes well under 50 ms and says how much it was; `nil` when the answer is wrong.
-    public typealias Round = () -> Int?
+    public enum Outcome: Sendable {
+        /// The answer was right, and this is how much work it took.
+        case done(Int)
+        case wrong
+        /// There was no answer.
+        case stopped
+    }
+
+    /// Does a piece of work that takes well under 50 ms.
+    public typealias Round = () -> Outcome
 
     var processorThreads: Int
     var processor: @Sendable () -> Round
@@ -87,7 +95,7 @@ public final class LoadRun: Sendable {
         // Stands still while the Mac sleeps.
         let clock = SuspendingClock(), start = clock.now
         var last = (seconds: 0.0, processor: 0, graphics: 0), graphicsRun = false
-        employ(work.processorThreads, \.processor, .processorFault, work.processor)
+        employ(work.processorThreads, \.processor, wrong: .processorFault, work.processor)
         while true {
             let next = (last.seconds / interval).rounded(.down) * interval + interval
             if wake.wait(timeout: .now() + max(0, next - (clock.now - start) / .seconds(1))) == .success { return }
@@ -98,13 +106,13 @@ public final class LoadRun: Sendable {
             if let objection = vitals.objection { return end(objection) }
             if now >= seconds { return end(.finished) }
             if let graphics, !graphicsRun, now >= seconds / 2 {
-                employ(work.graphicsThreads, \.graphics, .graphicsFault, graphics)
+                employ(work.graphicsThreads, \.graphics, wrong: .graphicsFault, graphics)
                 graphicsRun = true
             }
         }
     }
 
-    private func employ(_ count: Int, _ counter: WritableKeyPath<State, Int> & Sendable, _ fault: LoadEnding, _ make: @escaping @Sendable () -> Workload.Round) {
+    private func employ(_ count: Int, _ counter: WritableKeyPath<State, Int> & Sendable, wrong: LoadEnding, _ make: @escaping @Sendable () -> Workload.Round) {
         for _ in 0..<count {
             workers.enter()
             // One step below the window, which has to stay smooth, and above what would only get the slow cores.
@@ -112,8 +120,12 @@ public final class LoadRun: Sendable {
                 defer { workers.leave() }
                 let round = make()
                 while ending == nil {
-                    guard let amount = round() else { return end(fault) }
-                    state.withLock { $0[keyPath: counter] += amount }
+                    switch round() {
+                    case .done(let amount): state.withLock { $0[keyPath: counter] += amount }
+                    case .wrong: return end(wrong)
+                    // Only the graphics can: the processor always comes back with an answer.
+                    case .stopped: return end(.graphicsStopped)
+                    }
                 }
             }
         }
