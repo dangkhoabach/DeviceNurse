@@ -220,6 +220,7 @@ struct PartsTest: View {
                     Text(verbatim: "\(index + 1)").font(.system(size: 14, weight: .bold, design: .rounded)).foregroundStyle(Theme.accentText).frame(width: 18)
                     Text(verbatim: step).font(.system(size: 14)).foregroundStyle(Theme.text).fixedSize(horizontal: false, vertical: true)
                 }
+                .accessibilityElement(children: .combine)
             }
             Button("Open System Settings") { openSystemSettings("com.apple.SystemProfiler.AboutExtension") }.sideButton().controlSize(.large).padding(.leading, 30)
         }

@@ -10,6 +10,7 @@
 		9DBB0D91D52194148D391500 /* DeviceNurseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 15FCACF21E213D4322242120 /* DeviceNurseCore */; };
 		8EF37C908736E58863812D76 /* DeviceNurseReaders in Frameworks */ = {isa = PBXBuildFile; productRef = B72CB580C9FF88D047BF2C8E /* DeviceNurseReaders */; };
 		4A6D31C27E5F48B09A1C7702 /* DeviceNurseLoad in Frameworks */ = {isa = PBXBuildFile; productRef = B0E25F7319D84C6AA3F41D58 /* DeviceNurseLoad */; };
+		7C1E5A90D3B24F6E8A027B11 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = E38B0C6671F2455D9A4C1E93 /* Sparkle */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -69,6 +70,7 @@
 				9DBB0D91D52194148D391500 /* DeviceNurseCore in Frameworks */,
 				8EF37C908736E58863812D76 /* DeviceNurseReaders in Frameworks */,
 				4A6D31C27E5F48B09A1C7702 /* DeviceNurseLoad in Frameworks */,
+				7C1E5A90D3B24F6E8A027B11 /* Sparkle in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -140,6 +142,7 @@
 				15FCACF21E213D4322242120 /* DeviceNurseCore */,
 				B72CB580C9FF88D047BF2C8E /* DeviceNurseReaders */,
 				B0E25F7319D84C6AA3F41D58 /* DeviceNurseLoad */,
+				E38B0C6671F2455D9A4C1E93 /* Sparkle */,
 			);
 			productName = DeviceNurseApp;
 			productReference = FEF72B310B0E3736F41287D7 /* DeviceNurse.app */;
@@ -167,6 +170,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				C39DEB311493441E8E198B3E /* XCLocalSwiftPackageReference "DeviceNurseCore" */,
+				5D90A7E4C61B4830B2F7D402 /* XCRemoteSwiftPackageReference "Sparkle" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 2D26B9228006C924E0035132 /* Products */;
@@ -374,6 +378,17 @@
 		};
 /* End XCLocalSwiftPackageReference section */
 
+/* Begin XCRemoteSwiftPackageReference section */
+		5D90A7E4C61B4830B2F7D402 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = exactVersion;
+				version = 2.11.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
 /* Begin XCSwiftPackageProductDependency section */
 		15FCACF21E213D4322242120 /* DeviceNurseCore */ = {
 			isa = XCSwiftPackageProductDependency;
@@ -386,6 +401,11 @@
 		B0E25F7319D84C6AA3F41D58 /* DeviceNurseLoad */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = DeviceNurseLoad;
+		};
+		E38B0C6671F2455D9A4C1E93 /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5D90A7E4C61B4830B2F7D402 /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

@@ -1157,6 +1157,16 @@
         }
       }
     },
+    "Asks updates.dangkhoabach.vn once a day. Nothing about you or this Mac is sent." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mỗi ngày hỏi updates.dangkhoabach.vn một lần. Không gửi gì về bạn hay máy này."
+          }
+        }
+      }
+    },
     "Assigned to an organization at Apple" : {
       "localizations" : {
         "vi" : {
@@ -1453,6 +1463,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kiểm một máy Mac cũ trong khoảng mười phút"
+          }
+        }
+      }
+    },
+    "Check for updates automatically" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tự kiểm tra bản cập nhật"
+          }
+        }
+      }
+    },
+    "Check for Updates…" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiểm tra bản cập nhật…"
+          }
+        }
+      }
+    },
+    "Check Now" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiểm tra ngay"
           }
         }
       }
@@ -5601,6 +5641,16 @@
         }
       }
     },
+    "Show Licenses" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xem giấy phép"
+          }
+        }
+      }
+    },
     "Show the Pictures" : {
       "localizations" : {
         "vi" : {
@@ -7109,6 +7159,16 @@
         }
       }
     },
+    "Third-Party Software" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phần mềm của bên thứ ba"
+          }
+        }
+      }
+    },
     "This account may not read it." : {
       "localizations" : {
         "vi" : {
@@ -7645,6 +7705,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rút hết dây và để máy khô. Nếu là máy đang bán thì đây là lý do để dừng lại."
+          }
+        }
+      }
+    },
+    "Updates" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cập nhật"
           }
         }
       }

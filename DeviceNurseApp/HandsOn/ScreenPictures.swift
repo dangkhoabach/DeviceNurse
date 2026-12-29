@@ -137,6 +137,7 @@ struct PicturesTest: View {
                             Image(nsImage: picture.small)
                                 .clipShape(RoundedRectangle(cornerRadius: 8))
                                 .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(Theme.strongLine))
+                                .accessibilityHidden(true)
                             Seal(verdict: seen.contains(index) ? .good : .untested, size: 15).accessibilityHidden(true)
                         }
                     }

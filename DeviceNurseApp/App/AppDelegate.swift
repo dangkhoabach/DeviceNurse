@@ -13,6 +13,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         guard !Installation.isTestHost else { return }
+        AppUpdater.start()
         // macOS remembers a window that was closed before quitting, and would open the app without any.
         DispatchQueue.main.async { if WindowPresenter.window?.isVisible != true { WindowPresenter.show() } }
     }

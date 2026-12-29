@@ -17,6 +17,7 @@ struct DeviceNurseApp: App {
         // The menu is outside the window's `\.locale`: its titles come from the table of the app's own language.
         .commands {
             CommandGroup(replacing: .appInfo) { Button(words("About DeviceNurse")) { AboutWindow.show() } }
+            if AppUpdater.isAvailable { CommandGroup(after: .appInfo) { Button(words("Check for Updates…")) { AppUpdater.checkForUpdates() } } }
             CommandGroup(replacing: .appSettings) {
                 Button(words("Settings…")) { WindowPresenter.show(); navigation.page = .settings }.keyboardShortcut(",")
             }

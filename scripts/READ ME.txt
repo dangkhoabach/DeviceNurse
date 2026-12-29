@@ -1,0 +1,36 @@
+IF THE APP DOES NOT OPEN
+
+macOS blocks an app that was downloaded and that Apple has not looked at. To open
+it, an administrator of the Mac has to allow it: open the app once, then go to
+System Settings > Privacy & Security > Open Anyway.
+
+Nobody has the password? The script in this folder needs none. It reads the locks,
+the battery, the drive and the incidents of this Mac with the tools of macOS.
+It changes nothing and sends nothing.
+
+1. Open Terminal.
+2. Type  bash  and a space.
+3. Drag the file devicenurse.sh into the window, and press Return.
+
+On a USB disk that was prepared as the README describes, a double click on
+"Check This Mac.command" does the same.
+
+https://github.com/dangkhoabach/DeviceNurse
+
+
+NẾU APP KHÔNG MỞ ĐƯỢC
+
+macOS chặn app tải từ mạng mà Apple chưa kiểm. Muốn mở, một quản trị viên của máy
+phải cho phép: mở app một lần, rồi vào Cài đặt hệ thống > Quyền riêng tư & Bảo mật
+> Vẫn mở.
+
+Không ai có mật khẩu? Script trong thư mục này không cần mật khẩu. Nó đọc khoá
+máy, pin, ổ đĩa và sự cố của máy bằng công cụ có sẵn của macOS. Nó không đổi gì và
+không gửi gì đi.
+
+1. Mở Terminal.
+2. Gõ  bash  và một dấu cách.
+3. Kéo tệp devicenurse.sh vào cửa sổ, rồi nhấn Return.
+
+Trên ổ USB đã chuẩn bị như README hướng dẫn, nháy đúp "Check This Mac.command" cũng
+chạy được như vậy.

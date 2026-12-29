@@ -40,6 +40,7 @@ struct Seal: View {
         .frame(width: size, height: size)
         .accessibilityElement()
         .accessibilityLabel(Text(verbatim: Wording.name(verdict)))
+        .accessibilityAddTraits(.isStaticText)
     }
 }
 
