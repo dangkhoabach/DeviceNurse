@@ -42,9 +42,9 @@ struct LoadRunTests {
 
     /// One wrong answer ends the run and is a problem of the part that gave it.
     @Test func aWrongAnswerIsAProblem() async {
-        let first = run(30, processor: Self.idle(after: 20)), start = ContinuousClock.now
-        let result = LoadResult(samples: await samples(first), ending: first.ending!, hasGraphics: first.hasGraphics)
-        #expect(ContinuousClock.now - start < .seconds(10))
+        let first = run(30, processor: Self.idle(after: 20)), taken = await samples(first)
+        let result = LoadResult(samples: taken, ending: first.ending!, hasGraphics: first.hasGraphics)
+        #expect((taken.last?.seconds ?? 0) < 10)
         #expect(first.ending == .processorFault)
         let rules = Rules(purpose: .buying), lines = result.processorLines + result.graphicsLines
         #expect(rules.judge(lines.first { $0.id == .loadProcessor }!, among: lines).verdict == .problem)
@@ -67,14 +67,22 @@ struct LoadRunTests {
         #expect(Board([.load: lines], purpose: .buying).verdict(.load) == .worthALook)
     }
 
+    /// Timed by the workers: on a busy machine this test itself waits for its turn before it can look at a clock.
     @Test func stoppingIsQuick() async {
-        let run = run(60), stopped = OSAllocatedUnfairLock<ContinuousClock.Instant?>(initialState: nil)
+        let stopped = OSAllocatedUnfairLock<ContinuousClock.Instant?>(initialState: nil), worked = OSAllocatedUnfairLock(initialState: ContinuousClock.now)
+        let run = run(60, processor: {
+            {
+                usleep(1_000)
+                worked.withLock { $0 = .now }
+                return .done(1)
+            }
+        })
         for await sample in run.start() where sample.seconds > 0.1 && run.ending == nil {
             stopped.withLock { $0 = .now }
             run.stop()
         }
         #expect(run.ending == .stopped)
-        #expect(ContinuousClock.now - stopped.withLock { $0! } < .milliseconds(200))
+        #expect(worked.withLock { $0 } - stopped.withLock { $0! } < .milliseconds(200))
     }
 
     @Test func heatAndAnEmptyBatteryEndIt() async {

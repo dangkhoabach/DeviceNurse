@@ -54,4 +54,4 @@ jobs:
           xcodebuild -project DeviceNurse.xcodeproj -scheme DeviceNurseApp -configuration Release \
             -destination "generic/platform=macOS" -derivedDataPath build build \
             CODE_SIGN_IDENTITY="-" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO
-          lipo build/Build/Products/Release/DeviceNurse.app/Contents/MacOS/DeviceNurse -verify_arch arm64 x86_64
+          for arch in arm64 x86_64; do lipo build/Build/Products/Release/DeviceNurse.app/Contents/MacOS/DeviceNurse -verify_arch $arch; done
