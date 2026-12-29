@@ -36,20 +36,26 @@ jobs:
           xcodebuild -version
 
       # A virtual Mac without a battery, a lid or fans: the tests ask that every
-      # line comes back, not that it has a value.
+      # line comes back, not that it has a value. One test after the other: with a
+      # hundred at once on three cores, those that look at a clock only find out how
+      # long they waited for their turn.
       - name: Test DeviceNurseCore
-        run: swift test --package-path DeviceNurseCore
+        run: swift test --no-parallel --package-path DeviceNurseCore
 
-      # What a double click in the Terminal would print here.
+      # The steps below run also after a failed test, so that one run shows everything
+      # that is wrong. This is what a double click in the Terminal would print here.
       - name: Run the script
+        if: ${{ !cancelled() }}
         run: bash scripts/devicenurse.sh --lang en
 
       # Local.xcconfig is gitignored (per-machine signing identity); the
       # example is ad-hoc, which is all a compile check needs.
       - name: Create Local.xcconfig
+        if: ${{ !cancelled() }}
         run: cp Local.xcconfig.example Local.xcconfig
 
       - name: Build DeviceNurseApp for both chips
+        if: ${{ !cancelled() }}
         run: |
           xcodebuild -project DeviceNurse.xcodeproj -scheme DeviceNurseApp -configuration Release \
             -destination "generic/platform=macOS" -derivedDataPath build build \
