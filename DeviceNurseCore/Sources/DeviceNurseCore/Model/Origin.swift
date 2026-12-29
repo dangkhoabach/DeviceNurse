@@ -1,0 +1,71 @@
+/// Where on this Mac a line is read, so that anybody can look for themselves: a tool to type into
+/// Terminal, or an entry of the I/O registry. The same in every language.
+extension CheckID {
+    public var origin: String {
+        switch self {
+        case .activationLock: "system_profiler SPHardwareDataType\nactivation_lock_status"
+        case .mdmEnrollment: "profiles status -type enrollment\nMDM enrollment"
+        case .automatedEnrollment: "profiles status -type enrollment\nEnrolled via DEP"
+        case .enrollmentTraces: "/var/db/ConfigurationProfiles/Settings"
+        case .blockedAppleServers: "/etc/hosts"
+        case .managedProfiles, .otherProfiles, .screenTimeProfiles: "system_profiler SPConfigurationProfileDataType"
+        case .findMy: "/Library/Preferences/com.apple.FindMyMac.plist\nFMMEnabled"
+        case .fileVault: "fdesetup status"
+        case .systemIntegrity: "csrutil status"
+        case .secureBoot: "system_profiler SPiBridgeDataType\nibridge_secure_boot"
+        case .signedSystemVolume: "csrutil authenticated-root status"
+        case .userAccounts: "dscl . -list /Users UniqueID"
+
+        case .modelName: "IODeviceTree:/product\nproduct-name"
+        case .modelIdentifier: "sysctl hw.model"
+        case .partNumber: "system_profiler SPHardwareDataType\nmodel_number"
+        case .salesRegion: "IOPlatformExpertDevice\nregion-info"
+        case .serialNumber: "IOPlatformExpertDevice\nIOPlatformSerialNumber"
+        case .chip: "sysctl machdep.cpu.brand_string"
+        case .performanceCores: "sysctl hw.perflevel0.physicalcpu"
+        case .efficiencyCores: "sysctl hw.perflevel1.physicalcpu"
+        case .graphics: "system_profiler SPDisplaysDataType\nsppci_model"
+        case .graphicsCores: "system_profiler SPDisplaysDataType\nsppci_cores"
+        case .memory: "sysctl hw.memsize"
+        case .memoryKind: "system_profiler SPMemoryDataType\ndimm_type"
+        case .systemVersion: "sysctl kern.osproductversion"
+        case .newestSystem: "support.apple.com"
+        case .virtualMachine: "sysctl kern.hv_vmm_present"
+
+        case .batteryCapacity: "AppleSmartBattery\nNominalChargeCapacity ÷ DesignCapacity"
+        case .batterySystemCapacity: "system_profiler SPPowerDataType\nsppower_battery_health_maximum_capacity"
+        case .batteryCycles: "AppleSmartBattery\nCycleCount"
+        case .batteryDesignCycles: "AppleSmartBattery\nDesignCycleCount9C"
+        case .batteryCondition: "system_profiler SPPowerDataType\nsppower_battery_health"
+        case .batteryCharge: "AppleSmartBattery\nCurrentCapacity"
+        case .batteryTemperature: "SMC TB0T"
+        case .charger: "AppleSmartBattery\nAdapterDetails.Name"
+        case .chargerPower: "AppleSmartBattery\nAdapterDetails.Watts"
+
+        case .driveModel, .driveSize: "IOBlockStorageDevice"
+        case .driveFree: "statfs /System/Volumes/Data"
+        case .driveSMART: "system_profiler SPNVMeDataType\nsmart_status"
+        case .driveWear: "NVMe health log\nPercentage Used"
+        case .driveSpare: "NVMe health log\nAvailable Spare"
+        case .driveWarnings: "NVMe health log\nCritical Warning"
+        case .driveMediaErrors: "NVMe health log\nMedia and Data Integrity Errors"
+        case .driveWritten: "NVMe health log\nData Units Written"
+        case .driveRead: "NVMe health log\nData Units Read"
+        case .drivePowerOnHours: "NVMe health log\nPower On Hours"
+        case .drivePowerCycles: "NVMe health log\nPower Cycles"
+        case .driveUnsafeShutdowns: "NVMe health log\nUnsafe Shutdowns"
+        case .driveTemperature: "NVMe health log\nComposite Temperature"
+
+        case .wifi, .wifiSignal, .wifiNoise, .wifiRate, .wifiStandard: "CoreWLAN"
+        case .bluetooth: "system_profiler SPBluetoothDataType\ncontroller_state"
+
+        case .temperatureSensors, .hottestSensor: "IOHIDEventSystem"
+        case .fans: "SMC FNum"
+        case .fanSpeed: "SMC F0Ac, F1Ac"
+        case .fanTopSpeed: "SMC F0Mx, F1Mx"
+        case .lidAngle: "IOHIDDevice, page 0x20, usage 0x8A"
+        case .ambientLight: "ioreg\nCurrentLux"
+        case .liquidInPort: "ioreg\nLDCM_LiquidDetected"
+        }
+    }
+}

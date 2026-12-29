@@ -1,0 +1,20 @@
+import AppKit
+
+@MainActor
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    func applicationWillFinishLaunching(_ notification: Notification) {
+        NSWindow.allowsAutomaticWindowTabbing = false
+        #if DEBUG
+        Rehearsal.prepare()
+        #endif
+        NSApp.appearance = Preferences.shared.appearance.look
+    }
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        guard !Installation.isTestHost else { return }
+        // macOS remembers a window that was closed before quitting, and would open the app without any.
+        DispatchQueue.main.async { if WindowPresenter.window?.isVisible != true { WindowPresenter.show() } }
+    }
+
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
+}

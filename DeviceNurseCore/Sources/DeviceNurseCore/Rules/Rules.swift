@@ -39,17 +39,18 @@ public struct Rules: Sendable {
     public static func isJudged(_ id: CheckID) -> Bool {
         switch id {
         case .activationLock, .mdmEnrollment, .automatedEnrollment, .blockedAppleServers, .managedProfiles, .otherProfiles,
-             .systemIntegrity, .secureBoot, .signedSystemVolume, .virtualMachine,
+             .systemIntegrity, .secureBoot, .signedSystemVolume,
              .batteryCapacity, .batteryCycles, .batteryCondition,
              .driveSMART, .driveWear, .driveWarnings, .driveMediaErrors,
-             .wifi, .bluetooth, .liquidInPort,
-             // These two can raise a suspicion and never clear one, so they are never called good.
-             .enrollmentTraces, .findMy:
+             .wifi, .bluetooth, .liquidInPort:
             true
         default:
-            false
+            onlyRaisesSuspicion(id)
         }
     }
+
+    /// These can raise a suspicion and never clear one, so they are never called good.
+    static func onlyRaisesSuspicion(_ id: CheckID) -> Bool { [.enrollmentTraces, .findMy, .virtualMachine].contains(id) }
 
     private func judge(_ id: CheckID, _ value: Value, among lines: [Line]) -> Judgement {
         switch (id, value) {

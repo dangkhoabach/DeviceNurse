@@ -1,0 +1,3178 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ cycles, the number this battery was made for." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ chu kỳ, số chu kỳ mà pin này được thiết kế để chịu."
+          }
+        }
+      }
+    },
+    "%@ rpm" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ vòng/phút"
+          }
+        }
+      }
+    },
+    "%@ seconds" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ giây"
+          }
+        }
+      }
+    },
+    "%@: Apple designs its batteries to keep up to that much at their last cycle." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: Apple thiết kế pin để giữ được tối đa chừng ấy khi dùng hết số chu kỳ."
+          }
+        }
+      }
+    },
+    "%lld cycles" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld cycle"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld cycles"
+                }
+              }
+            }
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld chu kỳ"
+          }
+        }
+      }
+    },
+    "%lld hours" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld hour"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld hours"
+                }
+              }
+            }
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld giờ"
+          }
+        }
+      }
+    },
+    "%lld problems to look into" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có %lld vấn đề cần xử lý"
+          }
+        }
+      }
+    },
+    "%lld problems to solve before you pay" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có %lld vấn đề phải xử lý trước khi trả tiền"
+          }
+        }
+      }
+    },
+    "A battery is warm while it charges and during heavy work." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pin ấm lên khi sạc và khi máy làm việc nặng."
+          }
+        }
+      }
+    },
+    "A company or a school can change settings, install apps, lock this Mac and erase it from afar." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Một công ty hay trường học có thể đổi cài đặt, cài app, khoá và xoá máy này từ xa."
+          }
+        }
+      }
+    },
+    "A Mac you can hold is not one." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy Mac thật thì không phải là máy ảo."
+          }
+        }
+      }
+    },
+    "A MacBook Air with Apple silicon has none, by design." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MacBook Air dùng chip Apple được thiết kế không có quạt."
+          }
+        }
+      }
+    },
+    "A radio does not answer" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có một bộ thu phát không trả lời"
+          }
+        }
+      }
+    },
+    "A virtual drive" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ổ đĩa ảo"
+          }
+        }
+      }
+    },
+    "About DeviceNurse" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giới thiệu DeviceNurse"
+          }
+        }
+      }
+    },
+    "Accounts of people. A Mac that is sold should be erased and have none." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tài khoản của người dùng. Máy đem bán nên được xoá sạch và không còn tài khoản nào."
+          }
+        }
+      }
+    },
+    "Accounts on this Mac" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tài khoản trên máy này"
+          }
+        }
+      }
+    },
+    "Activation Lock" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khoá kích hoạt"
+          }
+        }
+      }
+    },
+    "Activation Lock is a problem for a buyer, and a protection for the owner." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khoá kích hoạt là vấn đề với người mua, nhưng là lớp bảo vệ của chủ máy."
+          }
+        }
+      }
+    },
+    "Activation Lock is off, so a thief could erase this Mac and use it. Switching on Find My switches it on too." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khoá kích hoạt đang tắt nên kẻ trộm có thể xoá máy rồi dùng tiếp. Bật Tìm (Find My) là khoá này bật theo."
+          }
+        }
+      }
+    },
+    "Activation Lock is on, so a thief can’t use this Mac. macOS does not tell apps whose account it is: check that it is yours." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khoá kích hoạt đang bật nên kẻ trộm không dùng được máy này. macOS không cho app biết khoá thuộc tài khoản nào: hãy kiểm tra xem có phải của bạn không."
+          }
+        }
+      }
+    },
+    "Activation Lock is on. Ask the seller to switch off Find My before you pay: without that, nobody can set this Mac up again." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khoá kích hoạt đang bật. Hãy yêu cầu người bán tắt Tìm (Find My) trước khi bạn trả tiền: nếu không, không ai cài lại được máy này."
+          }
+        }
+      }
+    },
+    "Also on the box. Its first letter usually tells how the Mac was sold: M new, F refurbished by Apple, N as a replacement." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có in trên hộp. Chữ cái đầu thường cho biết máy được bán ra thế nào: M là máy mới, F là máy Apple tân trang, N là máy đổi bảo hành."
+          }
+        }
+      }
+    },
+    "An organization manages this Mac" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Một tổ chức đang quản lý máy này"
+          }
+        }
+      }
+    },
+    "Another app was reading it. Read again." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Một app khác đang đọc nó. Hãy đọc lại."
+          }
+        }
+      }
+    },
+    "Appearance" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giao diện"
+          }
+        }
+      }
+    },
+    "Apple servers blocked on this Mac" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy chủ Apple bị chặn trên máy này"
+          }
+        }
+      }
+    },
+    "Apple’s line: %@ at the last cycle" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mốc Apple: %@ ở chu kỳ cuối"
+          }
+        }
+      }
+    },
+    "Apple’s own page" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trang hướng dẫn của Apple"
+          }
+        }
+      }
+    },
+    "Apple’s records can say that this Mac belongs to an organization. Then it is managed again after every erase, whoever owns it." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple có thể đang ghi nhận máy này thuộc một tổ chức. Khi đó, dù ai đang giữ máy, cứ xoá xong là máy lại bị quản lý."
+          }
+        }
+      }
+    },
+    "Ask the seller about: %@." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hãy hỏi người bán về: %@."
+          }
+        }
+      }
+    },
+    "Assigned to an organization at Apple" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đăng ký cho một tổ chức tại Apple"
+          }
+        }
+      }
+    },
+    "At rest 30 to 60 °C is common. Under heavy work the processor goes far higher, by design." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khi máy nghỉ, 30 đến 60 °C là bình thường. Khi làm việc nặng, chip được thiết kế để nóng hơn nhiều."
+          }
+        }
+      }
+    },
+    "Battery" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pin"
+          }
+        }
+      }
+    },
+    "Blocks kept back to replace worn ones. It starts at 100%." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phần dự trữ để thay cho các ô nhớ đã mòn. Lúc mới là 100%."
+          }
+        }
+      }
+    },
+    "Bluetooth" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth"
+          }
+        }
+      }
+    },
+    "Can only be read" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chỉ còn đọc được"
+          }
+        }
+      }
+    },
+    "Capacity" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dung lượng"
+          }
+        }
+      }
+    },
+    "Capacity, as macOS shows it" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dung lượng macOS hiển thị"
+          }
+        }
+      }
+    },
+    "Change it in Settings" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đổi trong Cài đặt"
+          }
+        }
+      }
+    },
+    "Charge cycles" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Số chu kỳ sạc"
+          }
+        }
+      }
+    },
+    "Charged to" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mức pin hiện tại"
+          }
+        }
+      }
+    },
+    "Charger" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bộ sạc"
+          }
+        }
+      }
+    },
+    "Charger power" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Công suất bộ sạc"
+          }
+        }
+      }
+    },
+    "Checks a Mac before you buy it, and tells you in plain words what it found." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiểm tra máy Mac trước khi bạn mua, và nói kết quả bằng lời dễ hiểu."
+          }
+        }
+      }
+    },
+    "Click iCloud, then See All, then Find My Mac." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bấm iCloud, rồi Xem tất cả (See All), rồi Tìm máy Mac (Find My Mac)."
+          }
+        }
+      }
+    },
+    "Closer to zero is stronger: −50 is strong, −80 is weak. It depends on the router and the walls." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Càng gần 0 càng mạnh: −50 là mạnh, −80 là yếu. Phụ thuộc vào bộ phát và tường nhà."
+          }
+        }
+      }
+    },
+    "Compare it with what the seller wrote." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So với những gì người bán đã ghi."
+          }
+        }
+      }
+    },
+    "Compare it with what the seller wrote. On most Macs it can’t be enlarged later." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So với những gì người bán đã ghi. Phần lớn máy Mac không nâng cấp được bộ nhớ về sau."
+          }
+        }
+      }
+    },
+    "Compare these lines with what the seller wrote, with the box and with the bottom of the Mac." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So các dòng này với những gì người bán đã ghi, với vỏ hộp và với mặt đáy máy."
+          }
+        }
+      }
+    },
+    "Condition, as macOS sees it" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tình trạng theo macOS"
+          }
+        }
+      }
+    },
+    "Connections" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kết nối"
+          }
+        }
+      }
+    },
+    "Cycles it was made for" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Số chu kỳ thiết kế"
+          }
+        }
+      }
+    },
+    "Dark" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tối"
+          }
+        }
+      }
+    },
+    "Data errors" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lỗi dữ liệu"
+          }
+        }
+      }
+    },
+    "Dims the screen and lights the keyboard. Cover the notch and read again: the number has to fall." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dùng để chỉnh độ sáng màn hình và đèn bàn phím. Che phần tai thỏ rồi đọc lại: con số phải giảm."
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xong"
+          }
+        }
+      }
+    },
+    "Drive" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ổ đĩa"
+          }
+        }
+      }
+    },
+    "Drive model" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiểu ổ đĩa"
+          }
+        }
+      }
+    },
+    "Drives made by Apple have a name that begins with APPLE SSD." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ổ đĩa của Apple có tên bắt đầu bằng APPLE SSD."
+          }
+        }
+      }
+    },
+    "Dry" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khô"
+          }
+        }
+      }
+    },
+    "Efficiency cores" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhân tiết kiệm điện"
+          }
+        }
+      }
+    },
+    "Encrypts the drive, so that nobody reads it without the password." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mã hoá ổ đĩa, để không ai đọc được khi không có mật khẩu."
+          }
+        }
+      }
+    },
+    "Erasing it does not help: it is managed again as soon as it is set up. Only the organization can release it." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xoá máy cũng không giúp gì: vừa cài lại xong là máy lại bị quản lý. Chỉ tổ chức đó mới gỡ được."
+          }
+        }
+      }
+    },
+    "Every Mac has one." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy Mac nào cũng có."
+          }
+        }
+      }
+    },
+    "Every Mac has Wi-Fi and Bluetooth. One that is not found is a fault of the Mac." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy Mac nào cũng có Wi-Fi và Bluetooth. Không tìm thấy nghĩa là máy bị hỏng phần đó."
+          }
+        }
+      }
+    },
+    "Everything read since the drive was new. Reading does not wear it." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tổng lượng đã đọc từ khi ổ còn mới. Đọc không làm mòn ổ."
+          }
+        }
+      }
+    },
+    "Everything that was read is good" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mọi thứ đọc được đều tốt"
+          }
+        }
+      }
+    },
+    "Everything written since the drive was new. It is what wears a drive." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tổng lượng đã ghi từ khi ổ còn mới. Ghi là thứ làm mòn ổ."
+          }
+        }
+      }
+    },
+    "Failing" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sắp hỏng"
+          }
+        }
+      }
+    },
+    "Fan speed" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tốc độ quạt"
+          }
+        }
+      }
+    },
+    "Fans" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quạt"
+          }
+        }
+      }
+    },
+    "Files that are left behind when a Mac was set up for an organization. They raise a question; they prove nothing." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Những tập tin còn sót lại khi máy từng được cài cho một tổ chức. Đáng để hỏi, nhưng chưa chứng minh được gì."
+          }
+        }
+      }
+    },
+    "FileVault" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FileVault"
+          }
+        }
+      }
+    },
+    "Find My" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tìm (Find My)"
+          }
+        }
+      }
+    },
+    "For a buyer it has to be off." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Với người mua, mục này phải tắt."
+          }
+        }
+      }
+    },
+    "For a buyer it has to be off. For the owner it is good when it is on." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Với người mua, khoá này phải tắt. Với chủ máy, khoá bật mới là tốt."
+          }
+        }
+      }
+    },
+    "For a buyer there must be none. On a work or school Mac it is normal." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Với người mua, phải không có gì. Trên máy của công ty hay trường học thì đây là chuyện bình thường."
+          }
+        }
+      }
+    },
+    "For the seller: free this Mac" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dành cho người bán: gỡ khoá máy này"
+          }
+        }
+      }
+    },
+    "Free" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Còn trống"
+          }
+        }
+      }
+    },
+    "Free for new files." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chỗ còn trống cho tập tin mới."
+          }
+        }
+      }
+    },
+    "From Apple’s list of supported models. A Mac that can’t run the newest macOS stops getting security updates after some years." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Theo danh sách máy được hỗ trợ của Apple. Máy không chạy được macOS mới nhất thì sau vài năm sẽ hết nhận bản vá bảo mật."
+          }
+        }
+      }
+    },
+    "Full Security" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bảo mật đầy đủ"
+          }
+        }
+      }
+    },
+    "Further from zero is quieter, and better." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Càng xa 0 càng ít nhiễu, càng tốt."
+          }
+        }
+      }
+    },
+    "Go" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đi"
+          }
+        }
+      }
+    },
+    "Good" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tốt"
+          }
+        }
+      }
+    },
+    "Good to know" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nên biết"
+          }
+        }
+      }
+    },
+    "Graphics" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đồ hoạ"
+          }
+        }
+      }
+    },
+    "Graphics cores" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhân đồ hoạ"
+          }
+        }
+      }
+    },
+    "Happens on a crash, or when the power button is held down. Every Mac has some; very many are worth a question." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xảy ra khi máy treo, hoặc khi giữ nút nguồn để tắt. Máy nào cũng có vài lần; quá nhiều thì nên hỏi."
+          }
+        }
+      }
+    },
+    "Has to be the same as on the bottom of the Mac and on the box. With it, checkcoverage.apple.com tells what guarantee is left." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phải trùng với số ở mặt đáy máy và trên hộp. Nhập số này vào checkcoverage.apple.com để xem còn bảo hành không."
+          }
+        }
+      }
+    },
+    "Hides what it means" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ẩn phần giải thích"
+          }
+        }
+      }
+    },
+    "Holds, of what it held when new" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Còn giữ được so với lúc mới"
+          }
+        }
+      }
+    },
+    "hottest of %@" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nóng nhất trong %@"
+          }
+        }
+      }
+    },
+    "Hottest sensor" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cảm biến nóng nhất"
+          }
+        }
+      }
+    },
+    "Hours in use" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Số giờ hoạt động"
+          }
+        }
+      }
+    },
+    "How full the battery is right now." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pin đang đầy bao nhiêu."
+          }
+        }
+      }
+    },
+    "How many sensors give a reading that makes sense." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Số cảm biến cho ra con số hợp lý."
+          }
+        }
+      }
+    },
+    "How much of the writing its maker expected of the drive is used up. At 100% it need not fail, but nobody promises anything any more." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã dùng hết bao nhiêu phần lượng ghi mà nhà sản xuất tính cho ổ này. Đến 100% ổ chưa chắc hỏng, nhưng không còn ai bảo đảm nữa."
+          }
+        }
+      }
+    },
+    "How to be sure nobody holds this Mac" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cách biết chắc máy không bị ai giữ quyền"
+          }
+        }
+      }
+    },
+    "How to Be Sure…" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cách biết chắc…"
+          }
+        }
+      }
+    },
+    "I want to buy it" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tôi muốn mua"
+          }
+        }
+      }
+    },
+    "Identity" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhận dạng máy"
+          }
+        }
+      }
+    },
+    "If it asks for somebody’s Apple Account, or says Remote Management, it is locked or belongs to an organization. Do not pay." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nếu máy hỏi Tài khoản Apple của người khác, hoặc hiện Quản lý từ xa (Remote Management), thì máy đang bị khoá hoặc thuộc một tổ chức. Đừng trả tiền."
+          }
+        }
+      }
+    },
+    "If it goes on to make a new account, nobody holds it. Then pay." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nếu máy cho đi tiếp đến bước tạo tài khoản mới thì không ai giữ quyền cả. Lúc đó hãy trả tiền."
+          }
+        }
+      }
+    },
+    "In DeviceNurse, press Read Again. Activation Lock has to say Off." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trong DeviceNurse, bấm Đọc lại. Dòng Khoá kích hoạt phải ghi là Tắt."
+          }
+        }
+      }
+    },
+    "It has to be dry." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phải khô."
+          }
+        }
+      }
+    },
+    "It holds %@ of what it held when it was new. Charge cycles so far: %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "It holds %1$@ of what it held when it was new. Charge cycles so far: %2$@."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pin còn giữ được %@ so với lúc mới. Số chu kỳ sạc đến nay: %@."
+          }
+        }
+      }
+    },
+    "It holds %@ of what it held when it was new. Charge cycles so far: %@. A new battery gives the lost hours back." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "It holds %1$@ of what it held when it was new. Charge cycles so far: %2$@. A new battery gives the lost hours back."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pin còn giữ được %@ so với lúc mới. Số chu kỳ sạc đến nay: %@. Thay pin mới là máy lại dùng được lâu như trước."
+          }
+        }
+      }
+    },
+    "It holds %@ of what it held when it was new. Charge cycles so far: %@. Plan for a new one, and count it in the price." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "It holds %1$@ of what it held when it was new. Charge cycles so far: %2$@. Plan for a new one, and count it in the price."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pin còn giữ được %@ so với lúc mới. Số chu kỳ sạc đến nay: %@. Hãy tính trước tiền thay pin khi trả giá."
+          }
+        }
+      }
+    },
+    "It is mine" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy của tôi"
+          }
+        }
+      }
+    },
+    "It is switched off. Switch it on and read again." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đang tắt. Hãy bật lên rồi đọc lại."
+          }
+        }
+      }
+    },
+    "It keeps no record of its health." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ổ này không ghi lại tình trạng của nó."
+          }
+        }
+      }
+    },
+    "It passed its own test and reports no errors." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ổ đã qua phần tự kiểm tra và không báo lỗi nào."
+          }
+        }
+      }
+    },
+    "It rises while a lot is read or written." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tăng lên khi đọc hoặc ghi nhiều."
+          }
+        }
+      }
+    },
+    "It runs on power from the wall." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy chạy bằng điện cắm trực tiếp."
+          }
+        }
+      }
+    },
+    "It still works. The lines below say what stands out." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ổ vẫn chạy. Các dòng dưới đây cho biết điểm đáng chú ý."
+          }
+        }
+      }
+    },
+    "It takes a minute. Nothing on the Mac is deleted." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chỉ mất khoảng một phút. Không có gì trên máy bị xoá."
+          }
+        }
+      }
+    },
+    "Its memory is not safe" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bộ nhớ đệm của ổ không còn an toàn"
+          }
+        }
+      }
+    },
+    "judged for a buyer" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "đánh giá cho người mua"
+          }
+        }
+      }
+    },
+    "judged for the owner" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "đánh giá cho chủ máy"
+          }
+        }
+      }
+    },
+    "Keeps software from changing macOS itself. It is on unless somebody switched it off on purpose." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ngăn phần mềm sửa đổi chính macOS. Luôn bật, trừ khi có người cố ý tắt."
+          }
+        }
+      }
+    },
+    "Kind of memory" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loại bộ nhớ"
+          }
+        }
+      }
+    },
+    "Language" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ngôn ngữ"
+          }
+        }
+      }
+    },
+    "Let it start again and choose a language. Connect it to Wi-Fi: without a network it can’t ask Apple." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Để máy khởi động lại rồi chọn ngôn ngữ. Nối Wi-Fi cho máy: không có mạng thì máy không hỏi Apple được."
+          }
+        }
+      }
+    },
+    "Let the seller erase the Mac: System Settings, General, Transfer or Reset, Erase All Content and Settings." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Để người bán xoá máy: Cài đặt hệ thống (System Settings), Cài đặt chung (General), Chuyển hoặc đặt lại (Transfer or Reset), Xoá tất cả nội dung và cài đặt (Erase All Content and Settings)."
+          }
+        }
+      }
+    },
+    "Lid angle" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Góc mở màn hình"
+          }
+        }
+      }
+    },
+    "Light" : {
+      "comment" : "The light look",
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sáng"
+          }
+        }
+      }
+    },
+    "Light around the Mac" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ánh sáng xung quanh"
+          }
+        }
+      }
+    },
+    "Liquid" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có nước"
+          }
+        }
+      }
+    },
+    "Liquid in a port" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nước trong cổng cắm"
+          }
+        }
+      }
+    },
+    "Loading" : {
+      "comment" : "Read aloud while content is on its way",
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đang tải"
+          }
+        }
+      }
+    },
+    "Locks" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khoá máy"
+          }
+        }
+      }
+    },
+    "Look at: %@." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nên xem: %@."
+          }
+        }
+      }
+    },
+    "macOS" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS"
+          }
+        }
+      }
+    },
+    "macOS asks for a service only when the battery can no longer be relied on." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS chỉ đề xuất bảo trì khi pin không còn đáng tin."
+          }
+        }
+      }
+    },
+    "macOS checks that no file of the system was changed. It is on unless somebody switched it off on purpose." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS kiểm tra để chắc rằng không tập tin hệ thống nào bị sửa. Luôn bật, trừ khi có người cố ý tắt."
+          }
+        }
+      }
+    },
+    "macOS did not give this value." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS không cho biết giá trị này."
+          }
+        }
+      }
+    },
+    "macOS gave an answer this app does not know." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS trả lời theo cách app này chưa biết."
+          }
+        }
+      }
+    },
+    "macOS has to say that it is good." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS phải báo là tốt."
+          }
+        }
+      }
+    },
+    "macOS runs inside an app here. Nothing on these pages says anything about the computer under it." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS đang chạy bên trong một app. Các trang này không nói lên điều gì về chiếc máy thật bên dưới."
+          }
+        }
+      }
+    },
+    "Made for %@" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thiết kế cho %@"
+          }
+        }
+      }
+    },
+    "Made for the region" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sản xuất cho thị trường"
+          }
+        }
+      }
+    },
+    "Managed by an organization" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bị một tổ chức quản lý"
+          }
+        }
+      }
+    },
+    "Managed by nobody else" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không bị ai khác quản lý"
+          }
+        }
+      }
+    },
+    "Memory" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bộ nhớ"
+          }
+        }
+      }
+    },
+    "Model" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiểu máy"
+          }
+        }
+      }
+    },
+    "Model identifier" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mã kiểu máy"
+          }
+        }
+      }
+    },
+    "Move the lid and read again: the number has to follow." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gập mở màn hình rồi đọc lại: con số phải thay đổi theo."
+          }
+        }
+      }
+    },
+    "Newest macOS it can run" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS mới nhất chạy được"
+          }
+        }
+      }
+    },
+    "No" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không"
+          }
+        }
+      }
+    },
+    "No lock was found" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không tìm thấy khoá nào"
+          }
+        }
+      }
+    },
+    "No lock, but there are questions" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không bị khoá, nhưng có điểm cần hỏi"
+          }
+        }
+      }
+    },
+    "No longer reliable" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không còn đáng tin"
+          }
+        }
+      }
+    },
+    "No problem found, %lld things are worth a look" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không thấy vấn đề, có %lld điểm nên xem"
+          }
+        }
+      }
+    },
+    "No problem found, one thing is worth a look" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không thấy vấn đề, có một điểm nên xem"
+          }
+        }
+      }
+    },
+    "No sensor answers" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không cảm biến nào trả lời"
+          }
+        }
+      }
+    },
+    "No sign" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chưa thấy"
+          }
+        }
+      }
+    },
+    "No sign of it on this Mac. That is not proof." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chưa thấy dấu hiệu trên máy, nhưng chưa phải là bằng chứng."
+          }
+        }
+      }
+    },
+    "None" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không có"
+          }
+        }
+      }
+    },
+    "Not all of the locks could be read" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chưa đọc được hết các khoá"
+          }
+        }
+      }
+    },
+    "Not everything could be tried" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chưa thử được hết"
+          }
+        }
+      }
+    },
+    "Not found" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không tìm thấy"
+          }
+        }
+      }
+    },
+    "Not on this Mac" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy này không có"
+          }
+        }
+      }
+    },
+    "Not tested" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chưa thử"
+          }
+        }
+      }
+    },
+    "Nothing on this Mac says that it belongs to somebody else. Only Apple’s servers know for certain: see how to be sure." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không có gì trên máy cho thấy máy thuộc về người khác. Chỉ máy chủ của Apple mới biết chắc: xem cách biết chắc."
+          }
+        }
+      }
+    },
+    "Off" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tắt"
+          }
+        }
+      }
+    },
+    "On" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bật"
+          }
+        }
+      }
+    },
+    "On a Mac from work or school that is normal. If you bought it for yourself, ask where it came from." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Với máy của công ty hay trường học thì đây là chuyện bình thường. Nếu bạn tự mua máy, hãy hỏi lại nguồn gốc của nó."
+          }
+        }
+      }
+    },
+    "On a Mac the drive is switched off and on often, so a high number is normal." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trên máy Mac, ổ đĩa được tắt mở liên tục nên con số lớn là bình thường."
+          }
+        }
+      }
+    },
+    "On a real Mac that is unusual. Read again." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Với máy Mac thật thì điều này bất thường. Hãy đọc lại."
+          }
+        }
+      }
+    },
+    "On Macs with Apple silicon the fans often stand still until there is real work." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trên máy dùng chip Apple, quạt thường đứng yên cho đến khi máy làm việc nặng."
+          }
+        }
+      }
+    },
+    "On this Mac, open System Settings and click your name." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trên máy này, mở Cài đặt hệ thống (System Settings) và bấm vào tên của bạn."
+          }
+        }
+      }
+    },
+    "On, as it leaves the factory." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phải bật, như khi xuất xưởng."
+          }
+        }
+      }
+    },
+    "One cycle is one full charge used up, in one go or in parts." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Một chu kỳ là dùng hết một lần sạc đầy, liền một mạch hay chia nhiều lần."
+          }
+        }
+      }
+    },
+    "One is worth a question." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có một cái là nên hỏi."
+          }
+        }
+      }
+    },
+    "One problem to look into" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có một vấn đề cần xử lý"
+          }
+        }
+      }
+    },
+    "One problem to solve before you pay" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có một vấn đề phải xử lý trước khi trả tiền"
+          }
+        }
+      }
+    },
+    "One trace is worth a question. None proves nothing." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có một dấu vết là nên hỏi. Không có dấu vết nào thì cũng chưa chứng minh được gì."
+          }
+        }
+      }
+    },
+    "Only Apple’s servers know for certain, and a Mac asks them while it is set up." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chỉ máy chủ của Apple mới biết chắc, và máy Mac hỏi các máy chủ đó khi được cài đặt lần đầu."
+          }
+        }
+      }
+    },
+    "Overview" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tổng quan"
+          }
+        }
+      }
+    },
+    "Part by part" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Từng phần"
+          }
+        }
+      }
+    },
+    "Part number" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mã sản phẩm"
+          }
+        }
+      }
+    },
+    "Passed" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đạt"
+          }
+        }
+      }
+    },
+    "Performance cores" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhân hiệu năng cao"
+          }
+        }
+      }
+    },
+    "Problem" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có vấn đề"
+          }
+        }
+      }
+    },
+    "Processor" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bộ xử lý"
+          }
+        }
+      }
+    },
+    "Profiles installed by hand" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hồ sơ cài thủ công"
+          }
+        }
+      }
+    },
+    "Profiles of an organization" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hồ sơ của một tổ chức"
+          }
+        }
+      }
+    },
+    "Protected, and managed by nobody else" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Được bảo vệ, không bị ai khác quản lý"
+          }
+        }
+      }
+    },
+    "Protections of macOS" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Các lớp bảo vệ của macOS"
+          }
+        }
+      }
+    },
+    "Read Again" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đọc lại"
+          }
+        }
+      }
+    },
+    "Read again. A line that stays empty is neither a good sign nor a bad one." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hãy đọc lại. Dòng vẫn trống thì không phải dấu hiệu tốt, cũng không phải xấu."
+          }
+        }
+      }
+    },
+    "read in %@" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "đọc trong %@"
+          }
+        }
+      }
+    },
+    "Read so far" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã đọc"
+          }
+        }
+      }
+    },
+    "Reading this Mac…" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đang đọc máy này…"
+          }
+        }
+      }
+    },
+    "Reduced" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã hạ mức"
+          }
+        }
+      }
+    },
+    "Released %@" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phát hành %@"
+          }
+        }
+      }
+    },
+    "Running without being installed: nothing is kept on this Mac." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đang chạy mà không cài đặt: không lưu gì trên máy này."
+          }
+        }
+      }
+    },
+    "Save what is on it now. In most Macs the drive is part of the main board and costs a lot to replace." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hãy sao lưu dữ liệu ngay. Ở phần lớn máy Mac, ổ nằm liền trên bo mạch chính và thay rất tốn tiền."
+          }
+        }
+      }
+    },
+    "Screen Time makes these by itself. They are nobody’s management." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thời gian sử dụng tự tạo ra các hồ sơ này. Không phải do ai quản lý máy."
+          }
+        }
+      }
+    },
+    "Screen Time profiles" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hồ sơ của Thời gian sử dụng"
+          }
+        }
+      }
+    },
+    "Secure startup" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khởi động an toàn"
+          }
+        }
+      }
+    },
+    "Sensors" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cảm biến"
+          }
+        }
+      }
+    },
+    "Serial number" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Số sê-ri"
+          }
+        }
+      }
+    },
+    "Service recommended" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đề xuất bảo trì"
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cài đặt"
+          }
+        }
+      }
+    },
+    "Settings installed from a file. Many are harmless, such as one for a Wi-Fi network. Ask what each is for, or remove it in System Settings." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Các cài đặt được thêm từ một tập tin. Nhiều hồ sơ vô hại, ví dụ hồ sơ cho mạng Wi-Fi. Hãy hỏi từng cái dùng để làm gì, hoặc gỡ trong Cài đặt hệ thống."
+          }
+        }
+      }
+    },
+    "Settings that an organization put on this Mac and that its user can’t remove." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Các cài đặt do một tổ chức đưa vào máy, người dùng không gỡ được."
+          }
+        }
+      }
+    },
+    "Settings…" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cài đặt…"
+          }
+        }
+      }
+    },
+    "Show the Seller How…" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chỉ cho người bán…"
+          }
+        }
+      }
+    },
+    "Shows what it means" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiện phần giải thích"
+          }
+        }
+      }
+    },
+    "Signed system volume" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ổ hệ thống có chữ ký"
+          }
+        }
+      }
+    },
+    "Size" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kích thước"
+          }
+        }
+      }
+    },
+    "Some models feel liquid in a USB-C port and stop charging through it." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Một số kiểu máy nhận ra nước trong cổng USB-C và ngừng sạc qua cổng đó."
+          }
+        }
+      }
+    },
+    "Somebody blocked the servers of Apple that know it. Do not pay before you have seen how to be sure." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có người đã chặn các máy chủ của Apple nắm thông tin này. Đừng trả tiền trước khi xem cách biết chắc."
+          }
+        }
+      }
+    },
+    "Somebody blocked the servers of Apple that know it. Find out who did it, and why." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có người đã chặn các máy chủ của Apple nắm thông tin này. Hãy tìm hiểu ai làm và vì sao."
+          }
+        }
+      }
+    },
+    "Somebody told this Mac not to reach the servers that know whether it belongs to an organization. That is how such a Mac is made to look free." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có người đã cấm máy này liên lạc với các máy chủ biết máy có thuộc tổ chức nào không. Đó là cách làm cho máy của tổ chức trông như máy bình thường."
+          }
+        }
+      }
+    },
+    "Something here is worth a look" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có điểm nên xem lại"
+          }
+        }
+      }
+    },
+    "Spare blocks are running out" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sắp hết phần dự trữ"
+          }
+        }
+      }
+    },
+    "Spare blocks left" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phần dự trữ còn lại"
+          }
+        }
+      }
+    },
+    "Standing still" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đứng yên"
+          }
+        }
+      }
+    },
+    "Starts only a macOS that Apple has signed. Full Security is how every Mac leaves the factory." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chỉ khởi động macOS có chữ ký của Apple. Máy nào xuất xưởng cũng ở mức Bảo mật đầy đủ."
+          }
+        }
+      }
+    },
+    "Switch it off and type the password of your Apple Account." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tắt đi rồi nhập mật khẩu Tài khoản Apple của bạn."
+          }
+        }
+      }
+    },
+    "Switch on Wi-Fi and Bluetooth, then read again." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bật Wi-Fi và Bluetooth, rồi đọc lại."
+          }
+        }
+      }
+    },
+    "System" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Theo hệ thống"
+          }
+        }
+      }
+    },
+    "System Integrity Protection" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bảo vệ toàn vẹn hệ thống"
+          }
+        }
+      }
+    },
+    "Temperature" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhiệt độ"
+          }
+        }
+      }
+    },
+    "Temperature sensors" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cảm biến nhiệt độ"
+          }
+        }
+      }
+    },
+    "The battery could not be read completely" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chưa đọc được đầy đủ về pin"
+          }
+        }
+      }
+    },
+    "The battery itself says how many cycles it was made for." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chính pin cho biết nó được thiết kế cho bao nhiêu chu kỳ."
+          }
+        }
+      }
+    },
+    "The Check" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiểm tra"
+          }
+        }
+      }
+    },
+    "The cores for heavy work." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Các nhân dành cho việc nặng."
+          }
+        }
+      }
+    },
+    "The cores for light work, which save the battery." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Các nhân dành cho việc nhẹ, giúp tiết kiệm pin."
+          }
+        }
+      }
+    },
+    "The country it was made to be sold in, for example LL for the United States and J for Japan. It decides the keyboard and the plug, and a guarantee can depend on it." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nước mà máy được sản xuất để bán, ví dụ LL là Mỹ, J là Nhật. Mã này quyết định kiểu bàn phím và phích cắm, và có thể ảnh hưởng đến bảo hành."
+          }
+        }
+      }
+    },
+    "The drive could not be read completely" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chưa đọc được đầy đủ về ổ đĩa"
+          }
+        }
+      }
+    },
+    "The drive has to pass." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ổ phải đạt."
+          }
+        }
+      }
+    },
+    "The drive tests itself all the time. When it says that it is failing, save what is on it at once." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ổ đĩa luôn tự kiểm tra. Khi ổ báo sắp hỏng, hãy sao lưu dữ liệu ngay."
+          }
+        }
+      }
+    },
+    "The drive’s own health test" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ổ đĩa tự kiểm tra (SMART)"
+          }
+        }
+      }
+    },
+    "The fastest the fans are allowed to turn." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tốc độ cao nhất mà quạt được phép quay."
+          }
+        }
+      }
+    },
+    "The figure in System Settings. macOS rounds it, and evens it out over days." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con số trong Cài đặt hệ thống. macOS làm tròn và lấy trung bình qua nhiều ngày."
+          }
+        }
+      }
+    },
+    "The lines below say what is missing, and why." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Các dòng dưới đây cho biết thiếu gì và vì sao."
+          }
+        }
+      }
+    },
+    "The Mac is tied to an Apple Account. After it is erased, macOS asks for that account: without its password nobody can use the Mac." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy gắn với một Tài khoản Apple. Sau khi xoá máy, macOS sẽ hỏi tài khoản đó: không có mật khẩu thì không ai dùng được máy."
+          }
+        }
+      }
+    },
+    "The macOS that runs now." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bản macOS đang chạy."
+          }
+        }
+      }
+    },
+    "The name Apple’s software uses for this model." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tên mà phần mềm của Apple dùng cho kiểu máy này."
+          }
+        }
+      }
+    },
+    "The newest one that both this Mac and the router know." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chuẩn mới nhất mà cả máy này lẫn bộ phát đều hỗ trợ."
+          }
+        }
+      }
+    },
+    "The numbers are from the moment of reading. Read again to see them change." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Các con số là của lúc đọc. Đọc lại để thấy chúng thay đổi."
+          }
+        }
+      }
+    },
+    "The part that draws the screen. The same model is sold with more or fewer cores." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phần vẽ hình lên màn hình. Cùng một kiểu máy có bản nhiều nhân, bản ít nhân."
+          }
+        }
+      }
+    },
+    "The ports have to be tried by hand, with a cable in each of them." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Các cổng thì phải thử bằng tay, cắm cáp vào từng cổng."
+          }
+        }
+      }
+    },
+    "The seller is not here? They can sign in at iCloud.com/find on any device, choose this Mac and remove it." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Người bán không có mặt? Họ có thể đăng nhập iCloud.com/find trên thiết bị bất kỳ, chọn máy này rồi xoá khỏi tài khoản."
+          }
+        }
+      }
+    },
+    "The sensors answer" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Các cảm biến đều trả lời"
+          }
+        }
+      }
+    },
+    "The tool of macOS took too long to answer." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Công cụ của macOS trả lời quá lâu."
+          }
+        }
+      }
+    },
+    "The type of memory and who made it." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loại bộ nhớ và hãng sản xuất."
+          }
+        }
+      }
+    },
+    "Theme" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sáng hay tối"
+          }
+        }
+      }
+    },
+    "There has to be none." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phải không có gì."
+          }
+        }
+      }
+    },
+    "There has to be none. A warning about heat alone can pass." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phải không có gì. Riêng cảnh báo về nhiệt có thể tự hết."
+          }
+        }
+      }
+    },
+    "There is liquid in a port" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có nước trong cổng cắm"
+          }
+        }
+      }
+    },
+    "These settings last until you quit: DeviceNurse is not installed on this Mac. To keep them, move it to the Applications folder." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Các cài đặt này chỉ giữ đến khi bạn thoát, vì DeviceNurse chưa được cài trên máy này. Muốn giữ lại, hãy chuyển app vào thư mục Ứng dụng."
+          }
+        }
+      }
+    },
+    "This account may not read it." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tài khoản này không được phép đọc."
+          }
+        }
+      }
+    },
+    "This battery is in good shape" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pin này còn tốt"
+          }
+        }
+      }
+    },
+    "This battery is worn" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pin này đã chai"
+          }
+        }
+      }
+    },
+    "This drive is failing" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ổ đĩa này sắp hỏng"
+          }
+        }
+      }
+    },
+    "This drive is in good shape" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ổ đĩa này còn tốt"
+          }
+        }
+      }
+    },
+    "This drive needs a closer look" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ổ đĩa này cần xem kỹ hơn"
+          }
+        }
+      }
+    },
+    "This is not a real Mac" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đây không phải máy Mac thật"
+          }
+        }
+      }
+    },
+    "This Mac" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy này"
+          }
+        }
+      }
+    },
+    "This Mac belongs to an organization" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy này thuộc về một tổ chức"
+          }
+        }
+      }
+    },
+    "This Mac has no battery" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy này không có pin"
+          }
+        }
+      }
+    },
+    "This Mac is kept from asking who it belongs to" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy này bị chặn, không hỏi được mình thuộc về ai"
+          }
+        }
+      }
+    },
+    "This Mac is still locked to someone" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy này vẫn còn bị khoá"
+          }
+        }
+      }
+    },
+    "This macOS runs inside an app on another computer. What is read here says nothing about a real Mac." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS này chạy bên trong một app trên máy khác. Những gì đọc được ở đây không nói lên điều gì về máy Mac thật."
+          }
+        }
+      }
+    },
+    "Time the drive was at work, not the time the Mac was on. A Mac sold as new has very few." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thời gian ổ đĩa làm việc, không phải thời gian máy bật. Máy bán là máy mới thì con số này rất nhỏ."
+          }
+        }
+      }
+    },
+    "Times switched on" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Số lần bật nguồn"
+          }
+        }
+      }
+    },
+    "Times the drive could not give back what was written to it." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Số lần ổ không trả lại được dữ liệu đã ghi."
+          }
+        }
+      }
+    },
+    "Times the power was cut" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Số lần mất điện đột ngột"
+          }
+        }
+      }
+    },
+    "Too hot" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quá nóng"
+          }
+        }
+      }
+    },
+    "Top fan speed" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tốc độ quạt tối đa"
+          }
+        }
+      }
+    },
+    "Traces of an organization" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dấu vết của một tổ chức"
+          }
+        }
+      }
+    },
+    "Unplug everything and let the Mac dry. On a Mac for sale it is a reason to stop." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rút hết dây và để máy khô. Nếu là máy đang bán thì đây là lý do để dừng lại."
+          }
+        }
+      }
+    },
+    "Version %@" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phiên bản %@"
+          }
+        }
+      }
+    },
+    "Virtual machine" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy ảo"
+          }
+        }
+      }
+    },
+    "Warnings from the drive" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cảnh báo từ ổ đĩa"
+          }
+        }
+      }
+    },
+    "Wear" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Độ mòn"
+          }
+        }
+      }
+    },
+    "Website" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trang web"
+          }
+        }
+      }
+    },
+    "What a buyer or a repair shop will ask you." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Những điều người mua hay thợ sửa máy sẽ hỏi bạn."
+          }
+        }
+      }
+    },
+    "What a full charge holds now, compared with a new battery. A worn battery is safe to use; it runs out sooner." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lượng điện khi sạc đầy hiện nay so với pin mới. Pin chai vẫn dùng an toàn, chỉ là nhanh hết hơn."
+          }
+        }
+      }
+    },
+    "What counts" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Điểm quan trọng"
+          }
+        }
+      }
+    },
+    "What it is held against" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So với mốc nào"
+          }
+        }
+      }
+    },
+    "What it means" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nghĩa là gì"
+          }
+        }
+      }
+    },
+    "What the charger can give. Too little charges slowly, or not at all under heavy work." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Công suất bộ sạc cấp được. Thấp quá thì sạc chậm, hoặc không sạc được khi máy làm việc nặng."
+          }
+        }
+      }
+    },
+    "What the charger says it is. One without a name is not made by Apple, which need not be bad." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tên mà bộ sạc tự khai. Không có tên nghĩa là không phải của Apple, nhưng chưa chắc đã xấu."
+          }
+        }
+      }
+    },
+    "What the drive itself calls critical." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Những gì chính ổ đĩa coi là nghiêm trọng."
+          }
+        }
+      }
+    },
+    "What this Mac and the router agreed on, not the speed of the internet." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tốc độ mà máy và bộ phát thống nhất với nhau, không phải tốc độ internet."
+          }
+        }
+      }
+    },
+    "What this Mac is" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy này là máy gì"
+          }
+        }
+      }
+    },
+    "Where it was read" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đọc từ đâu"
+          }
+        }
+      }
+    },
+    "Whether this Mac has a radio that answers." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy có bộ thu phát và bộ đó có trả lời hay không."
+          }
+        }
+      }
+    },
+    "While Find My is on, Activation Lock is too. The seller has to switch it off." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khi Tìm (Find My) bật thì Khoá kích hoạt cũng bật. Người bán phải tắt đi."
+          }
+        }
+      }
+    },
+    "Who still has a say over this Mac" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ai còn quyền với máy này"
+          }
+        }
+      }
+    },
+    "Wi-Fi" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wi-Fi"
+          }
+        }
+      }
+    },
+    "Wi-Fi and Bluetooth answer" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wi-Fi và Bluetooth đều trả lời"
+          }
+        }
+      }
+    },
+    "Wi-Fi noise" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhiễu Wi-Fi"
+          }
+        }
+      }
+    },
+    "Wi-Fi signal" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sóng Wi-Fi"
+          }
+        }
+      }
+    },
+    "Wi-Fi speed" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tốc độ Wi-Fi"
+          }
+        }
+      }
+    },
+    "Wi-Fi standard in use" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chuẩn Wi-Fi đang dùng"
+          }
+        }
+      }
+    },
+    "Works" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoạt động"
+          }
+        }
+      }
+    },
+    "worn" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "đã mòn"
+          }
+        }
+      }
+    },
+    "Worth a look" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nên xem"
+          }
+        }
+      }
+    },
+    "Worth a look from %@" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nên xem từ %@"
+          }
+        }
+      }
+    },
+    "Worth a look from %@, which is this app’s own choice. Used up at %@, as its maker sees it." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Worth a look from %1$@, which is this app’s own choice. Used up at %2$@, as its maker sees it."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nên xem từ %@, mốc do app này tự chọn. Coi như hết ở %@, theo nhà sản xuất."
+          }
+        }
+      }
+    },
+    "Written so far" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã ghi"
+          }
+        }
+      }
+    },
+    "Yes" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

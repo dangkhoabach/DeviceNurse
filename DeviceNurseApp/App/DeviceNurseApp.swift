@@ -1,27 +1,36 @@
-import DeviceNurseCore
-import DeviceNurseReaders
 import SwiftUI
 
 @main
 struct DeviceNurseApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+    @Environment(\.openWindow) private var openWindow
+    private let navigation = Navigation.shared, checkup = Checkup.shared
+
     var body: some Scene {
-        Window(Text(verbatim: "DeviceNurse"), id: "main") { ReadingsList() }
-    }
-}
-
-/// Every line as it was read, until the overview takes its place.
-struct ReadingsList: View {
-    @State private var groups: [(group: CheckGroup, lines: [Line])] = []
-
-    var body: some View {
-        List(groups, id: \.group) { found in
-            Section(found.group.rawValue) {
-                ForEach(found.lines.filter { !$0.id.isPrivate }, id: \.id) { line in
-                    LabeledContent(line.id.rawValue) { Text(verbatim: "\(line.reading)") }
+        let _ = WindowPresenter.openWindow = openWindow
+        Window(Text(verbatim: "DeviceNurse"), id: WindowPresenter.mainWindowID) {
+            ContentView().environment(\.locale, AppLocale.selected.locale)
+        }
+        .defaultSize(width: 1180, height: 760)
+        .windowResizability(.contentMinSize)
+        .windowToolbarStyle(.unified(showsTitle: false))
+        // The menu is outside the window's `\.locale`: its titles come from the table of the app's own language.
+        .commands {
+            CommandGroup(replacing: .appInfo) { Button(words("About DeviceNurse")) { AboutWindow.show() } }
+            CommandGroup(replacing: .appSettings) {
+                Button(words("Settings…")) { WindowPresenter.show(); navigation.page = .settings }.keyboardShortcut(",")
+            }
+            CommandGroup(replacing: .newItem) {}
+            CommandGroup(before: .toolbar) {
+                Button(words("Read Again")) { checkup.read() }.keyboardShortcut("r").disabled(checkup.isReading)
+                Divider()
+            }
+            CommandMenu(words("Go")) {
+                Button(words("Overview")) { navigation.page = .overview }.keyboardShortcut("1")
+                ForEach(Array(Navigation.groups.enumerated()), id: \.element) { index, group in
+                    Button(Wording.name(group)) { navigation.page = .group(group) }.keyboardShortcut(KeyEquivalent(Character("\(index + 2)")))
                 }
             }
         }
-        .frame(minWidth: 480, minHeight: 360)
-        .task { for await (group, lines) in Scan.run() { groups.append((group, lines)) } }
     }
 }

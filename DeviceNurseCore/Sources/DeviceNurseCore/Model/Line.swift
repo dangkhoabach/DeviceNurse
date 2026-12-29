@@ -29,7 +29,7 @@ public enum Value: Sendable, Codable, Equatable {
 }
 
 /// Why a value could not be read. A line that could not be read never counts as good.
-public enum ReadFailure: String, Sendable, Codable {
+public enum ReadFailure: String, Sendable, Codable, CaseIterable {
     /// macOS does not have the value, or no longer under the name it is known by.
     case missing
     /// This account may not read it.
