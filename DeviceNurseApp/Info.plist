@@ -20,5 +20,9 @@
 	<string>1.0.0</string>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.utilities</string>
+	<key>NSCameraUsageDescription</key>
+	<string>To show you what the camera sees, so that you can tell whether it works. No picture is kept or sent.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>To play back what the microphone hears and to measure the speakers. No recording is kept or sent.</string>
 </dict>
 </plist>

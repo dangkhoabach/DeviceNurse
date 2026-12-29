@@ -23,9 +23,11 @@ struct AppTests {
         let visitor = Preferences(nil)
         #expect(visitor.purpose == .buying)
 
-        let name = "DeviceNurseTests.\(UUID().uuidString)"
-        let defaults = try #require(UserDefaults(suiteName: name))
-        defer { defaults.removePersistentDomain(forName: name) }
+        // Named by a path, the settings are a file there: in the library an emptied one would stay behind.
+        let folder = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let defaults = try #require(UserDefaults(suiteName: folder.appending(path: "settings").path))
         let owner = Preferences(defaults)
         #expect(owner.purpose == .owning)
         owner.purpose = .buying

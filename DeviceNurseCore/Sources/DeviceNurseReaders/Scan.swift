@@ -40,6 +40,12 @@ public enum Scan {
         case .storage:
             let profile = await rest.value
             return await offMain { StorageReader.read(profile) }
+        case .screen:
+            return await ScreenReader.read()
+        case .keyboard:
+            return await offMain { KeyboardReader.read() }
+        case .sound:
+            return await offMain { SoundReader.read() }
         case .connections:
             let profile = await rest.value
             return await offMain { ConnectionsReader.read(profile) }

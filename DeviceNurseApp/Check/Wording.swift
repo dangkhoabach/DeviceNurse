@@ -11,6 +11,9 @@ enum Wording {
         case .identity: words("Identity")
         case .battery: words("Battery")
         case .storage: words("Drive")
+        case .screen: words("Screen")
+        case .keyboard: words("Keys and trackpad")
+        case .sound: words("Sound and camera")
         case .connections: words("Connections")
         case .sensors: words("Sensors")
         }
@@ -22,6 +25,9 @@ enum Wording {
         case .identity: "laptopcomputer"
         case .battery: "battery.75percent"
         case .storage: "internaldrive"
+        case .screen: "display"
+        case .keyboard: "keyboard"
+        case .sound: "speaker.wave.2"
         case .connections: "wifi"
         case .sensors: "thermometer.medium"
         }
@@ -102,12 +108,41 @@ enum Wording {
         case .drivePowerCycles: words("Times switched on")
         case .driveUnsafeShutdowns: words("Times the power was cut")
 
+        case .screenPixels: words("Resolution")
+        case .screenSize: words("Size")
+        case .screenRate: words("Pictures a second")
+        case .screenHDR: words("HDR")
+        case .screenSpots: words("Dead or bright dots")
+        case .screenEvenness: words("Evenness")
+        case .screenSmoothness: words("Smooth movement")
+        case .screenMeasuredRate: words("Pictures a second, counted")
+        case .screenBrightnessKeys: words("Brightness keys")
+
+        case .keyboardLayout: words("Shape of the keyboard")
+        case .keys: words("Keys")
+        case .keysAnswered: words("Keys that answered")
+        case .faultyKeys: words("Keys that typed twice or stayed down")
+        case .keyboardBacklight: words("Light under the keys")
+        case .trackpad: words("Trackpad")
+        case .trackpadArea: words("Surface that felt a finger")
+        case .touchID: words("Touch ID")
+
+        case .speakers: words("Speakers")
+        case .microphone: words("Microphone")
+        case .soundMeasurement: words("Speakers and microphone, measured")
+        case .soundMeasured: words("What the Mac heard")
+        case .headphones: words("Headphone jack")
+        case .camera: words("Camera")
+
         case .wifi: words("Wi-Fi")
         case .wifiSignal: words("Wi-Fi signal")
         case .wifiNoise: words("Wi-Fi noise")
         case .wifiRate: words("Wi-Fi speed")
         case .wifiStandard: words("Wi-Fi standard in use")
         case .bluetooth: words("Bluetooth")
+        case .portList: words("Ports of this Mac")
+        case .ports: words("Ports")
+        case .portsAnswered: words("Ports that answered")
 
         case .temperatureSensors: words("Temperature sensors")
         case .hottestSensor: words("Hottest sensor")
@@ -117,6 +152,9 @@ enum Wording {
         case .lidAngle: words("Lid angle")
         case .ambientLight: words("Light around the Mac")
         case .liquidInPort: words("Liquid in a port")
+        case .lidMovement: words("Lid and its sensor")
+        case .lightChange: words("Light sensor")
+        case .partsAndService: words("Replaced parts")
         }
     }
 
@@ -178,20 +216,52 @@ enum Wording {
         case .driveUnsafeShutdowns: words("Happens on a crash, or when the power button is held down. Every Mac has some; very many are worth a question.")
         case .driveTemperature: words("It rises while a lot is read or written.")
 
+        case .screenPixels: words("What the panel itself has. macOS usually draws fewer, larger points.")
+        case .screenSize: words("From corner to corner. Compare it with what the seller wrote.")
+        case .screenRate: words("The most this screen can show. 120 is what Apple calls ProMotion.")
+        case .screenHDR: words("Whether parts of a picture can be brighter than plain white.")
+        case .screenSpots: words("A dot that stays dark or bright is a fault of the panel and does not heal. On a laptop only the whole screen can be replaced.")
+        case .screenEvenness: words("Dark corners, colored patches and shapes that stay are signs of a worn or damaged panel.")
+        case .screenSmoothness: words("A screen made for 120 pictures a second that shows fewer looks as if it stutters.")
+        case .screenMeasuredRate: words("Counted for three seconds while something moved.")
+        case .screenBrightnessKeys: words("They show that the light behind the screen can be controlled.")
+
+        case .keyboardLayout: words("Follows the country the Mac was made for. The Return key tells it: wide, tall, or tall with keys for Japanese.")
+        case .keys: words("On most MacBooks one broken key means a new upper half of the case.")
+        case .keysAnswered: words("Without the top row, whose keys macOS may keep for itself.")
+        case .faultyKeys: words("Dirt or wear makes a key type twice or hang. Cleaning can help.")
+        case .keyboardBacklight: words("A dark spot under single keys often comes from liquid.")
+        case .trackpad: words("A part that feels nothing often means that the battery under it has swollen, or that the Mac was dropped.")
+        case .trackpadArea: words("How much of the surface a finger has reached.")
+        case .touchID: words("The sensor belongs to this one Mac. Only Apple can pair a new one with it.")
+
+        case .speakers: words("Rattling often comes from dust, or from a speaker that was driven too loud.")
+        case .microphone: words("Needed for every call.")
+        case .soundMeasurement: words("Finds a side that is silent and a microphone that is dead. Whether it sounds good is for ears to say.")
+        case .soundMeasured: words("What the Mac made of the tones it played.")
+        case .headphones: words("Crackling while the plug turns means that the contacts are worn.")
+        case .camera: words("Spots or a tint in the picture come from dirt behind the glass or from a damaged sensor.")
+
         case .wifi, .bluetooth: words("Whether this Mac has a radio that answers.")
         case .wifiSignal: words("Closer to zero is stronger: −50 is strong, −80 is weak. It depends on the router and the walls.")
         case .wifiNoise: words("Further from zero is quieter, and better.")
         case .wifiRate: words("What this Mac and the router agreed on, not the speed of the internet.")
         case .wifiStandard: words("The newest one that both this Mac and the router know.")
+        case .portList: words("The sockets this Mac says it has.")
+        case .ports: words("A port with a loose or dead contact is easy to miss, and is part of the main board on many Macs.")
+        case .portsAnswered: words("Where something was plugged in and the Mac noticed.")
 
         case .temperatureSensors: words("How many sensors give a reading that makes sense.")
         case .hottestSensor: words("At rest 30 to 60 °C is common. Under heavy work the processor goes far higher, by design.")
         case .fans: words("A MacBook Air with Apple silicon has none, by design.")
         case .fanSpeed: words("On Macs with Apple silicon the fans often stand still until there is real work.")
         case .fanTopSpeed: words("The fastest the fans are allowed to turn.")
-        case .lidAngle: words("Move the lid and read again: the number has to follow.")
-        case .ambientLight: words("Dims the screen and lights the keyboard. Cover the notch and read again: the number has to fall.")
+        case .lidAngle: words("How far the lid is open, at the moment of reading.")
+        case .ambientLight: words("The sensor dims the screen and lights the keyboard.")
         case .liquidInPort: words("Some models feel liquid in a USB-C port and stop charging through it.")
+        case .lidMovement: words("The sensor tells macOS when to sleep. After a repair it can be missing or out of step.")
+        case .lightChange: words("Without it the screen no longer adapts to the room. It sits in the screen, so a new screen can be the reason.")
+        case .partsAndService: words("Apple’s own list of what was replaced. A part that is not from Apple need not be bad, but the price should know about it.")
         }
     }
 
@@ -216,6 +286,24 @@ enum Wording {
         case .driveMediaErrors: words("There has to be none.")
         case .wifi, .bluetooth: words("Every Mac has one.")
         case .liquidInPort: words("It has to be dry.")
+        case .screenSpots: words("Not a single dot.")
+        case .screenEvenness: words("The same gray everywhere.")
+        case .screenSmoothness: words("As many pictures as the screen promises.")
+        case .screenBrightnessKeys: words("The value has to follow the keys.")
+        case .keys: words("Every key has to answer.")
+        case .faultyKeys: words("None. Twice within \(Int((KeyLog.doubledWithin * 1_000).rounded())) thousandths of a second is too fast for a hand.")
+        case .keyboardBacklight: words("All keys equally bright.")
+        case .trackpad: words("\(percent(TouchGrid.enough)) of the surface, and a click.")
+        case .touchID: words("It has to read a finger.")
+        case .speakers: words("Both sides, clear and without a rattle.")
+        case .microphone: words("A voice you can understand.")
+        case .soundMeasurement: words("Both sides have to stand out from the noise of the room.")
+        case .headphones: words("Both sides, without crackling.")
+        case .camera: words("A picture that is bright and moves.")
+        case .ports: words("Every USB-C port has to notice a plug.")
+        case .lidMovement: words("The angle has to follow the lid.")
+        case .lightChange: words("Half the light, once it is covered.")
+        case .partsAndService: words("Only genuine parts, or none replaced.")
         default: nil
         }
     }
@@ -237,6 +325,10 @@ enum Wording {
         case .notUnderstood: words("macOS gave an answer this app does not know.")
         case .busy: words("Another app was reading it. Read again.")
         case .switchedOff: words("It is switched off. Switch it on and read again.")
+        case .notTried: words("Nobody has tried it yet.")
+        case .skipped: words("This step was skipped.")
+        case .notAllowed: words("macOS did not let the app use it.")
+        case .notSetUp: words("No fingerprint is set up on this Mac.")
         }
     }
 
@@ -260,6 +352,8 @@ enum Wording {
         case .driveSMART: flag ? words("Passed") : words("Failing")
         case .wifi, .bluetooth: flag ? words("Works") : words("Not found")
         case .liquidInPort: flag ? words("Liquid") : words("Dry")
+        case .screenHDR: flag ? words("Yes") : words("No")
+        case _ where id.isHandsOn: flag ? words("Good") : words("Problem")
         default: flag ? words("On") : words("Off")
         }
     }
@@ -268,6 +362,15 @@ enum Wording {
         switch id {
         case .batteryCondition: text == BatteryCondition.good.rawValue ? words("Good") : words("Service recommended")
         case .wifiStandard: ["802.11n": "Wi-Fi 4", "802.11ac": "Wi-Fi 5", "802.11ax": "Wi-Fi 6", "802.11be": "Wi-Fi 7"][text].map { "\($0) (\(text))" } ?? text
+        case .keyboardLayout:
+            switch KeyboardMap.Shape(rawValue: text) {
+            case .ansi: words("American (ANSI)")
+            case .iso: words("European (ISO)")
+            case .jis: words("Japanese (JIS)")
+            case nil: text
+            }
+        case .soundMeasured: SoundCheck.Finding(rawValue: text).map(name) ?? text
+        case .portsAnswered where text.isEmpty: words("None")
         case .driveWarnings:
             DriveWarning.list(text).isEmpty ? words("None") : DriveWarning.list(text).map(name).joined(separator: ", ")
         default: text
@@ -286,7 +389,7 @@ enum Wording {
 
     private static func number(_ number: Double, _ id: CheckID) -> String {
         switch id {
-        case .managedProfiles, .otherProfiles, .screenTimeProfiles, .enrollmentTraces, .blockedAppleServers, .driveMediaErrors:
+        case .managedProfiles, .otherProfiles, .screenTimeProfiles, .enrollmentTraces, .blockedAppleServers, .driveMediaErrors, .faultyKeys:
             return number == 0 ? words("None") : count(number)
         case .newestSystem: return "macOS \(Int(number))"
         case .memory: return bytes(number, .memory)
@@ -304,6 +407,8 @@ enum Wording {
         case .megabitsPerSecond: "\(count(number)) Mbps"
         case .degrees: "\(count(number.rounded()))°"
         case .lux: "\(count(number)) lux"
+        case .hertz: "\(count(number)) Hz"
+        case .inches: words("\(number.formatted(.number.precision(.fractionLength(1)).locale(locale))) inches")
         case nil: count(number)
         }
     }

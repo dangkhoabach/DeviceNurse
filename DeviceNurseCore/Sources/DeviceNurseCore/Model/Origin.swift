@@ -1,7 +1,7 @@
 /// Where on this Mac a line is read, so that anybody can look for themselves: a tool to type into
-/// Terminal, or an entry of the I/O registry. The same in every language.
+/// Terminal, or an entry of the I/O registry. The same in every language. `nil` where only a person can tell.
 extension CheckID {
-    public var origin: String {
+    public var origin: String? {
         switch self {
         case .activationLock: "system_profiler SPHardwareDataType\nactivation_lock_status"
         case .mdmEnrollment: "profiles status -type enrollment\nMDM enrollment"
@@ -56,6 +56,20 @@ extension CheckID {
         case .driveUnsafeShutdowns: "NVMe health log\nUnsafe Shutdowns"
         case .driveTemperature: "NVMe health log\nComposite Temperature"
 
+        case .screenPixels, .screenSize: "CGDisplay"
+        case .screenRate, .screenHDR: "NSScreen"
+        case .screenSmoothness, .screenMeasuredRate: "CADisplayLink"
+        case .screenBrightnessKeys: "DisplayServices"
+        case .keyboardLayout: "KBGetLayoutType"
+        case .keys, .keysAnswered, .faultyKeys: "NSEvent\nkeyDown, flagsChanged"
+        case .trackpad, .trackpadArea: "NSTouch\nnormalizedPosition"
+        case .touchID: "LAContext"
+        case .speakers, .microphone, .soundMeasurement, .soundMeasured: "AVAudioEngine"
+        case .headphones: "Core Audio"
+        case .camera: "AVCaptureSession"
+        case .portList, .ports, .portsAnswered: "ioreg -c IOPort\nConnectionActive"
+        case .screenSpots, .screenEvenness, .keyboardBacklight, .partsAndService: nil
+
         case .wifi, .wifiSignal, .wifiNoise, .wifiRate, .wifiStandard: "CoreWLAN"
         case .bluetooth: "system_profiler SPBluetoothDataType\ncontroller_state"
 
@@ -63,8 +77,8 @@ extension CheckID {
         case .fans: "SMC FNum"
         case .fanSpeed: "SMC F0Ac, F1Ac"
         case .fanTopSpeed: "SMC F0Mx, F1Mx"
-        case .lidAngle: "IOHIDDevice, page 0x20, usage 0x8A"
-        case .ambientLight: "ioreg\nCurrentLux"
+        case .lidAngle, .lidMovement: "IOHIDDevice, page 0x20, usage 0x8A"
+        case .ambientLight, .lightChange: "ioreg\nCurrentLux"
         case .liquidInPort: "ioreg\nLDCM_LiquidDetected"
         }
     }

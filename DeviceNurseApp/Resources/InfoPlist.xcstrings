@@ -1,0 +1,40 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSCameraUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To show you what the camera sees, so that you can tell whether it works. No picture is kept or sent."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Để bạn thấy hình từ camera và biết nó có hoạt động không. Không hình nào được lưu hay gửi đi."
+          }
+        }
+      }
+    },
+    "NSMicrophoneUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To play back what the microphone hears and to measure the speakers. No recording is kept or sent."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Để phát lại tiếng micro thu được và đo loa. Không bản ghi âm nào được lưu hay gửi đi."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

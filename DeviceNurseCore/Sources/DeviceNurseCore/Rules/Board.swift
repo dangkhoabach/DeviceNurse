@@ -26,9 +26,14 @@ public struct Board: Sendable, Equatable {
     /// One verdict for each line that got one, in the order of the lines.
     public func marks(_ group: CheckGroup) -> [Verdict] {
         guard let lines = groups[group] else {
-            return CheckID.allCases.filter { $0.group == group && Rules.isJudged($0) && !Rules.onlyRaisesSuspicion($0) }.map { _ in .untested }
+            return CheckID.allCases.filter { $0.group == group && Rules.isJudged($0) && !Rules.onlyRaisesSuspicion($0) && !$0.isNotedByHand }.map { _ in .untested }
         }
         return lines.filter { Rules.isJudged($0.id) }.compactMap { judgements[$0.id]?.verdict }.filter { $0 != .notApplicable }
+    }
+
+    /// The tests nobody has tried yet, in the order of the pages.
+    public var toTry: [CheckID] {
+        CheckGroup.allCases.flatMap { groups[$0] ?? [] }.filter { $0.reading == .unreadable(.notTried) }.map(\.id)
     }
 
     public func count(_ verdict: Verdict) -> Int {

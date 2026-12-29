@@ -12,7 +12,9 @@ struct ScanTests {
             #expect(found.allSatisfy { $0.id.group == group })
             lines += found
         }
-        #expect(lines.map(\.id.rawValue).sorted() == CheckID.allCases.map(\.rawValue).sorted())
+        #expect(lines.map(\.id.rawValue).sorted() == CheckID.allCases.filter { !$0.isNotedByHand }.map(\.rawValue).sorted())
+        // Nothing is good before somebody tried it.
+        #expect(lines.filter { $0.id.isHandsOn }.allSatisfy { if case .value = $0.reading { false } else { true } })
 
         func number(_ id: CheckID) -> Double? { lines.first { $0.id == id }?.reading.number }
         for id in CheckID.allCases where id.unit == .percent { if let value = number(id) { #expect((0...255).contains(value), "\(id)") } }

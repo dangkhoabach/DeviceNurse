@@ -24,6 +24,8 @@ struct OverviewView: View {
                     row(tiles, board)
                     VStack(spacing: 14) { row(Array(tiles.prefix(2)), board); row(Array(tiles.dropFirst(2)), board) }
                 }
+                let open = board.toTry
+                if !open.isEmpty { ToTryCard(tests: open, title: words("\(open.count) checks need your eyes, ears and hands"), advice: words("They take about \(Wording.minutes(open)) minutes. You can skip any of them.")) }
             }
             .padding(.horizontal, 22).padding(.top, 12).padding(.bottom, 22)
         }
@@ -72,6 +74,29 @@ private struct Legend: View {
             }
         }
         .font(.system(size: 12.5)).lineLimit(1).fixedSize()
+    }
+}
+
+/// What the Mac can't find out alone, and the way to it.
+struct ToTryCard: View {
+    let tests: [CheckID]
+    let title: String
+    let advice: String
+
+    var body: some View {
+        HStack(spacing: 14) {
+            Seal(verdict: .untested, size: 22).accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(verbatim: title).font(.system(size: 13.5, weight: .semibold)).foregroundStyle(Theme.text)
+                Text(verbatim: advice).font(.system(size: 12.5)).foregroundStyle(Theme.secondaryText)
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 12)
+            MainButton("Start") { HandsOn.shared.start(tests) }.controlSize(.large)
+        }
+        .padding(.horizontal, 16).padding(.vertical, 13)
+        .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Theme.strongLine, style: StrokeStyle(lineWidth: 1.5, dash: [5, 4])))
+        .accessibilityElement(children: .contain)
     }
 }
 
@@ -193,7 +218,7 @@ private struct Tile: View {
         case .connections:
             figure(.wifiStandard, beside: nil, fallback: .wifi)
             facts([.wifiSignal, .wifiRate, .bluetooth])
-        case .locks, .identity:
+        case .locks, .identity, .screen, .keyboard, .sound:
             EmptyView()
         }
     }

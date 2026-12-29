@@ -1,11 +1,11 @@
 import Foundation
 
 public enum Unit: String, Sendable, Codable {
-    case percent, bytes, celsius, hours, rpm, watts, dBm, megabitsPerSecond, degrees, lux
+    case percent, bytes, celsius, hours, rpm, watts, dBm, megabitsPerSecond, degrees, lux, hertz, inches
 }
 
-/// Everything that is read without anybody's help. The raw values are stored in saved checks and
-/// stay as they are.
+/// Everything that is looked at, by the Mac itself or by a person. The raw values are stored in
+/// saved checks and stay as they are.
 public enum CheckID: String, Sendable, Codable, CaseIterable {
     // Locks and management
     case activationLock = "locks.activationLock"
@@ -67,13 +67,45 @@ public enum CheckID: String, Sendable, Codable, CaseIterable {
     case driveUnsafeShutdowns = "storage.unsafeShutdowns"
     case driveTemperature = "storage.temperature"
 
-    // Wi-Fi and Bluetooth
+    // Screen
+    case screenPixels = "screen.pixels"
+    case screenSize = "screen.size"
+    case screenRate = "screen.rate"
+    case screenHDR = "screen.hdr"
+    case screenSpots = "screen.spots"
+    case screenEvenness = "screen.evenness"
+    case screenSmoothness = "screen.smoothness"
+    case screenMeasuredRate = "screen.measuredRate"
+    case screenBrightnessKeys = "screen.brightnessKeys"
+
+    // Keys, trackpad and Touch ID
+    case keyboardLayout = "keyboard.layout"
+    case keys = "keyboard.keys"
+    case keysAnswered = "keyboard.keysAnswered"
+    case faultyKeys = "keyboard.faultyKeys"
+    case keyboardBacklight = "keyboard.backlight"
+    case trackpad = "keyboard.trackpad"
+    case trackpadArea = "keyboard.trackpadArea"
+    case touchID = "keyboard.touchID"
+
+    // Sound and camera
+    case speakers = "sound.speakers"
+    case microphone = "sound.microphone"
+    case soundMeasurement = "sound.measurement"
+    case soundMeasured = "sound.measured"
+    case headphones = "sound.headphones"
+    case camera = "sound.camera"
+
+    // Wi-Fi, Bluetooth and ports
     case wifi = "connections.wifi"
     case wifiSignal = "connections.wifiSignal"
     case wifiNoise = "connections.wifiNoise"
     case wifiRate = "connections.wifiRate"
     case wifiStandard = "connections.wifiStandard"
     case bluetooth = "connections.bluetooth"
+    case portList = "connections.portList"
+    case ports = "connections.ports"
+    case portsAnswered = "connections.portsAnswered"
 
     // Sensors
     case temperatureSensors = "sensors.temperatureSensors"
@@ -84,6 +116,9 @@ public enum CheckID: String, Sendable, Codable, CaseIterable {
     case lidAngle = "sensors.lidAngle"
     case ambientLight = "sensors.ambientLight"
     case liquidInPort = "sensors.liquidInPort"
+    case lidMovement = "sensors.lidMovement"
+    case lightChange = "sensors.lightChange"
+    case partsAndService = "sensors.partsAndService"
 
     public var group: CheckGroup {
         CheckGroup(rawValue: String(rawValue.prefix { $0 != "." }))!
@@ -91,7 +126,7 @@ public enum CheckID: String, Sendable, Codable, CaseIterable {
 
     public var unit: Unit? {
         switch self {
-        case .batteryCapacity, .batterySystemCapacity, .batteryCharge, .driveWear, .driveSpare: .percent
+        case .batteryCapacity, .batterySystemCapacity, .batteryCharge, .driveWear, .driveSpare, .trackpadArea: .percent
         case .memory, .driveSize, .driveFree, .driveWritten, .driveRead: .bytes
         case .batteryTemperature, .driveTemperature, .hottestSensor: .celsius
         case .drivePowerOnHours: .hours
@@ -101,8 +136,26 @@ public enum CheckID: String, Sendable, Codable, CaseIterable {
         case .wifiRate: .megabitsPerSecond
         case .lidAngle: .degrees
         case .ambientLight: .lux
+        case .screenRate, .screenMeasuredRate: .hertz
+        case .screenSize: .inches
         default: nil
         }
+    }
+
+    /// Whether it takes the eyes, ears or hands of a person. The answer is a flag: fine, or not.
+    public var isHandsOn: Bool {
+        switch self {
+        case .screenSpots, .screenEvenness, .screenSmoothness, .screenBrightnessKeys,
+             .keys, .keyboardBacklight, .trackpad, .touchID,
+             .speakers, .microphone, .soundMeasurement, .headphones, .camera,
+             .ports, .lidMovement, .lightChange, .partsAndService: true
+        default: false
+        }
+    }
+
+    /// Only noted while a person tries something: without that there is no such line.
+    public var isNotedByHand: Bool {
+        [.screenMeasuredRate, .keysAnswered, .faultyKeys, .trackpadArea, .soundMeasured, .portsAnswered].contains(self)
     }
 
     /// Tells one Mac from every other. Left out or shortened wherever a check leaves this Mac.

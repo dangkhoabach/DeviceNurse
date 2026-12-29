@@ -1,3 +1,4 @@
+import CoreGraphics
 import DeviceNurseCore
 import Foundation
 import IOKit
@@ -10,6 +11,12 @@ public enum Mac {
     static let identifier = Sysctl.text("hw.model")
     /// Only a laptop has a lid to report on.
     static let isLaptop = Registry.service("IOPMrootDomain")?["AppleClamshellState"] != nil
+    /// A laptop or an iMac. With the lid closed a laptop has none for the moment.
+    static var hasOwnScreen: Bool {
+        var displays = [CGDirectDisplayID](repeating: 0, count: 16), count: UInt32 = 0
+        guard !isVirtual, CGGetOnlineDisplayList(UInt32(displays.count), &displays, &count) == .success else { return false }
+        return displays.prefix(Int(count)).contains { CGDisplayIsBuiltin($0) != 0 }
+    }
 }
 
 enum IdentityReader {

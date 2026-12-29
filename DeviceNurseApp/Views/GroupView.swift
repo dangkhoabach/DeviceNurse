@@ -27,6 +27,8 @@ struct GroupView: View {
             }
             if group == .locks { LockHelp(board: board) }
             if group == .battery { BatteryFigures(board: board) }
+            let open = board.toTry.filter { $0.group == group }
+            if !open.isEmpty { ToTryCard(tests: open, title: words("This part needs your eyes, ears or hands"), advice: Wording.effort(open) + ".") }
             // Without a battery there is nothing to list: every line would say so again.
             if verdict != .notApplicable || group != .battery {
                 ForEach(Wording.sections(group), id: \.title) { LineTable(title: $0.title, ids: $0.ids, board: board) }
@@ -89,7 +91,7 @@ private struct LineTable: View {
             ForEach(ids, id: \.self) { id in
                 if let line = board.line(id) {
                     Theme.line.frame(height: 1)
-                    LineRow(line: line, board: board, isOpen: navigation.open.contains(id)) { navigation.open.formSymmetricDifference([id]) }
+                    LineRow(line: line, board: board, hasTests: ids.contains(where: \.isHandsOn), isOpen: navigation.open.contains(id)) { navigation.open.formSymmetricDifference([id]) }
                 }
             }
         }
@@ -101,29 +103,43 @@ private struct LineTable: View {
 private struct LineRow: View {
     let line: Line
     let board: Board
+    /// Room for a button at the end, so that the values of a table stand under each other.
+    let hasTests: Bool
     let isOpen: Bool
     let toggle: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Button(action: toggle) {
-                HStack(spacing: 12) {
-                    LineMark(verdict: board.judgement(line.id)?.verdict)
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text(verbatim: Wording.name(line.id)).font(.system(size: 13.5, weight: .medium)).foregroundStyle(Theme.text)
-                        if let note = Wording.note(line) { Text(verbatim: note).font(.system(size: 12.5)).foregroundStyle(Theme.muted) }
+            HStack(spacing: 0) {
+                Button(action: toggle) {
+                    HStack(spacing: 12) {
+                        LineMark(verdict: board.judgement(line.id)?.verdict)
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(verbatim: Wording.name(line.id)).font(.system(size: 13.5, weight: .medium)).foregroundStyle(Theme.text)
+                            if let note = Wording.note(line) { Text(verbatim: note).font(.system(size: 12.5)).foregroundStyle(Theme.muted) }
+                        }
+                        Spacer(minLength: 12)
+                        Text(verbatim: Wording.value(line)).font(.system(size: 13.5, weight: .semibold)).monospacedDigit().multilineTextAlignment(.trailing)
+                            .foregroundStyle(isMissing ? Theme.muted : Theme.text)
+                        Image(systemName: "chevron.right").font(.system(size: 11, weight: .semibold)).foregroundStyle(Theme.muted).rotationEffect(.degrees(isOpen ? 90 : 0)).accessibilityHidden(true)
                     }
-                    Spacer(minLength: 12)
-                    Text(verbatim: Wording.value(line)).font(.system(size: 13.5, weight: .semibold)).monospacedDigit().multilineTextAlignment(.trailing)
-                        .foregroundStyle(isMissing ? Theme.muted : Theme.text)
-                    Image(systemName: "chevron.right").font(.system(size: 11, weight: .semibold)).foregroundStyle(Theme.muted).rotationEffect(.degrees(isOpen ? 90 : 0)).accessibilityHidden(true)
+                    .padding(.horizontal, 18).padding(.vertical, 10).frame(minHeight: 44)
+                    .contentShape(Rectangle())
                 }
-                .padding(.horizontal, 18).padding(.vertical, 10).frame(minHeight: 44)
-                .contentShape(Rectangle())
+                .buttonStyle(.plain)
+                .accessibilityElement(children: .combine)
+                .accessibilityHint(Text(isOpen ? "Hides what it means" : "Shows what it means"))
+                if hasTests {
+                    ZStack(alignment: .trailing) {
+                        Color.clear
+                        if line.id.isHandsOn, line.reading != .notApplicable {
+                            Button(isMissing ? "Try" : "Try Again") { HandsOn.shared.start([line.id]) }.sideButton()
+                                .accessibilityLabel(Text(verbatim: words("Try") + ", " + Wording.name(line.id)))
+                        }
+                    }
+                    .frame(width: 84, height: 30).padding(.trailing, 16)
+                }
             }
-            .buttonStyle(.plain)
-            .accessibilityElement(children: .combine)
-            .accessibilityHint(Text(isOpen ? "Hides what it means" : "Shows what it means"))
             if isOpen { details }
         }
         .background(isOpen ? Theme.selection.opacity(0.45) : .clear, in: Rectangle())
@@ -135,7 +151,7 @@ private struct LineRow: View {
         HStack(alignment: .top, spacing: 26) {
             detail(words("What it means"), Text(verbatim: Wording.meaning(line.id)))
             if let yardstick = Wording.yardstick(line.id, board) { detail(words("What it is held against"), Text(verbatim: yardstick)) }
-            detail(words("Where it was read"), Text(verbatim: line.id.origin).font(.system(size: 11.5, design: .monospaced)))
+            detail(words("Where it was read"), line.id.origin.map { Text(verbatim: $0).font(.system(size: 11.5, design: .monospaced)) } ?? Text("By the eyes of whoever does the check"))
         }
         .padding(.leading, 48).padding(.trailing, 18).padding(.bottom, 15)
         .textSelection(.enabled)

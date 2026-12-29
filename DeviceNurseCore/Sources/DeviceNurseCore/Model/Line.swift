@@ -3,7 +3,7 @@ import Foundation
 /// The parts of a Mac that are checked, in the order they are shown: a lock is the one thing that
 /// can make a Mac worthless to the person buying it.
 public enum CheckGroup: String, Sendable, Codable, CaseIterable {
-    case locks, identity, battery, storage, connections, sensors
+    case locks, identity, battery, storage, screen, keyboard, sound, connections, sensors
 }
 
 /// Who a check is for. The same reading can mean two things: Activation Lock protects the Mac of
@@ -42,6 +42,14 @@ public enum ReadFailure: String, Sendable, Codable, CaseIterable {
     case busy
     /// What would have to be read is switched off.
     case switchedOff
+    /// It takes a person, and nobody has tried it yet.
+    case notTried
+    /// The person who does the check left it out.
+    case skipped
+    /// macOS keeps the app from the camera or the microphone.
+    case notAllowed
+    /// It has to be set up in System Settings first: a sensor without a fingerprint to compare with.
+    case notSetUp
 }
 
 public enum Reading: Sendable, Codable, Equatable {

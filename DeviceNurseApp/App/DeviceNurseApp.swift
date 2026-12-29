@@ -28,7 +28,7 @@ struct DeviceNurseApp: App {
             CommandMenu(words("Go")) {
                 Button(words("Overview")) { navigation.page = .overview }.keyboardShortcut("1")
                 ForEach(Array(Navigation.groups.enumerated()), id: \.element) { index, group in
-                    Button(Wording.name(group)) { navigation.page = .group(group) }.keyboardShortcut(KeyEquivalent(Character("\(index + 2)")))
+                    Button(Wording.name(group)) { navigation.page = .group(group) }.keyboardShortcut(KeyEquivalent(Character("\((index + 2) % 10)")))
                 }
             }
         }

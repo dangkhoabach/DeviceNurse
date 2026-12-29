@@ -4,8 +4,8 @@ import IOKit.hid
 
 /// The angle of the lid, from the sensor's own reports. The device is opened directly: going
 /// through the manager is refused.
-enum LidAngle {
-    static func read() -> Reading {
+public enum LidAngle {
+    public static func read() -> Reading {
         let manager = IOHIDManagerCreate(kCFAllocatorDefault, IOOptionBits(kIOHIDOptionsTypeNone))
         // Sensor page, "Orientation: Device Orientation".
         IOHIDManagerSetDeviceMatching(manager, [kIOHIDPrimaryUsagePageKey: 0x20, kIOHIDPrimaryUsageKey: 0x8A] as CFDictionary)

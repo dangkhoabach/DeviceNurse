@@ -1,11 +1,11 @@
 import CoreWLAN
 import DeviceNurseCore
 
-/// Wi-Fi and Bluetooth. The name of the network is neither needed nor asked for: macOS would ask
+/// Wi-Fi, Bluetooth and the ports. The name of the network is neither needed nor asked for: macOS would ask
 /// for the location of the Mac first.
 enum ConnectionsReader {
     static func read(_ profile: SystemProfile?) -> [Line] {
-        wifi() + [Line(.bluetooth, bluetooth(profile))]
+        wifi() + [Line(.bluetooth, bluetooth(profile))] + ports()
     }
 
     private static let details: [CheckID] = [.wifiSignal, .wifiNoise, .wifiRate, .wifiStandard]
@@ -38,6 +38,13 @@ enum ConnectionsReader {
         case 7: "802.11be"
         default: nil
         }
+    }
+
+    private static func ports() -> [Line] {
+        if Mac.isVirtual { return [Line(.portList, .notApplicable), Line(.ports, .notApplicable)] }
+        // Macs with Intel do not name their ports.
+        let names = Ports.read().map(\.name)
+        return [Line(.portList, names.isEmpty ? .unreadable(.missing) : .text(names.joined(separator: ", "))), Line(.ports, .unreadable(.notTried))]
     }
 
     private static func bluetooth(_ profile: SystemProfile?) -> Reading {

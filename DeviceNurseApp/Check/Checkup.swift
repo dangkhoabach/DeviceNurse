@@ -12,8 +12,18 @@ final class Checkup {
     /// How long the last complete reading took.
     private(set) var duration: Duration?
     private(set) var groups: [CheckGroup: [Line]] = [:]
+    /// What somebody found out by hand, under the test it belongs to. Reading again does not undo it.
+    private var answers: [CheckID: [Line]] = [:]
 
-    var board: Board { Board(groups, purpose: Preferences.shared.purpose) }
+    var board: Board {
+        Board(Self.merge(groups, answers), purpose: Preferences.shared.purpose)
+    }
+
+    static func merge(_ groups: [CheckGroup: [Line]], _ answers: [CheckID: [Line]]) -> [CheckGroup: [Line]] {
+        groups.mapValues { $0.flatMap { answers[$0.id] ?? [$0] } }
+    }
+
+    func keep(_ lines: [Line], for test: CheckID) { answers[test] = lines }
 
     /// Reads everything. What was read before stays until its new reading is there.
     func read() {

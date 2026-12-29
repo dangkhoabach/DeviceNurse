@@ -42,10 +42,10 @@ public struct Rules: Sendable {
              .systemIntegrity, .secureBoot, .signedSystemVolume,
              .batteryCapacity, .batteryCycles, .batteryCondition,
              .driveSMART, .driveWear, .driveWarnings, .driveMediaErrors,
-             .wifi, .bluetooth, .liquidInPort:
+             .wifi, .bluetooth, .liquidInPort, .faultyKeys:
             true
         default:
-            onlyRaisesSuspicion(id)
+            id.isHandsOn || onlyRaisesSuspicion(id)
         }
     }
 
@@ -104,6 +104,10 @@ public struct Rules: Sendable {
             return Judgement(works ? .good : .problem)
         case (.liquidInPort, .flag(let wet)):
             return Judgement(wet ? .problem : .good)
+        case (.faultyKeys, .number(let count)):
+            return Judgement(count > 0 ? .worthALook : .good, limit: 0)
+        case (_, .flag(let isFine)) where id.isHandsOn:
+            return Judgement(isFine ? .good : .problem)
 
         default:
             // A value of a kind this line never has: say so rather than call it good.

@@ -51,7 +51,8 @@ import Testing
         inBothLanguages { language in
             let board = board("used", .buying)
             for id in CheckID.allCases {
-                #expect(!Wording.name(id).isEmpty && !Wording.meaning(id).isEmpty && !id.origin.isEmpty, "\(id)")
+                #expect(!Wording.name(id).isEmpty && !Wording.meaning(id).isEmpty && id.origin != "", "\(id)")
+                if id.isHandsOn { #expect(!Wording.task(id).title.isEmpty && Wording.task(id).title != Wording.name(id) && Wording.seconds(id) > 0, "\(id)") }
                 #expect((Wording.yardstick(id, board) != nil) == Rules.isJudged(id), "\(id)")
                 for reason in ReadFailure.allCases { #expect(Wording.note(Line(id, .unreadable(reason))) != nil) }
             }

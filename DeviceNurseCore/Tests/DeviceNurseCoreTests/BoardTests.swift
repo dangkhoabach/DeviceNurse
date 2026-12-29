@@ -33,5 +33,5 @@ struct BoardTests {
     }
 
     @Test(arguments: CheckID.allCases)
-    func everyLineSaysWhereItIsRead(id: CheckID) { #expect(!id.origin.isEmpty) }
+    func everyLineSaysWhereItIsRead(id: CheckID) { #expect(id.origin.map { !$0.isEmpty } ?? id.isHandsOn) }
 }

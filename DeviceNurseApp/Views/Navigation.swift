@@ -9,7 +9,7 @@ final class Navigation {
     enum Sheet: String, Identifiable { case seller, certainty; var id: Self { self } }
 
     static let shared = Navigation()
-    static let groups: [CheckGroup] = [.locks, .identity, .battery, .storage, .connections, .sensors]
+    static let groups: [CheckGroup] = CheckGroup.allCases
 
     var page = Page.overview
     var sheet: Sheet?

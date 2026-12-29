@@ -29,6 +29,7 @@ extension Wording {
         case .identity: identity(board)
         case .battery: battery(board)
         case .storage: drive(board)
+        case .screen, .keyboard, .sound: byHand(group, board)
         case .connections: connections(board)
         case .sensors: sensors(board)
         }
@@ -106,16 +107,39 @@ extension Wording {
         }
     }
 
+    /// Parts that only a person can judge.
+    private static func byHand(_ group: CheckGroup, _ board: Board) -> Headline {
+        let lines = (board.groups[group] ?? []).filter { Rules.isJudged($0.id) }
+        func names(_ verdict: Verdict) -> String { lines.filter { board.judgement($0.id)?.verdict == verdict }.map { name($0.id) }.joined(separator: ", ") }
+        switch board.verdict(group) {
+        case .problem:
+            return Headline(title: words("Something here is faulty"),
+                            advice: board.purpose == .buying ? words("Not in order: \(names(.problem)). Ask what a repair costs before you agree on a price.") : words("Not in order: \(names(.problem))."))
+        case .worthALook: return Headline(title: words("Something here is worth a look"), advice: words("Look at: \(names(.worthALook))."))
+        case .good: return Headline(title: words("Everything here works"), advice: words("Every test was done, and none found a fault."))
+        case .notApplicable: return Headline(title: words("Nothing to try here"), advice: words("This Mac has no such parts of its own."))
+        case .untested, nil:
+            // Before the first test and in the middle of them are two different things to say.
+            return lines.contains { if case .value = $0.reading { true } else { false } }
+                ? Headline(title: words("Good so far, but not finished"), advice: words("Not tested: \(names(.untested))."))
+                : Headline(title: words("Nobody has tried this yet"), advice: words("A Mac can’t judge these parts alone. Every test takes less than two minutes, and you can skip any of them."))
+        }
+    }
+
     private static func connections(_ board: Board) -> Headline {
-        switch board.verdict(.connections) {
+        let radios = [CheckID.wifi, .bluetooth].compactMap { board.reading($0)?.flag }
+        return switch board.verdict(.connections) {
+        case .problem where board.reading(.ports)?.flag == false: Headline(title: words("A port does not work"), advice: words("A port on the main board is costly to repair. Try another cable first, to be sure."))
         case .problem: Headline(title: words("A radio does not answer"), advice: words("Every Mac has Wi-Fi and Bluetooth. One that is not found is a fault of the Mac."))
-        case .good: Headline(title: words("Wi-Fi and Bluetooth answer"), advice: words("The ports have to be tried by hand, with a cable in each of them."))
+        case .good: Headline(title: words("Everything here answers"), advice: words("Wi-Fi, Bluetooth and the ports work."))
+        case .untested where radios == [true, true]: Headline(title: words("Wi-Fi and Bluetooth answer"), advice: words("The ports have to be tried by hand, with a cable in each of them."))
         default: Headline(title: words("Not everything could be tried"), advice: words("Switch on Wi-Fi and Bluetooth, then read again."))
         }
     }
 
     private static func sensors(_ board: Board) -> Headline {
         switch board.verdict(.sensors) {
+        case .problem where board.reading(.liquidInPort)?.flag != true: byHand(.sensors, board)
         case .problem: Headline(title: words("There is liquid in a port"), advice: words("Unplug everything and let the Mac dry. On a Mac for sale it is a reason to stop."))
         default: (board.reading(.temperatureSensors)?.number ?? 0) > 0
             ? Headline(title: words("The sensors answer"), advice: words("The numbers are from the moment of reading. Read again to see them change."))
@@ -133,8 +157,10 @@ extension Wording {
                     (words("Protections of macOS"), protection), (words("Good to know"), people)]
         case .identity:
             return [(words("What this Mac is"), all)]
-        case .battery, .storage, .connections, .sensors:
-            return [(words("What counts"), all.filter(Rules.isJudged)), (words("Good to know"), all.filter { !Rules.isJudged($0) })]
+        case .battery, .storage, .screen, .keyboard, .sound, .connections, .sensors:
+            // What was noted during a test stands right under it.
+            let counts = all.filter { Rules.isJudged($0) || $0.isNotedByHand }
+            return [(words("What counts"), counts), (words("Good to know"), all.filter { !counts.contains($0) })].filter { !$0.1.isEmpty }
         }
     }
 }

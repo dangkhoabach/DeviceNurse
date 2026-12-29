@@ -4,7 +4,7 @@ import SwiftUI
 /// The sidebar and the page chosen in it.
 struct ContentView: View {
     @Bindable private var navigation = Navigation.shared
-    private let checkup = Checkup.shared
+    private let checkup = Checkup.shared, walk = HandsOn.shared
 
     var body: some View {
         NavigationSplitView {
@@ -13,10 +13,14 @@ struct ContentView: View {
             VStack(spacing: 0) {
                 if Installation.isPortable { PortableStrip() }
                 ZStack {
-                    switch navigation.page {
-                    case .overview: OverviewView()
-                    case .group(let group): GroupView(group: group).id(group)
-                    case .settings: SettingsView()
+                    if let test = walk.current {
+                        HandsOnView(id: test).id(test)
+                    } else {
+                        switch navigation.page {
+                        case .overview: OverviewView()
+                        case .group(let group): GroupView(group: group).id(group)
+                        case .settings: SettingsView()
+                        }
                     }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -45,10 +49,13 @@ struct ContentView: View {
         .background(WindowSetup())
         .sheet(item: $navigation.sheet) { StepsSheet(kind: $0).environment(\.locale, AppLocale.selected.locale) }
         .task { if checkup.duration == nil { checkup.read() } }
+        // Another page chosen in the sidebar ends the walk.
+        .onChange(of: navigation.page) { walk.stop() }
     }
 
     private var title: String {
-        switch navigation.page {
+        if walk.current != nil { return words("Try It Yourself") }
+        return switch navigation.page {
         case .overview: words("Overview")
         case .group(let group): Wording.name(group)
         case .settings: words("Settings")

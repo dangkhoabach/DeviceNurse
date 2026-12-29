@@ -29,7 +29,7 @@ struct WindowSetup: NSViewRepresentable {
             window.titlebarAppearsTransparent = true
             window.backgroundColor = Theme.windowColor
             window.styleMask.insert(.fullSizeContentView)
-            if Installation.isPortable {
+            if Installation.isPortable || Installation.isTestHost {
                 WindowSetup.forget(window)
                 // The divider only gets its name once the window is up.
                 DispatchQueue.main.async { WindowSetup.forget(window) }

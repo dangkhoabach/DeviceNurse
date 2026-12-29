@@ -33,6 +33,9 @@ struct RulesTests {
         (.wifi, .flag(true), .good, .flag(false), .problem),
         (.bluetooth, .flag(true), .good, .flag(false), .problem),
         (.liquidInPort, .flag(false), .good, .flag(true), .problem),
+        (.keys, .flag(true), .good, .flag(false), .problem),
+        (.camera, .flag(true), .good, .flag(false), .problem),
+        (.faultyKeys, .number(0), .good, .number(1), .worthALook),
     ])
     func bothSidesOfEveryLimit(id: CheckID, below: Reading, belowVerdict: Verdict?, above: Reading, aboveVerdict: Verdict) {
         #expect(verdict(id, below) == belowVerdict)
@@ -45,6 +48,15 @@ struct RulesTests {
             let verdicts = [Reading.flag(true), .flag(false), .number(0), .number(1_000), .text("none"), .text("good")].map { verdict(id, $0) }
             #expect(verdicts.contains { $0 != .untested && $0 != nil }, "\(id.rawValue) has no rule")
         }
+    }
+
+    /// What nobody tried, or what was left out, never looks like a part that works.
+    @Test(arguments: [ReadFailure.notTried, .skipped, .notAllowed, .notSetUp])
+    func whatWasNotTriedIsOpen(reason: ReadFailure) {
+        let rules = Rules(purpose: .buying)
+        #expect(verdict(.speakers, .unreadable(reason)) == .untested)
+        #expect(rules.judge(.sound, in: [Line(.speakers, .flag(true)), Line(.camera, .unreadable(reason))]) == .untested)
+        #expect(rules.judge(.sound, in: [Line(.speakers, .flag(false)), Line(.camera, .unreadable(reason))]) == .problem)
     }
 
     @Test func theOwnersOwnLockIsAProtection() {
