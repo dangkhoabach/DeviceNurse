@@ -1,0 +1,382 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		9DBB0D91D52194148D391500 /* DeviceNurseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 15FCACF21E213D4322242120 /* DeviceNurseCore */; };
+		8EF37C908736E58863812D76 /* DeviceNurseReaders in Frameworks */ = {isa = PBXBuildFile; productRef = B72CB580C9FF88D047BF2C8E /* DeviceNurseReaders */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		52202C5F3108C0757300EE57 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F31F983B57755B80B3BB3075 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A5A801F340D7964A4A5937B3;
+			remoteInfo = DeviceNurseApp;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		7E5E9DEA67DF451505EB6775 /* DeviceNurseAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DeviceNurseAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		FEF72B310B0E3736F41287D7 /* DeviceNurse.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DeviceNurse.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E9E579755B54E50B148106CD /* Local.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Local.xcconfig; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		D1291744361A16D946B03FF2 /* Exceptions for "DeviceNurseApp" folder in "DeviceNurseApp" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = A5A801F340D7964A4A5937B3 /* DeviceNurseApp */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		82B46260FEAB90AC9F570BF8 /* DeviceNurseApp */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				D1291744361A16D946B03FF2 /* Exceptions for "DeviceNurseApp" folder in "DeviceNurseApp" target */,
+			);
+			path = DeviceNurseApp;
+			sourceTree = "<group>";
+		};
+		1C782091230A2F4220228572 /* DeviceNurseAppTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = DeviceNurseAppTests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		BD520A3C11BCDDF8B166CE71 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7953CC6F16207CDE91557D48 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9DBB0D91D52194148D391500 /* DeviceNurseCore in Frameworks */,
+				8EF37C908736E58863812D76 /* DeviceNurseReaders in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		5152F3987665E6E35A621D0F = {
+			isa = PBXGroup;
+			children = (
+				E9E579755B54E50B148106CD /* Local.xcconfig */,
+				82B46260FEAB90AC9F570BF8 /* DeviceNurseApp */,
+				1C782091230A2F4220228572 /* DeviceNurseAppTests */,
+				2D26B9228006C924E0035132 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		2D26B9228006C924E0035132 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				FEF72B310B0E3736F41287D7 /* DeviceNurse.app */,
+				7E5E9DEA67DF451505EB6775 /* DeviceNurseAppTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		8341B5310895AAF44AB937E5 /* DeviceNurseAppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B6660712499845D11EFEE6C7 /* Build configuration list for PBXNativeTarget "DeviceNurseAppTests" */;
+			buildPhases = (
+				E566C49BC7A1344DA0206D16 /* Sources */,
+				BD520A3C11BCDDF8B166CE71 /* Frameworks */,
+				77FC07E2BB8BE82E260D3E92 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B42F769635500D8E9885455E /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				1C782091230A2F4220228572 /* DeviceNurseAppTests */,
+			);
+			name = DeviceNurseAppTests;
+			packageProductDependencies = (
+			);
+			productName = DeviceNurseAppTests;
+			productReference = 7E5E9DEA67DF451505EB6775 /* DeviceNurseAppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		A5A801F340D7964A4A5937B3 /* DeviceNurseApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CAA8BAA83B709C7C226B39FF /* Build configuration list for PBXNativeTarget "DeviceNurseApp" */;
+			buildPhases = (
+				E1C6C7025D6AA4F8A1769D51 /* Sources */,
+				7953CC6F16207CDE91557D48 /* Frameworks */,
+				B7068E9C74B500DCECAEB517 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				82B46260FEAB90AC9F570BF8 /* DeviceNurseApp */,
+			);
+			name = DeviceNurseApp;
+			packageProductDependencies = (
+				15FCACF21E213D4322242120 /* DeviceNurseCore */,
+				B72CB580C9FF88D047BF2C8E /* DeviceNurseReaders */,
+			);
+			productName = DeviceNurseApp;
+			productReference = FEF72B310B0E3736F41287D7 /* DeviceNurse.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F31F983B57755B80B3BB3075 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastSwiftUpdateCheck = 2720;
+				LastUpgradeCheck = 2720;
+			};
+			buildConfigurationList = 010EA0D37BE8B33CB7174176 /* Build configuration list for PBXProject "DeviceNurse" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+				vi,
+			);
+			mainGroup = 5152F3987665E6E35A621D0F;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				C39DEB311493441E8E198B3E /* XCLocalSwiftPackageReference "DeviceNurseCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 2D26B9228006C924E0035132 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A5A801F340D7964A4A5937B3 /* DeviceNurseApp */,
+				8341B5310895AAF44AB937E5 /* DeviceNurseAppTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		77FC07E2BB8BE82E260D3E92 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B7068E9C74B500DCECAEB517 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		E566C49BC7A1344DA0206D16 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E1C6C7025D6AA4F8A1769D51 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B42F769635500D8E9885455E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A5A801F340D7964A4A5937B3 /* DeviceNurseApp */;
+			targetProxy = 52202C5F3108C0757300EE57 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		399F84F821C53ED2CBE49914 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.dangkhoabach.devicenurse.tests;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DeviceNurse.app/Contents/MacOS/DeviceNurse";
+			};
+			name = Release;
+		};
+		503E434082A7743DD24EDE56 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = E9E579755B54E50B148106CD /* Local.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		6D9F5F11F5B08AD2174EA862 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = E9E579755B54E50B148106CD /* Local.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				DEPLOYMENT_POSTPROCESSING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		81EF8ACFD89F264107632AFE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.dangkhoabach.devicenurse.tests;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DeviceNurse.app/Contents/MacOS/DeviceNurse";
+			};
+			name = Debug;
+		};
+		D91D98FDD132906D563B5942 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = DeviceNurseApp/DeviceNurseApp.entitlements;
+				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = DeviceNurseApp/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.dangkhoabach.devicenurse;
+				PRODUCT_NAME = DeviceNurse;
+			};
+			name = Release;
+		};
+		FBEACE0636E699C48DC31452 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = DeviceNurseApp/DeviceNurseApp.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = DeviceNurseApp/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.dangkhoabach.devicenurse;
+				PRODUCT_NAME = DeviceNurse;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		010EA0D37BE8B33CB7174176 /* Build configuration list for PBXProject "DeviceNurse" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				503E434082A7743DD24EDE56 /* Debug */,
+				6D9F5F11F5B08AD2174EA862 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CAA8BAA83B709C7C226B39FF /* Build configuration list for PBXNativeTarget "DeviceNurseApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FBEACE0636E699C48DC31452 /* Debug */,
+				D91D98FDD132906D563B5942 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B6660712499845D11EFEE6C7 /* Build configuration list for PBXNativeTarget "DeviceNurseAppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				81EF8ACFD89F264107632AFE /* Debug */,
+				399F84F821C53ED2CBE49914 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		C39DEB311493441E8E198B3E /* XCLocalSwiftPackageReference "DeviceNurseCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = DeviceNurseCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		15FCACF21E213D4322242120 /* DeviceNurseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DeviceNurseCore;
+		};
+		B72CB580C9FF88D047BF2C8E /* DeviceNurseReaders */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DeviceNurseReaders;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = F31F983B57755B80B3BB3075 /* Project object */;
+}

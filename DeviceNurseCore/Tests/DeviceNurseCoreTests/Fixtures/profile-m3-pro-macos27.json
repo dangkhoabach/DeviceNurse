@@ -1,0 +1,98 @@
+{
+ "SPBluetoothDataType": [
+  {
+   "controller_properties": {
+    "controller_state": "attrib_on"
+   }
+  }
+ ],
+ "SPConfigurationProfileDataType": [
+  {
+   "_items": [
+    {
+     "_items": [
+      {}
+     ],
+     "spconfigprofile_install_source": "ScreenTime"
+    },
+    {
+     "_items": [
+      {}
+     ],
+     "spconfigprofile_install_source": "ScreenTime"
+    }
+   ]
+  },
+  {
+   "_items": [
+    {
+     "_items": [
+      {}
+     ],
+     "spconfigprofile_install_source": "Manual"
+    }
+   ]
+  }
+ ],
+ "SPDisplaysDataType": [
+  {
+   "sppci_cores": "14",
+   "sppci_model": "Apple M3 Pro"
+  }
+ ],
+ "SPHardwareDataType": [
+  {
+   "activation_lock_status": "activation_lock_enabled",
+   "chip_type": "Apple M3 Pro",
+   "machine_model": "Mac15,6",
+   "machine_name": "MacBook Pro",
+   "model_number": "MRX33LL/A"
+  }
+ ],
+ "SPMemoryDataType": [
+  {
+   "dimm_manufacturer": "Micron",
+   "dimm_type": "LPDDR5"
+  }
+ ],
+ "SPNVMeDataType": [
+  {
+   "_items": [
+    {
+     "detachable_drive": "no",
+     "size_in_bytes": 500277792768,
+     "smart_status": "Verified"
+    }
+   ]
+  }
+ ],
+ "SPPowerDataType": [
+  {
+   "sppower_battery_health_info": {
+    "sppower_battery_cycle_count": 81,
+    "sppower_battery_health": "Good",
+    "sppower_battery_health_maximum_capacity": "100%"
+   }
+  },
+  {},
+  {},
+  {},
+  {
+   "_items": [
+    {
+     "_items": [
+      {},
+      {}
+     ]
+    }
+   ]
+  }
+ ],
+ "SPiBridgeDataType": [
+  {
+   "ibridge_sb_sip": "Enabled",
+   "ibridge_sb_ssv": "Enabled",
+   "ibridge_secure_boot": "Full Security"
+  }
+ ]
+}
