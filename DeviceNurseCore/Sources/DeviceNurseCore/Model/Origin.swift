@@ -86,6 +86,15 @@ extension CheckID {
         case .crashes: "Library/Logs/DiagnosticReports\nbug_type 309"
         case .hangs: "Library/Logs/DiagnosticReports\n.hang"
         case .incidentReach: "Library/Logs/DiagnosticReports"
+
+        case .loadProcessor: "CryptoKit SHA256\nAccelerate vDSP_mmul"
+        case .loadGraphics, .loadGraphicsKept: "Metal, compute"
+        case .loadProcessorKept: "CryptoKit, Accelerate"
+        case .loadEnding, .loadHeat: "ProcessInfo.thermalState"
+        case .loadMinutes: "SuspendingClock"
+        case .loadHottest: "IOHIDEventSystem"
+        case .loadFanSpeed: "SMC F0Ac, F1Ac"
+        case .loadDrive, .driveWriteSpeed, .driveReadSpeed: "pwrite, pread\nF_NOCACHE"
         }
     }
 }

@@ -36,6 +36,11 @@ struct RulesTests {
         (.keys, .flag(true), .good, .flag(false), .problem),
         (.camera, .flag(true), .good, .flag(false), .problem),
         (.faultyKeys, .number(0), .good, .number(1), .worthALook),
+        (.loadProcessor, .flag(true), .good, .flag(false), .problem),
+        (.loadGraphics, .flag(true), .good, .flag(false), .problem),
+        (.loadDrive, .flag(true), .good, .flag(false), .problem),
+        (.loadEnding, .text("finished"), nil, .text("tooHot"), .worthALook),
+        (.loadEnding, .text("processorFault"), nil, .text("switchedOff"), .problem),
     ])
     func bothSidesOfEveryLimit(id: CheckID, below: Reading, belowVerdict: Verdict?, above: Reading, aboveVerdict: Verdict) {
         #expect(verdict(id, below) == belowVerdict)
@@ -45,7 +50,7 @@ struct RulesTests {
     /// The table above has to name every line that can be good or bad.
     @Test func everyJudgedLineHasARule() {
         for id in CheckID.allCases where Rules.isJudged(id) {
-            let verdicts = [Reading.flag(true), .flag(false), .number(0), .number(1_000), .text("none"), .text("good")].map { verdict(id, $0) }
+            let verdicts = [Reading.flag(true), .flag(false), .number(0), .number(1_000), .text("none"), .text("good"), .text("tooHot")].map { verdict(id, $0) }
             #expect(verdicts.contains { $0 != .untested && $0 != nil }, "\(id.rawValue) has no rule")
         }
     }

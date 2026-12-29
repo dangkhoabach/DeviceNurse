@@ -3,21 +3,15 @@ import Foundation
 
 enum SensorsReader {
     static func read() -> [Line] {
-        let smc = SMC()
-        let sensors = ThermalSensors()?.sample().map(\.celsius) ?? []
-        // Intel Macs publish their temperatures through the SMC only.
-        let temperatures = sensors.isEmpty ? SMC.processorKeys.compactMap { smc?.number($0) }.filter(ThermalSensors.plausible.contains) : sensors
-        let fans = smc?.number("FNum").map { Int($0) } ?? 0
-        func fastest(_ suffix: String) -> Reading {
-            fans == 0 ? .notApplicable : Reading((0..<fans).compactMap { smc?.number("F\($0)\(suffix)") }.max())
-        }
+        let monitor = VitalsMonitor(), temperatures = monitor.temperatures, fans = monitor.fanCount
+        func fastest(_ value: String) -> Reading { fans == 0 ? .notApplicable : Reading(monitor.fans(value).max()) }
         let found = Registry.values(of: ["LDCM_LiquidDetected"])
         let liquid = found["LDCM_LiquidDetected"]?.compactMap { $0 as? Bool }
         let lid = LidAngle.read(), light = AmbientLight.reading
         return [
             Line(.temperatureSensors, .number(temperatures.count)),
             Line(.hottestSensor, Reading(temperatures.max())),
-            Line(.fans, smc == nil ? .unreadable(.missing) : .number(fans)),
+            Line(.fans, monitor.isMissing ? .unreadable(.missing) : .number(fans)),
             Line(.fanSpeed, fastest("Ac")),
             Line(.fanTopSpeed, fastest("Mx")),
             Line(.lidAngle, lid),

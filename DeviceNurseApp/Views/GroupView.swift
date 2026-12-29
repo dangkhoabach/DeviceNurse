@@ -4,7 +4,7 @@ import SwiftUI
 /// One part of the Mac: what the answer is, and every line it rests on.
 struct GroupView: View {
     let group: CheckGroup
-    private let checkup = Checkup.shared
+    private let checkup = Checkup.shared, load = LoadTest.shared
 
     var body: some View {
         let board = checkup.board
@@ -14,7 +14,7 @@ struct GroupView: View {
     }
 
     private func page(_ board: Board) -> some View {
-        let headline = Wording.headline(group, board), verdict = board.verdict(group)
+        let headline = group == .load && load.isRunning ? Wording.working : Wording.headline(group, board), verdict = board.verdict(group)
         return VStack(alignment: .leading, spacing: 16) {
             HStack(alignment: .top, spacing: 14) {
                 if let verdict { Seal(verdict: verdict, size: 34) }
@@ -27,11 +27,12 @@ struct GroupView: View {
             }
             if group == .locks { LockHelp(board: board) }
             if group == .battery { BatteryFigures(board: board) }
+            if group == .load { LoadCard(); DriveCard() }
             let open = board.toTry.filter { $0.group == group }
             if !open.isEmpty { ToTryCard(tests: open, title: words("This part needs your eyes, ears or hands"), advice: Wording.effort(open) + ".") }
             // Without a battery there is nothing to list: every line would say so again.
             if verdict != .notApplicable || group != .battery {
-                ForEach(Wording.sections(group), id: \.title) { LineTable(title: $0.title, ids: $0.ids, board: board) }
+                ForEach(Wording.sections(group).filter { $0.ids.contains { board.line($0) != nil } }, id: \.title) { LineTable(title: $0.title, ids: $0.ids, board: board) }
             }
             if group == .incidents { IncidentTimeline() }
         }

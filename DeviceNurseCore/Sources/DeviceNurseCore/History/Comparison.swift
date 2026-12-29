@@ -51,7 +51,8 @@ extension CheckID {
              .temperatureSensors, .hottestSensor, .fanSpeed, .lidAngle, .ambientLight,
              .screenMeasuredRate, .keysAnswered, .trackpadArea, .soundMeasured, .portsAnswered,
              .crashes, .hangs, .incidentReach: true
-        default: false
+        // What a run measures depends on the room, the charger and what else was open.
+        default: group == .load && isNotedByTest
         }
     }
 }

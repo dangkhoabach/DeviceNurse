@@ -25,6 +25,7 @@ enum Rehearsal {
         if let group = value("page").flatMap(CheckGroup.init) { Navigation.shared.page = .group(group) }
         if let tests = value("test") { HandsOn.shared.start(tests.split(separator: ",").compactMap { CheckID(rawValue: String($0)) }) }
         if let line = value("open").flatMap(CheckID.init) { Navigation.shared.open = [line] }
+        if let load = value("load") { rehearse(load) }
         Navigation.shared.sheet = value("sheet").flatMap(Navigation.Sheet.init)
     }
 
@@ -62,6 +63,18 @@ enum Rehearsal {
         return Data(text.utf8)
     }
 
+    /// A run of the invented Mac: `running`, `done`, `fault`, `hot` or `question` for the one asked about after a restart. `drive` for the test of the drive.
+    private static func rehearse(_ kind: String) {
+        let seconds = kind == "running" ? 412 : kind == "fault" ? 431 : kind == "hot" ? 263 : 600
+        let samples = (1...seconds).map { second in
+            let time = Double(second), heat = 1 - exp(-time / 90), ripple = sin(time * 1.7) + sin(time * 0.61), isJoined = time > 300
+            return LoadSample(seconds: time, processor: (isJoined ? 640 : 1_000 - 90 * max(0, heat - 0.55)) + 6 * ripple, graphics: isJoined ? 5_000 - 260 * (1 - exp((300 - time) / 80)) + 40 * ripple : nil,
+                              vitals: Vitals(celsius: 44 + 51 * (1 - exp(-time / 25)) + ripple, rpm: time < 40 ? 0 : 5_300 * (1 - exp((40 - time) / 60)), heat: time > 200 ? .fair : .nominal, charge: 80))
+        }
+        let ending: LoadEnding? = ["done": .finished, "fault": .graphicsFault, "hot": .tooHot][kind]
+        LoadTest.shared.rehearse(samples, ending, asks: kind == "question", drive: kind == "drive" ? 0.42 : nil)
+    }
+
     static func arrange(_ window: NSWindow) {
         guard let size = value("size")?.split(separator: "x").compactMap({ Double($0) }), size.count == 2 else { return }
         // Kept out of Stage Manager, which would make it a thumbnail.
@@ -90,6 +103,7 @@ enum Rehearsal {
             Line(.temperatureSensors, .number(45)), Line(.hottestSensor, .number(43.2)), Line(.fans, .number(2)), Line(.fanSpeed, .number(0)), Line(.fanTopSpeed, .number(6_800)),
             Line(.lidAngle, .number(110)), Line(.ambientLight, .number(163)), Line(.liquidInPort, .flag(false)),
             Line(.panics, kind == "guest" ? .unreadable(.noPermission) : .number(kind == "panics" ? 3 : 0)), Line(.restarts, kind == "guest" ? .unreadable(.noPermission) : .number(kind == "panics" ? 1 : 0)),
+            Line(.loadProcessor, .unreadable(.notTried)), Line(.loadGraphics, .unreadable(.notTried)), Line(.loadDrive, .unreadable(.notTried)),
             Line(.crashes, .number(7)), Line(.hangs, .number(1)), Line(.incidentReach, .number(41)),
         ]
         let battery: [(CheckID, Reading)] = [

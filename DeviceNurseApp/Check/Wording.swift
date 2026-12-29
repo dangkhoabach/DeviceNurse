@@ -17,6 +17,7 @@ enum Wording {
         case .connections: words("Connections")
         case .sensors: words("Sensors")
         case .incidents: words("Incidents")
+        case .load: words("Hard work")
         }
     }
 
@@ -32,6 +33,7 @@ enum Wording {
         case .connections: "wifi"
         case .sensors: "thermometer.medium"
         case .incidents: "clock.badge.exclamationmark"
+        case .load: "flame"
         }
     }
 
@@ -163,6 +165,19 @@ enum Wording {
         case .crashes: words("Apps that quit unexpectedly")
         case .hangs: words("Apps that stopped answering")
         case .incidentReach: words("How far back the reports reach")
+
+        case .loadProcessor: words("Processor under load")
+        case .loadGraphics: words("Graphics under load")
+        case .loadEnding: words("How the work ended")
+        case .loadDrive: words("Writing and reading the drive")
+        case .loadMinutes: words("Worked for")
+        case .loadProcessorKept: words("Speed of the processor at the end")
+        case .loadGraphicsKept: words("Speed of the graphics at the end")
+        case .loadHottest: words("Hottest sensor under load")
+        case .loadFanSpeed: words("Fastest fan under load")
+        case .loadHeat: words("How hard macOS had to cool")
+        case .driveWriteSpeed: words("Writes")
+        case .driveReadSpeed: words("Reads")
         }
     }
 
@@ -276,6 +291,19 @@ enum Wording {
         case .crashes: words("Nearly always a fault of the app, not of the Mac.")
         case .hangs: words("The app was closed because it no longer answered. The app or a busy Mac is the reason, seldom more.")
         case .incidentReach: words("macOS throws old reports away by itself. What happened before that can’t be seen from here.")
+
+        case .loadProcessor: words("Every core works on tasks whose answers are known. One wrong answer means that something inside is faulty: the processor, the memory or their power.")
+        case .loadGraphics: words("The same for the graphics. A fault here often shows as stripes, blocks or a frozen screen later on.")
+        case .loadEnding: words("A sound Mac works until the test is over. One that goes off or gets too hot has a fault: cooling, battery, power or main board.")
+        case .loadDrive: words("A file is written, read back and compared byte by byte. Then it is deleted.")
+        case .loadMinutes: words("The longer, the more it says: some faults only show after minutes of heat.")
+        case .loadProcessorKept: words("Compared with its first 20 seconds, while the graphics rest. Every Mac slows down when it gets hot, one without a fan the most. Other apps that work at the same time count too.")
+        case .loadGraphicsKept: words("Compared with their first 20 seconds, while the processor works too.")
+        case .loadHottest: words("Close to 100 °C is normal for a chip that works as hard as it can.")
+        case .loadFanSpeed: words("A Mac with a fan has to turn it up when it works hard for minutes.")
+        case .loadHeat: words("What macOS itself says about the heat. From “hot” on it slows the Mac down.")
+        case .driveWriteSpeed: words("One piece after the other, straight to the drive. Small drives are slower than large ones of the same model.")
+        case .driveReadSpeed: words("One piece after the other, straight from the drive.")
         }
     }
 
@@ -320,6 +348,9 @@ enum Wording {
         case .panics: words("None. One is worth a look, and \(Int(Threshold.panicsProblem.value)) in \(Int(Threshold.incidentDays.value)) days are a problem. Those numbers are this app’s own choice.")
         case .restarts: words("None. One is worth a look.")
         case .partsAndService: words("Only genuine parts, or none replaced.")
+        case .loadProcessor, .loadGraphics: words("Not a single wrong answer.")
+        case .loadEnding: words("It must not go off, and not get too hot to go on.")
+        case .loadDrive: words("Every byte as it was written.")
         default: nil
         }
     }
@@ -345,6 +376,7 @@ enum Wording {
         case .skipped: words("This step was skipped.")
         case .notAllowed: words("macOS did not let the app use it.")
         case .notSetUp: words("No fingerprint is set up on this Mac.")
+        case .stoppedEarly: words("The test ended too early to say.")
         }
     }
 
@@ -369,6 +401,8 @@ enum Wording {
         case .wifi, .bluetooth: flag ? words("Works") : words("Not found")
         case .liquidInPort: flag ? words("Liquid") : words("Dry")
         case .screenHDR: flag ? words("Yes") : words("No")
+        case .loadProcessor, .loadGraphics: flag ? words("No mistake") : words("Wrong answer")
+        case .loadDrive: flag ? words("Unchanged") : words("Changed")
         case _ where id.isHandsOn: flag ? words("Good") : words("Problem")
         default: flag ? words("On") : words("Off")
         }
@@ -387,6 +421,8 @@ enum Wording {
             }
         case .soundMeasured: SoundCheck.Finding(rawValue: text).map(name) ?? text
         case .portsAnswered where text.isEmpty: words("None")
+        case .loadEnding: LoadEnding(rawValue: text).map(name) ?? text
+        case .loadHeat: HeatLevel(rawValue: text).map(name) ?? text
         case .driveWarnings:
             DriveWarning.list(text).isEmpty ? words("None") : DriveWarning.list(text).map(name).joined(separator: ", ")
         default: text
@@ -412,19 +448,21 @@ enum Wording {
             return number == 0 ? words("None in \(days) days") : words("\(count(number)) in \(days) days")
         case .newestSystem: return "macOS \(Int(number))"
         case .memory: return bytes(number, .memory)
-        case .fanSpeed where number < 1: return words("Standing still")
+        case .fanSpeed where number < 1, .loadFanSpeed where number < 1: return words("Standing still")
         default: break
         }
         return switch id.unit {
         case .percent: percent(number)
         case .bytes: bytes(number, .file)
-        case .celsius: "\(count(number.rounded())) °C"
+        case .celsius: celsius(number)
         case .hours: words("\(Int(number)) hours")
         case .days: number < 1 ? words("Less than a day") : words("\(Int(number)) days")
-        case .rpm: words("\(count(number.rounded())) rpm")
+        case .minutes: number < 1 ? words("Less than a minute") : words("\(Int(number)) minutes")
+        case .rpm: rpm(number)
         case .watts: "\(count(number)) W"
         case .dBm: (number < 0 ? "−" : "") + "\(count(abs(number))) dBm"
         case .megabitsPerSecond: "\(count(number)) Mbps"
+        case .megabytesPerSecond: "\(count(number)) MB/s"
         case .degrees: "\(count(number.rounded()))°"
         case .lux: "\(count(number)) lux"
         case .hertz: "\(count(number)) Hz"
@@ -441,6 +479,9 @@ enum Wording {
     static func percent(_ number: Double) -> String {
         number.formatted(.number.precision(.fractionLength(0...1)).rounded(rule: .down).locale(locale)) + "%"
     }
+
+    static func celsius(_ number: Double) -> String { "\(count(number.rounded())) °C" }
+    static func rpm(_ number: Double) -> String { words("\(count(number.rounded())) rpm") }
 
     private static func bytes(_ number: Double, _ style: ByteCountFormatStyle.Style) -> String {
         Int64(number).formatted(.byteCount(style: style).locale(locale))

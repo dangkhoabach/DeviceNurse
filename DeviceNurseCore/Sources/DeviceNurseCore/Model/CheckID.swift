@@ -1,7 +1,7 @@
 import Foundation
 
 public enum Unit: String, Sendable, Codable {
-    case percent, bytes, celsius, hours, rpm, watts, dBm, megabitsPerSecond, degrees, lux, hertz, inches, days
+    case percent, bytes, celsius, hours, rpm, watts, dBm, megabitsPerSecond, degrees, lux, hertz, inches, days, minutes, megabytesPerSecond
 }
 
 /// Everything that is looked at, by the Mac itself or by a person. The raw values are stored in
@@ -127,17 +127,31 @@ public enum CheckID: String, Sendable, Codable, CaseIterable {
     case hangs = "incidents.hangs"
     case incidentReach = "incidents.reach"
 
+    // How it works when it has to work hard
+    case loadProcessor = "load.processor"
+    case loadGraphics = "load.graphics"
+    case loadEnding = "load.ending"
+    case loadDrive = "load.drive"
+    case loadMinutes = "load.minutes"
+    case loadProcessorKept = "load.processorKept"
+    case loadGraphicsKept = "load.graphicsKept"
+    case loadHottest = "load.hottest"
+    case loadFanSpeed = "load.fanSpeed"
+    case loadHeat = "load.heat"
+    case driveWriteSpeed = "load.driveWriteSpeed"
+    case driveReadSpeed = "load.driveReadSpeed"
+
     public var group: CheckGroup {
         CheckGroup(rawValue: String(rawValue.prefix { $0 != "." }))!
     }
 
     public var unit: Unit? {
         switch self {
-        case .batteryCapacity, .batterySystemCapacity, .batteryCharge, .driveWear, .driveSpare, .trackpadArea: .percent
+        case .batteryCapacity, .batterySystemCapacity, .batteryCharge, .driveWear, .driveSpare, .trackpadArea, .loadProcessorKept, .loadGraphicsKept: .percent
         case .memory, .driveSize, .driveFree, .driveWritten, .driveRead: .bytes
-        case .batteryTemperature, .driveTemperature, .hottestSensor: .celsius
+        case .batteryTemperature, .driveTemperature, .hottestSensor, .loadHottest: .celsius
         case .drivePowerOnHours: .hours
-        case .fanSpeed, .fanTopSpeed: .rpm
+        case .fanSpeed, .fanTopSpeed, .loadFanSpeed: .rpm
         case .chargerPower: .watts
         case .wifiSignal, .wifiNoise: .dBm
         case .wifiRate: .megabitsPerSecond
@@ -146,6 +160,8 @@ public enum CheckID: String, Sendable, Codable, CaseIterable {
         case .screenRate, .screenMeasuredRate: .hertz
         case .screenSize: .inches
         case .incidentReach: .days
+        case .loadMinutes: .minutes
+        case .driveWriteSpeed, .driveReadSpeed: .megabytesPerSecond
         default: nil
         }
     }
@@ -161,9 +177,12 @@ public enum CheckID: String, Sendable, Codable, CaseIterable {
         }
     }
 
-    /// Only noted while a person tries something: without that there is no such line.
-    public var isNotedByHand: Bool {
-        [.screenMeasuredRate, .keysAnswered, .faultyKeys, .trackpadArea, .soundMeasured, .portsAnswered].contains(self)
+    /// Only noted while a test runs: without one there is no such line.
+    public var isNotedByTest: Bool {
+        switch self {
+        case .screenMeasuredRate, .keysAnswered, .faultyKeys, .trackpadArea, .soundMeasured, .portsAnswered: true
+        default: group == .load && ![.loadProcessor, .loadGraphics, .loadDrive].contains(self)
+        }
     }
 
     /// Tells one Mac from every other. Left out or shortened wherever a check leaves this Mac.

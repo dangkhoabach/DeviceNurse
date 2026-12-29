@@ -53,6 +53,9 @@ public enum Scan {
             return await offMain { SensorsReader.read() }
         case .incidents:
             return await IncidentsReader.read().lines(at: .now)
+        // Nothing here can be read: it takes work.
+        case .load:
+            return [CheckID.loadProcessor, .loadGraphics, .loadDrive].map { Line($0, .unreadable(.notTried)) }
         }
     }
 }

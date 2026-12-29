@@ -17,7 +17,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         DispatchQueue.main.async { if WindowPresenter.window?.isVisible != true { WindowPresenter.show() } }
     }
 
-    func applicationWillTerminate(_ notification: Notification) { Installation.forget() }
+    func applicationWillTerminate(_ notification: Notification) {
+        LoadTest.shared.quit()
+        Installation.forget()
+    }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
 }

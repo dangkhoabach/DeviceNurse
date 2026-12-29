@@ -37,6 +37,16 @@
         }
       }
     },
+    "%@ left" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Còn %@"
+          }
+        }
+      }
+    },
     "%@ of the surface" : {
       "localizations" : {
         "vi" : {
@@ -93,6 +103,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ bị treo"
+          }
+        }
+      }
+    },
+    "%@, the graphics join in" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, phần đồ hoạ chạy cùng"
           }
         }
       }
@@ -193,12 +213,6 @@
     },
     "%lld days" : {
       "localizations" : {
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld ngày"
-          }
-        },
         "en" : {
           "variations" : {
             "plural" : {
@@ -215,6 +229,12 @@
                 }
               }
             }
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld ngày"
           }
         }
       }
@@ -271,6 +291,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Còn %lld phím"
+          }
+        }
+      }
+    },
+    "%lld minutes" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minute"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minutes"
+                }
+              }
+            }
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld phút"
           }
         }
       }
@@ -421,6 +469,26 @@
         }
       }
     },
+    "2 Minutes" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 phút"
+          }
+        }
+      }
+    },
+    "10 Minutes" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10 phút"
+          }
+        }
+      }
+    },
     "A battery is warm while it charges and during heavy work." : {
       "localizations" : {
         "vi" : {
@@ -481,6 +549,16 @@
         }
       }
     },
+    "A file is written, read back and compared byte by byte. Then it is deleted." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ghi một tệp, đọc lại và so từng byte. Xong thì xoá."
+          }
+        }
+      }
+    },
     "A key goes out as soon as it answers. Use the mouse or the trackpad for the buttons below: here all keys belong to the test." : {
       "localizations" : {
         "vi" : {
@@ -501,12 +579,32 @@
         }
       }
     },
+    "A little" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Một chút"
+          }
+        }
+      }
+    },
     "A Mac can’t judge these parts alone. Every test takes less than two minutes, and you can skip any of them." : {
       "localizations" : {
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Máy không thể tự đánh giá các phần này. Mỗi bài thử chưa tới hai phút, và bạn bỏ qua bài nào cũng được."
+          }
+        }
+      }
+    },
+    "A Mac with a fan has to turn it up when it works hard for minutes." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy có quạt thì quạt phải quay nhanh lên khi máy chạy nặng vài phút."
           }
         }
       }
@@ -631,6 +729,16 @@
         }
       }
     },
+    "A sound Mac works until the test is over. One that goes off or gets too hot has a fault: cooling, battery, power or main board." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy khoẻ thì chạy được tới hết bài. Máy tự tắt hoặc quá nóng là có lỗi ở tản nhiệt, pin, nguồn hoặc bo mạch chính."
+          }
+        }
+      }
+    },
     "A virtual drive" : {
       "localizations" : {
         "vi" : {
@@ -647,6 +755,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Giọng nói nghe rõ được."
+          }
+        }
+      }
+    },
+    "A worn battery, the power or the main board can be the reason. A repair shop has to find out which." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có thể do pin chai, do nguồn hoặc do bo mạch chính. Tiệm sửa máy mới tìm ra được là cái nào."
           }
         }
       }
@@ -755,6 +873,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Khoá kích hoạt đang bật. Hãy yêu cầu người bán tắt Tìm (Find My) trước khi bạn trả tiền: nếu không, không ai cài lại được máy này."
+          }
+        }
+      }
+    },
+    "After %@" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sau %@"
           }
         }
       }
@@ -969,6 +1097,16 @@
         }
       }
     },
+    "At the end the processor still had %@ of its first speed." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lúc cuối, bộ xử lý vẫn chạy được %@ so với tốc độ ban đầu."
+          }
+        }
+      }
+    },
     "Back to Earlier Checks" : {
       "localizations" : {
         "vi" : {
@@ -1149,6 +1287,16 @@
         }
       }
     },
+    "Changed" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bị sai khác"
+          }
+        }
+      }
+    },
     "Charge cycles" : {
       "localizations" : {
         "vi" : {
@@ -1249,6 +1397,16 @@
         }
       }
     },
+    "Close to 100 °C is normal for a chip that works as hard as it can." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gần 100 °C là bình thường với một con chip đang chạy hết sức."
+          }
+        }
+      }
+    },
     "Closer to zero is stronger: −50 is strong, −80 is weak. It depends on the router and the walls." : {
       "localizations" : {
         "vi" : {
@@ -1285,6 +1443,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "So các dòng này với những gì người bán đã ghi, với vỏ hộp và với mặt đáy máy."
+          }
+        }
+      }
+    },
+    "Compared with its first 20 seconds, while the graphics rest. Every Mac slows down when it gets hot, one without a fan the most. Other apps that work at the same time count too." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So với 20 giây đầu, lúc phần đồ hoạ còn nghỉ. Máy nào nóng lên cũng chậm lại, máy không quạt chậm nhiều nhất. App khác chạy cùng lúc cũng làm số này giảm."
+          }
+        }
+      }
+    },
+    "Compared with their first 20 seconds, while the processor works too." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So với 20 giây đầu của phần đồ hoạ, trong lúc bộ xử lý cũng đang chạy."
           }
         }
       }
@@ -1449,6 +1627,16 @@
         }
       }
     },
+    "Did this Mac switch itself off?" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy này có tự tắt không?"
+          }
+        }
+      }
+    },
     "Dirt or wear makes a key type twice or hang. Cleaning can help." : {
       "localizations" : {
         "vi" : {
@@ -1609,6 +1797,16 @@
         }
       }
     },
+    "Every byte as it was written." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Từng byte phải đúng như lúc ghi."
+          }
+        }
+      }
+    },
     "Every Check" : {
       "localizations" : {
         "vi" : {
@@ -1625,6 +1823,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mỗi lần kiểm đều được lưu ở đây. Sau lần tới bạn sẽ thấy có gì thay đổi."
+          }
+        }
+      }
+    },
+    "Every core gets work with a known answer, and halfway through the graphics join in. The Mac gets warm, its fans get loud and other apps get slow: that is meant to be. It stops by itself when it gets too hot, or when the battery is nearly empty." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lõi nào cũng nhận việc đã biết trước đáp án, tới nửa bài thì phần đồ hoạ chạy cùng. Máy sẽ nóng, quạt kêu to, app khác chậm đi: như vậy là đúng. Bài tự dừng khi máy quá nóng hoặc pin sắp hết."
+          }
+        }
+      }
+    },
+    "Every core works on tasks whose answers are known. One wrong answer means that something inside is faulty: the processor, the memory or their power." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lõi nào cũng làm những phép tính đã biết trước đáp án. Sai một đáp án là bên trong có lỗi: chip, bộ nhớ hoặc nguồn điện nuôi chúng."
           }
         }
       }
@@ -1795,6 +2013,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quạt"
+          }
+        }
+      }
+    },
+    "Fastest fan" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quạt nhanh nhất"
+          }
+        }
+      }
+    },
+    "Fastest fan under load" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quạt nhanh nhất khi tải nặng"
           }
         }
       }
@@ -2039,6 +2277,16 @@
         }
       }
     },
+    "Graphics under load" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phần đồ hoạ khi tải nặng"
+          }
+        }
+      }
+    },
     "Half the light, once it is covered." : {
       "localizations" : {
         "vi" : {
@@ -2065,6 +2313,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bấm mạnh"
+          }
+        }
+      }
+    },
+    "Hard work" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tải nặng"
           }
         }
       }
@@ -2139,6 +2397,16 @@
         }
       }
     },
+    "Hot, so it slowed down" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nóng, nên máy chạy chậm lại"
+          }
+        }
+      }
+    },
     "hottest of %@" : {
       "localizations" : {
         "vi" : {
@@ -2155,6 +2423,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cảm biến nóng nhất"
+          }
+        }
+      }
+    },
+    "Hottest sensor under load" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cảm biến nóng nhất khi tải nặng"
           }
         }
       }
@@ -2199,6 +2477,26 @@
         }
       }
     },
+    "How hard macOS had to cool" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS phải ghìm máy tới đâu"
+          }
+        }
+      }
+    },
+    "How long" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bao lâu"
+          }
+        }
+      }
+    },
     "How many sensors give a reading that makes sense." : {
       "localizations" : {
         "vi" : {
@@ -2225,6 +2523,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Đã dùng hết bao nhiêu phần lượng ghi mà nhà sản xuất tính cho ổ này. Đến 100% ổ chưa chắc hỏng, nhưng không còn ai bảo đảm nữa."
+          }
+        }
+      }
+    },
+    "How the work ended" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bài tải kết thúc thế nào"
           }
         }
       }
@@ -2315,6 +2623,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Micro không cho ra âm thanh nào"
+          }
+        }
+      }
+    },
+    "It got too hot, so the test ended." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy quá nóng nên bài đã dừng."
           }
         }
       }
@@ -2447,6 +2765,16 @@
         }
       }
     },
+    "It must not go off, and not get too hot to go on." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không được tự tắt, không được nóng tới mức phải dừng."
+          }
+        }
+      }
+    },
     "It passed its own test and reports no errors." : {
       "localizations" : {
         "vi" : {
@@ -2555,6 +2883,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chỉ mất khoảng một phút. Không có gì trên máy bị xoá."
+          }
+        }
+      }
+    },
+    "It worked to the end without a mistake." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy chạy tới hết bài, không sai lần nào."
+          }
+        }
+      }
+    },
+    "Its fans or its vents can be blocked. Let it cool down, put it on a table with free air around it, and try once more." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có thể quạt hoặc khe thoát gió bị bít. Để máy nguội, đặt trên bàn cho thoáng rồi thử lại một lần nữa."
           }
         }
       }
@@ -2715,6 +3063,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chưa tới một ngày"
+          }
+        }
+      }
+    },
+    "Less than a minute" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chưa tới một phút"
           }
         }
       }
@@ -3017,6 +3375,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "macOS không cho app dùng."
+          }
+        }
+      }
+    },
+    "macOS did not let the app write its file." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS không cho app ghi tệp."
           }
         }
       }
@@ -3401,6 +3769,26 @@
         }
       }
     },
+    "No mistake" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không sai"
+          }
+        }
+      }
+    },
+    "No mistake under load" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tải nặng không sai lần nào"
+          }
+        }
+      }
+    },
     "No problem found, %lld things are worth a look" : {
       "localizations" : {
         "vi" : {
@@ -3467,6 +3855,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chưa thấy dấu hiệu trên máy, nhưng chưa phải là bằng chứng."
+          }
+        }
+      }
+    },
+    "Nobody has put this Mac to work yet" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chưa ai cho máy này chạy nặng"
           }
         }
       }
@@ -3577,12 +3975,32 @@
         }
       }
     },
+    "Not a single wrong answer." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không được sai một đáp án nào."
+          }
+        }
+      }
+    },
     "Not all of the locks could be read" : {
       "localizations" : {
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chưa đọc được hết các khoá"
+          }
+        }
+      }
+    },
+    "Not at all" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không phải ghìm"
           }
         }
       }
@@ -3873,6 +4291,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Có một cái là nên hỏi."
+          }
+        }
+      }
+    },
+    "One piece after the other, straight from the drive." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đọc lần lượt từng khối, thẳng từ ổ đĩa."
+          }
+        }
+      }
+    },
+    "One piece after the other, straight to the drive. Small drives are slower than large ones of the same model." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ghi lần lượt từng khối, thẳng xuống ổ đĩa. Cùng một dòng máy thì ổ dung lượng nhỏ chậm hơn ổ lớn."
           }
         }
       }
@@ -4183,6 +4621,26 @@
         }
       }
     },
+    "Processor and graphics" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bộ xử lý và phần đồ hoạ"
+          }
+        }
+      }
+    },
+    "Processor under load" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bộ xử lý khi tải nặng"
+          }
+        }
+      }
+    },
     "Profiles installed by hand" : {
       "localizations" : {
         "vi" : {
@@ -4289,6 +4747,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Đang đọc máy này…"
+          }
+        }
+      }
+    },
+    "Reads" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tốc độ đọc"
           }
         }
       }
@@ -4723,6 +5191,16 @@
         }
       }
     },
+    "Some faults only show when a Mac is hot and busy: wrong answers, a Mac that goes off, fans that stand still." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có những lỗi chỉ lộ ra khi máy nóng và bận: tính sai, tự tắt, quạt đứng yên."
+          }
+        }
+      }
+    },
     "Some models feel liquid in a USB-C port and stop charging through it." : {
       "localizations" : {
         "vi" : {
@@ -4779,6 +5257,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Có điểm nên xem lại"
+          }
+        }
+      }
+    },
+    "Something inside is faulty: the chip, the memory or their power. Do not buy it." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bên trong có lỗi: chip, bộ nhớ hoặc nguồn điện nuôi chúng. Đừng mua máy này."
+          }
+        }
+      }
+    },
+    "Something inside is faulty: the chip, the memory or their power. Save what matters to you, and have it looked at." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bên trong có lỗi: chip, bộ nhớ hoặc nguồn điện nuôi chúng. Hãy sao lưu những gì quan trọng rồi đem máy đi kiểm tra."
           }
         }
       }
@@ -4883,6 +5381,26 @@
         }
       }
     },
+    "Speed of the graphics at the end" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tốc độ phần đồ hoạ lúc cuối"
+          }
+        }
+      }
+    },
+    "Speed of the processor at the end" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tốc độ bộ xử lý lúc cuối"
+          }
+        }
+      }
+    },
     "Spots or a tint in the picture come from dirt behind the glass or from a damaged sensor." : {
       "localizations" : {
         "vi" : {
@@ -4913,6 +5431,16 @@
         }
       }
     },
+    "Start Again" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chạy lại"
+          }
+        }
+      }
+    },
     "Starts only a macOS that Apple has signed. Full Security is how every Mac leaves the factory." : {
       "localizations" : {
         "vi" : {
@@ -4929,6 +5457,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dừng"
+          }
+        }
+      }
+    },
+    "Stopped at a wrong answer" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dừng vì có đáp án sai"
+          }
+        }
+      }
+    },
+    "Stopped by hand" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn bấm dừng"
+          }
+        }
+      }
+    },
+    "Stopped: battery nearly empty" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dừng vì pin sắp hết"
+          }
+        }
+      }
+    },
+    "Stopped: too hot" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dừng vì quá nóng"
           }
         }
       }
@@ -5043,6 +5611,16 @@
         }
       }
     },
+    "The answer comes at the end. You can look at other pages in the meantime." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chạy xong mới có kết luận. Trong lúc chờ, bạn cứ xem các trang khác."
+          }
+        }
+      }
+    },
     "The app was closed because it no longer answered. The app or a busy Mac is the reason, seldom more." : {
       "localizations" : {
         "vi" : {
@@ -5059,6 +5637,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chưa đọc được đầy đủ về pin"
+          }
+        }
+      }
+    },
+    "The battery is nearly empty. Plug in the charger and start again." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pin sắp hết. Cắm sạc rồi chạy lại."
           }
         }
       }
@@ -5163,12 +5751,32 @@
         }
       }
     },
+    "The drive gives back something else" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ổ đĩa trả về dữ liệu khác"
+          }
+        }
+      }
+    },
     "The drive has to pass." : {
       "localizations" : {
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ổ phải đạt."
+          }
+        }
+      }
+    },
+    "The drive is too full. This test needs 5 GB of free space." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ổ đĩa quá đầy. Bài này cần 5 GB trống."
           }
         }
       }
@@ -5213,6 +5821,16 @@
         }
       }
     },
+    "The graphics gave a wrong answer or stopped working." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phần đồ hoạ tính sai hoặc ngừng chạy."
+          }
+        }
+      }
+    },
     "The gray should be the same everywhere. Look for darker corners, colored patches, and shapes that stay from an earlier picture." : {
       "localizations" : {
         "vi" : {
@@ -5243,6 +5861,16 @@
         }
       }
     },
+    "The last test under load was cut short, and the Mac has been started again since." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bài tải nặng lần trước bị cắt ngang, và từ đó tới giờ máy đã khởi động lại."
+          }
+        }
+      }
+    },
     "The left side is silent" : {
       "localizations" : {
         "vi" : {
@@ -5259,6 +5887,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Các dòng dưới đây cho biết thiếu gì và vì sao."
+          }
+        }
+      }
+    },
+    "The longer, the more it says: some faults only show after minutes of heat." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chạy càng lâu càng chắc: có lỗi chỉ lộ ra sau vài phút máy nóng."
           }
         }
       }
@@ -5329,6 +5967,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Máy khởi động lại dù không ai tắt, chẳng hạn vì macOS không còn phản hồi."
+          }
+        }
+      }
+    },
+    "The Mac went off" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy tự tắt"
+          }
+        }
+      }
+    },
+    "The Mac went off." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy tự tắt."
           }
         }
       }
@@ -5463,6 +6121,16 @@
         }
       }
     },
+    "The processor gave a wrong answer." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bộ xử lý tính sai."
+          }
+        }
+      }
+    },
     "The recording stays in memory and is gone afterwards." : {
       "localizations" : {
         "vi" : {
@@ -5509,6 +6177,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Loa bên phải bị câm"
+          }
+        }
+      }
+    },
+    "The same for the graphics. A fault here often shows as stripes, blocks or a frozen screen later on." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tương tự cho phần đồ hoạ. Lỗi ở đây về sau thường hiện thành sọc, ô vuông hoặc màn hình đứng hình."
           }
         }
       }
@@ -5619,6 +6297,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Đang tắt tiếng. Hãy tăng bằng phím âm lượng trước."
+          }
+        }
+      }
+    },
+    "The test ended too early to say." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bài dừng quá sớm nên chưa kết luận được."
           }
         }
       }
@@ -5921,6 +6609,26 @@
         }
       }
     },
+    "This Mac gets too hot under load" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy này quá nóng khi tải nặng"
+          }
+        }
+      }
+    },
+    "This Mac goes off under load" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy này tự tắt khi tải nặng"
+          }
+        }
+      }
+    },
     "This Mac has no battery" : {
       "localizations" : {
         "vi" : {
@@ -5947,6 +6655,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Máy này không có Touch ID"
+          }
+        }
+      }
+    },
+    "This Mac is hard at work" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy đang chạy nặng"
           }
         }
       }
@@ -5981,12 +6699,32 @@
         }
       }
     },
+    "This Mac makes mistakes under load" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy này tính sai khi tải nặng"
+          }
+        }
+      }
+    },
     "This Mac restarted by itself" : {
       "localizations" : {
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Máy này đã tự khởi động lại"
+          }
+        }
+      }
+    },
+    "This Mac works as hard as it can. Heat and loud fans are normal now." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy đang chạy hết sức. Lúc này nóng và quạt kêu to là bình thường."
           }
         }
       }
@@ -6221,6 +6959,16 @@
         }
       }
     },
+    "Unchanged" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giống hệt"
+          }
+        }
+      }
+    },
     "Unplug everything and let the Mac dry. On a Mac for sale it is a reason to stop." : {
       "localizations" : {
         "vi" : {
@@ -6401,6 +7149,16 @@
         }
       }
     },
+    "What macOS itself says about the heat. From “hot” on it slows the Mac down." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chính macOS nói về độ nóng. Từ mức “nóng” trở lên, macOS cho máy chạy chậm lại."
+          }
+        }
+      }
+    },
     "What macOS wrote" : {
       "localizations" : {
         "vi" : {
@@ -6487,6 +7245,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Máy này là máy gì"
+          }
+        }
+      }
+    },
+    "What was measured" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Số đo được"
+          }
+        }
+      }
+    },
+    "What was written did not come back the same. Save what is on this drive now." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đọc lại không giống lúc ghi. Hãy sao lưu dữ liệu trên ổ này ngay."
           }
         }
       }
@@ -6671,12 +7449,52 @@
         }
       }
     },
+    "Work, compared with the start" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lượng việc, so với lúc đầu"
+          }
+        }
+      }
+    },
+    "Worked for" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thời gian chạy"
+          }
+        }
+      }
+    },
+    "Worked hard for: %@." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã chạy nặng: %@."
+          }
+        }
+      }
+    },
     "Worked out" : {
       "localizations" : {
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tính ra"
+          }
+        }
+      }
+    },
+    "Worked to the end" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chạy hết bài"
           }
         }
       }
@@ -6737,6 +7555,46 @@
         }
       }
     },
+    "Write and Read 1 GB" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ghi và đọc 1 GB"
+          }
+        }
+      }
+    },
+    "Writes" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tốc độ ghi"
+          }
+        }
+      }
+    },
+    "Writes a file of 1 GB to this Mac, reads it back and compares every byte. The file is gone afterwards, also when you stop." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ghi một tệp 1 GB vào máy này, đọc lại và so từng byte. Xong là tệp mất, kể cả khi bạn bấm dừng."
+          }
+        }
+      }
+    },
+    "Writing and reading the drive" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ghi và đọc ổ đĩa"
+          }
+        }
+      }
+    },
     "Written so far" : {
       "localizations" : {
         "vi" : {
@@ -6747,12 +7605,42 @@
         }
       }
     },
+    "Wrong answer" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tính sai"
+          }
+        }
+      }
+    },
     "Yes" : {
       "localizations" : {
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Có"
+          }
+        }
+      }
+    },
+    "Yes, by Itself" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có, máy tự tắt"
+          }
+        }
+      }
+    },
+    "You stopped it. No mistake until then." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn đã dừng bài. Tới lúc đó chưa sai lần nào."
           }
         }
       }

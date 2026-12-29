@@ -12,7 +12,7 @@ struct ScanTests {
             #expect(found.allSatisfy { $0.id.group == group })
             lines += found
         }
-        #expect(lines.map(\.id.rawValue).sorted() == CheckID.allCases.filter { !$0.isNotedByHand }.map(\.rawValue).sorted())
+        #expect(lines.map(\.id.rawValue).sorted() == CheckID.allCases.filter { !$0.isNotedByTest }.map(\.rawValue).sorted())
         // Nothing is good before somebody tried it.
         #expect(lines.filter { $0.id.isHandsOn }.allSatisfy { if case .value = $0.reading { false } else { true } })
 
@@ -23,6 +23,20 @@ struct ScanTests {
         #expect(number(.performanceCores) ?? 0 >= 1)
         #expect(number(.driveFree) ?? 0 > 0)
         #expect(lines.first { $0.id == .systemVersion }?.reading.text?.contains("(") == true)
+    }
+}
+
+/// Reading over connections that stay open has to give new values, and no other kind than the scan does.
+struct VitalsMonitorTests {
+    @Test func readsAgainAndAgain() {
+        let monitor = VitalsMonitor(), all = (0..<3).map { _ in monitor.read() }
+        for vitals in all {
+            if let celsius = vitals.celsius { #expect((1...150).contains(celsius)) }
+            if let rpm = vitals.rpm { #expect((0...20_000).contains(rpm)) }
+            if let charge = vitals.charge { #expect((0...100).contains(charge)) }
+        }
+        #expect(Set(all.map { $0.celsius == nil }).count == 1 && Set(all.map { $0.charge }).count <= 2)
+        #expect(bootDate.map { $0 < .now } == true)
     }
 }
 

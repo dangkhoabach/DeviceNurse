@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		9DBB0D91D52194148D391500 /* DeviceNurseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 15FCACF21E213D4322242120 /* DeviceNurseCore */; };
 		8EF37C908736E58863812D76 /* DeviceNurseReaders in Frameworks */ = {isa = PBXBuildFile; productRef = B72CB580C9FF88D047BF2C8E /* DeviceNurseReaders */; };
+		4A6D31C27E5F48B09A1C7702 /* DeviceNurseLoad in Frameworks */ = {isa = PBXBuildFile; productRef = B0E25F7319D84C6AA3F41D58 /* DeviceNurseLoad */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -67,6 +68,7 @@
 			files = (
 				9DBB0D91D52194148D391500 /* DeviceNurseCore in Frameworks */,
 				8EF37C908736E58863812D76 /* DeviceNurseReaders in Frameworks */,
+				4A6D31C27E5F48B09A1C7702 /* DeviceNurseLoad in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -137,6 +139,7 @@
 			packageProductDependencies = (
 				15FCACF21E213D4322242120 /* DeviceNurseCore */,
 				B72CB580C9FF88D047BF2C8E /* DeviceNurseReaders */,
+				B0E25F7319D84C6AA3F41D58 /* DeviceNurseLoad */,
 			);
 			productName = DeviceNurseApp;
 			productReference = FEF72B310B0E3736F41287D7 /* DeviceNurse.app */;
@@ -379,6 +382,10 @@
 		B72CB580C9FF88D047BF2C8E /* DeviceNurseReaders */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = DeviceNurseReaders;
+		};
+		B0E25F7319D84C6AA3F41D58 /* DeviceNurseLoad */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DeviceNurseLoad;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

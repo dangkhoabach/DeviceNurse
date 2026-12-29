@@ -43,7 +43,7 @@ public struct Rules: Sendable {
              .batteryCapacity, .batteryCycles, .batteryCondition,
              .driveSMART, .driveWear, .driveWarnings, .driveMediaErrors,
              .wifi, .bluetooth, .liquidInPort, .faultyKeys,
-             .panics, .restarts:
+             .panics, .restarts, .loadProcessor, .loadGraphics, .loadDrive:
             true
         default:
             id.isHandsOn || onlyRaisesSuspicion(id)
@@ -51,7 +51,7 @@ public struct Rules: Sendable {
     }
 
     /// These can raise a suspicion and never clear one, so they are never called good.
-    static func onlyRaisesSuspicion(_ id: CheckID) -> Bool { [.enrollmentTraces, .findMy, .virtualMachine].contains(id) }
+    static func onlyRaisesSuspicion(_ id: CheckID) -> Bool { [.enrollmentTraces, .findMy, .virtualMachine, .loadEnding].contains(id) }
 
     private func judge(_ id: CheckID, _ value: Value, among lines: [Line]) -> Judgement {
         switch (id, value) {
@@ -112,6 +112,11 @@ public struct Rules: Sendable {
             return Judgement(count >= limit ? .problem : count > 0 ? .worthALook : .good, limit: limit)
         case (.restarts, .number(let count)):
             return Judgement(count > 0 ? .worthALook : .good, limit: 0)
+        case (.loadProcessor, .flag(let isRight)), (.loadGraphics, .flag(let isRight)), (.loadDrive, .flag(let isRight)):
+            return Judgement(isRight ? .good : .problem)
+        // A wrong answer is judged where it was given.
+        case (.loadEnding, .text(let ending)):
+            return Judgement(ending == LoadEnding.switchedOff.rawValue ? .problem : ending == LoadEnding.tooHot.rawValue ? .worthALook : nil)
         case (_, .flag(let isFine)) where id.isHandsOn:
             return Judgement(isFine ? .good : .problem)
 

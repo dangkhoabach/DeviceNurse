@@ -30,7 +30,7 @@ struct DeviceNurseApp: App {
             CommandMenu(words("Go")) {
                 Button(words("Overview")) { navigation.page = .overview }.keyboardShortcut("1")
                 ForEach(Array(Navigation.groups.enumerated()), id: \.element) { index, group in
-                    // 2 to 9, then 0. There is no key for an eleventh page.
+                    // 2 to 9, then 0. There are no keys for more pages than that.
                     Button(Wording.name(group)) { navigation.page = .group(group) }.keyboardShortcut(index < 9 ? KeyboardShortcut(KeyEquivalent(Character("\((index + 2) % 10)"))) : nil)
                 }
                 if History.shared.keepsChecks { Button(words("Earlier Checks")) { navigation.page = .history } }

@@ -4,7 +4,7 @@ import SwiftUI
 /// The sidebar and the page chosen in it.
 struct ContentView: View {
     @Bindable private var navigation = Navigation.shared
-    private let checkup = Checkup.shared, walk = HandsOn.shared
+    private let checkup = Checkup.shared, walk = HandsOn.shared, load = LoadTest.shared
 
     var body: some View {
         NavigationSplitView {
@@ -12,6 +12,7 @@ struct ContentView: View {
         } detail: {
             VStack(spacing: 0) {
                 if Installation.isPortable { PortableStrip() }
+                if load.isRunning { LoadStrip() }
                 ZStack {
                     if let test = walk.current {
                         HandsOnView(id: test).id(test)
@@ -54,6 +55,12 @@ struct ContentView: View {
         .frame(minWidth: 980, minHeight: 680)
         .background(WindowSetup())
         .sheet(item: $navigation.sheet) { StepsSheet(kind: $0).environment(\.locale, AppLocale.selected.locale) }
+        .alert(words("Did this Mac switch itself off?"), isPresented: .constant(load.wasCutShort)) {
+            Button(words("Yes, by Itself")) { load.explain(switchedItselfOff: true) }
+            Button(words("No"), role: .cancel) { load.explain(switchedItselfOff: false) }
+        } message: {
+            Text(verbatim: words("The last test under load was cut short, and the Mac has been started again since."))
+        }
         .task { if checkup.duration == nil { checkup.read() } }
         // Another page chosen in the sidebar ends the walk.
         .onChange(of: navigation.page) { walk.stop() }
