@@ -1,7 +1,7 @@
 import Foundation
 
 public enum Unit: String, Sendable, Codable {
-    case percent, bytes, celsius, hours, rpm, watts, dBm, megabitsPerSecond, degrees, lux, hertz, inches
+    case percent, bytes, celsius, hours, rpm, watts, dBm, megabitsPerSecond, degrees, lux, hertz, inches, days
 }
 
 /// Everything that is looked at, by the Mac itself or by a person. The raw values are stored in
@@ -120,6 +120,13 @@ public enum CheckID: String, Sendable, Codable, CaseIterable {
     case lightChange = "sensors.lightChange"
     case partsAndService = "sensors.partsAndService"
 
+    // What macOS wrote down when something went wrong
+    case panics = "incidents.panics"
+    case restarts = "incidents.restarts"
+    case crashes = "incidents.crashes"
+    case hangs = "incidents.hangs"
+    case incidentReach = "incidents.reach"
+
     public var group: CheckGroup {
         CheckGroup(rawValue: String(rawValue.prefix { $0 != "." }))!
     }
@@ -138,6 +145,7 @@ public enum CheckID: String, Sendable, Codable, CaseIterable {
         case .ambientLight: .lux
         case .screenRate, .screenMeasuredRate: .hertz
         case .screenSize: .inches
+        case .incidentReach: .days
         default: nil
         }
     }

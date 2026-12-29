@@ -100,3 +100,52 @@ struct SMCTests {
         #expect(SMC.decode([1, 2], type: code("what")) == nil)
     }
 }
+
+struct IncidentsReaderTests {
+    /// A folder like the one of macOS, that is gone afterwards.
+    private func withFolder(_ body: (URL) throws -> Void) throws {
+        let folder = FileManager.default.temporaryDirectory.appending(path: "reports-\(UUID().uuidString)")
+        defer {
+            chmod(folder.path, 0o755)
+            try? FileManager.default.removeItem(at: folder)
+        }
+        try FileManager.default.createDirectory(at: folder.appending(path: "Retired"), withIntermediateDirectories: true)
+        try body(folder)
+    }
+
+    private func crash(_ index: Int) -> Data {
+        Data("{\"app_name\":\"App \(index % 40)\",\"timestamp\":\"2026-03-04 08:\(10 + index % 50):\(10 + index / 50 % 50).00 +0700\",\"bug_type\":\"309\"}\n".utf8) + Data(repeating: 32, count: 60_000)
+    }
+
+    @Test func aThousandReportsTakeLessThanASecond() throws {
+        try withFolder { folder in
+            for index in 0..<1_000 { try crash(index).write(to: folder.appending(path: (index % 2 == 0 ? "Retired/" : "") + "App \(index)-2026-03-04-08\(10 + index % 50)00.ips")) }
+            let clock = ContinuousClock()
+            var log: IncidentLog?
+            let time = clock.measure { log = IncidentsReader.read(system: folder, own: folder.appending(path: "nothing")) }
+            print("1,000 reports in \(time)")
+            #expect(log?.incidents.count == 1_000 && log?.failure == nil)
+            #expect(log?.start == Incident.date(inName: "2026-03-04-081000"))
+            #expect(time < .seconds(1))
+        }
+    }
+
+    @Test func aPanicOfThreeMegabytesOpensAtOnce() throws {
+        let stacks = Dictionary(uniqueKeysWithValues: (0..<900).map { ("\($0)", ["procname": "process", "frames": Array(repeating: [1_234_567, 89], count: 220)] as [String: Any]) })
+        let body = try JSONSerialization.data(withJSONObject: ["panicString": "panic(cpu 0 caller 0x1): \"error\" @ApplePlatformErrorHandler.cpp:1\n", "processByPid": stacks])
+        #expect(body.count > 2_500_000)
+        let data = Data("{\"bug_type\":\"210\"}\n".utf8) + body
+        let time = ContinuousClock().measure { #expect(IncidentDetails(.panic, data)?.cause == .hardware) }
+        print("a panic of \(data.count) bytes in \(time)")
+        // Three times what is asked for, as the Macs that build in the cloud are slow.
+        #expect(time < .milliseconds(150))
+    }
+
+    @Test func aFolderNobodyMayReadIsNotAnEmptyOne() throws {
+        try withFolder { folder in
+            #expect(IncidentsReader.read(system: folder, own: folder) == IncidentLog([], start: nil))
+            chmod(folder.path, 0)
+            #expect(IncidentsReader.read(system: folder, own: folder.appending(path: "nothing")).failure == .noPermission)
+        }
+    }
+}

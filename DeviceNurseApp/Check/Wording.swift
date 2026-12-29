@@ -16,6 +16,7 @@ enum Wording {
         case .sound: words("Sound and camera")
         case .connections: words("Connections")
         case .sensors: words("Sensors")
+        case .incidents: words("Incidents")
         }
     }
 
@@ -30,6 +31,7 @@ enum Wording {
         case .sound: "speaker.wave.2"
         case .connections: "wifi"
         case .sensors: "thermometer.medium"
+        case .incidents: "clock.badge.exclamationmark"
         }
     }
 
@@ -155,6 +157,12 @@ enum Wording {
         case .lidMovement: words("Lid and its sensor")
         case .lightChange: words("Light sensor")
         case .partsAndService: words("Replaced parts")
+
+        case .panics: words("Kernel panics")
+        case .restarts: words("Restarts by itself")
+        case .crashes: words("Apps that quit unexpectedly")
+        case .hangs: words("Apps that stopped answering")
+        case .incidentReach: words("How far back the reports reach")
         }
     }
 
@@ -262,6 +270,12 @@ enum Wording {
         case .lidMovement: words("The sensor tells macOS when to sleep. After a repair it can be missing or out of step.")
         case .lightChange: words("Without it the screen no longer adapts to the room. It sits in the screen, so a new screen can be the reason.")
         case .partsAndService: words("Apple’s own list of what was replaced. A part that is not from Apple need not be bad, but the price should know about it.")
+
+        case .panics: words("The core of macOS met an error it could not go on with, and the whole Mac stopped. The reason can be a part of the Mac, a driver or macOS itself.")
+        case .restarts: words("The Mac started again without being shut down, for example because macOS no longer answered.")
+        case .crashes: words("Nearly always a fault of the app, not of the Mac.")
+        case .hangs: words("The app was closed because it no longer answered. The app or a busy Mac is the reason, seldom more.")
+        case .incidentReach: words("macOS throws old reports away by itself. What happened before that can’t be seen from here.")
         }
     }
 
@@ -303,6 +317,8 @@ enum Wording {
         case .ports: words("Every USB-C port has to notice a plug.")
         case .lidMovement: words("The angle has to follow the lid.")
         case .lightChange: words("Half the light, once it is covered.")
+        case .panics: words("None. One is worth a look, and \(Int(Threshold.panicsProblem.value)) in \(Int(Threshold.incidentDays.value)) days are a problem. Those numbers are this app’s own choice.")
+        case .restarts: words("None. One is worth a look.")
         case .partsAndService: words("Only genuine parts, or none replaced.")
         default: nil
         }
@@ -391,6 +407,9 @@ enum Wording {
         switch id {
         case .managedProfiles, .otherProfiles, .screenTimeProfiles, .enrollmentTraces, .blockedAppleServers, .driveMediaErrors, .faultyKeys:
             return number == 0 ? words("None") : count(number)
+        case .panics, .restarts, .crashes, .hangs:
+            let days = Int(Threshold.incidentDays.value)
+            return number == 0 ? words("None in \(days) days") : words("\(count(number)) in \(days) days")
         case .newestSystem: return "macOS \(Int(number))"
         case .memory: return bytes(number, .memory)
         case .fanSpeed where number < 1: return words("Standing still")
@@ -401,6 +420,7 @@ enum Wording {
         case .bytes: bytes(number, .file)
         case .celsius: "\(count(number.rounded())) °C"
         case .hours: words("\(Int(number)) hours")
+        case .days: number < 1 ? words("Less than a day") : words("\(Int(number)) days")
         case .rpm: words("\(count(number.rounded())) rpm")
         case .watts: "\(count(number)) W"
         case .dBm: (number < 0 ? "−" : "") + "\(count(abs(number))) dBm"

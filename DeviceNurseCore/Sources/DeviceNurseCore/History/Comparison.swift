@@ -49,7 +49,8 @@ extension CheckID {
         case .batteryCharge, .batteryTemperature, .charger, .chargerPower, .driveFree, .driveTemperature,
              .wifiSignal, .wifiNoise, .wifiRate, .wifiStandard,
              .temperatureSensors, .hottestSensor, .fanSpeed, .lidAngle, .ambientLight,
-             .screenMeasuredRate, .keysAnswered, .trackpadArea, .soundMeasured, .portsAnswered: true
+             .screenMeasuredRate, .keysAnswered, .trackpadArea, .soundMeasured, .portsAnswered,
+             .crashes, .hangs, .incidentReach: true
         default: false
         }
     }

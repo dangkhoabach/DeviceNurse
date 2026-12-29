@@ -12,6 +12,11 @@ public enum Threshold: String, Sendable, Codable, CaseIterable {
     case driveWearWorthALook
     /// The endurance the maker expected of the drive is used up.
     case driveWearUsedUp
+    /// One panic can come from a driver or an update; one that keeps coming back does not go away by itself.
+    /// The number is this app's own choice.
+    case panicsProblem
+    /// How far back incidents count. Also this app's own choice.
+    case incidentDays
 
     public var value: Double {
         switch self {
@@ -19,6 +24,8 @@ public enum Threshold: String, Sendable, Codable, CaseIterable {
         case .batteryDesignCycles: 1_000
         case .driveWearWorthALook: 80
         case .driveWearUsedUp: 100
+        case .panicsProblem: 3
+        case .incidentDays: 30
         }
     }
 }

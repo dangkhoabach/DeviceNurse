@@ -80,6 +80,12 @@ extension CheckID {
         case .lidAngle, .lidMovement: "IOHIDDevice, page 0x20, usage 0x8A"
         case .ambientLight, .lightChange: "ioreg\nCurrentLux"
         case .liquidInPort: "ioreg\nLDCM_LiquidDetected"
+
+        case .panics: "/Library/Logs/DiagnosticReports\nbug_type 210"
+        case .restarts: "/Library/Logs/DiagnosticReports\nResetCounter, bug_type 115"
+        case .crashes: "Library/Logs/DiagnosticReports\nbug_type 309"
+        case .hangs: "Library/Logs/DiagnosticReports\n.hang"
+        case .incidentReach: "Library/Logs/DiagnosticReports"
         }
     }
 }

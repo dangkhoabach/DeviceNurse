@@ -73,11 +73,25 @@ import Testing
             (.drivePowerOnHours, .number(1), "1 hour", "1 giờ"), (.drivePowerOnHours, .number(1_840), "1,840 hours", "1.840 giờ"), (.newestSystem, .number(27), "macOS 27", "macOS 27"),
             (.managedProfiles, .number(0), "None", "Không có"), (.activationLock, .flag(true), "On", "Bật"), (.automatedEnrollment, .flag(false), "No sign", "Chưa thấy"),
             (.driveWarnings, .text("none"), "None", "Không có"), (.fanSpeed, .number(0), "Standing still", "Đứng yên"), (.hottestSensor, .number(43.2), "43 °C", "43 °C"),
+            (.panics, .number(0), "None in 30 days", "Không có trong 30 ngày"), (.panics, .number(2), "2 in 30 days", "2 lần trong 30 ngày"),
+            (.incidentReach, .number(0), "Less than a day", "Chưa tới một ngày"), (.incidentReach, .number(1), "1 day", "1 ngày"),
         ]
         inBothLanguages { language in
             for (id, value, english, vietnamese) in values {
                 #expect(Wording.value(Line(id, .value(value))) == (language == .en ? english : vietnamese))
             }
+        }
+    }
+
+    /// A short history must not look like a clean one, and an unread one not like an empty one.
+    @Test func aQuietHistorySaysHowFarItReaches() {
+        inBothLanguages { language in
+            @MainActor func headline(_ changes: [CheckID: Reading]) -> Headline { Wording.incidents(board("good", .buying, changes)) }
+            let long = headline([:]), short = headline([.incidentReach: .number(6)]), unread = headline([.panics: .unreadable(.noPermission), .restarts: .unreadable(.noPermission)])
+            #expect(short.title != long.title && short.advice.contains(language == .en ? "6 days" : "6 ngày"))
+            #expect(unread.title == (language == .en ? "The history could not be read" : "Không đọc được lịch sử"))
+            // A panic weighs more than a history that could not be read to its end.
+            #expect(headline([.panics: .number(1), .restarts: .number(4)]).title == (language == .en ? "The whole Mac stopped not long ago" : "Cả máy vừa bị sập gần đây"))
         }
     }
 

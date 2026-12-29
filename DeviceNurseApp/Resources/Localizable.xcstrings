@@ -11,6 +11,22 @@
         }
       }
     },
+    "%@ in %lld days" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ in %2$lld days"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ lần trong %lld ngày"
+          }
+        }
+      }
+    },
     "%@ inches" : {
       "localizations" : {
         "vi" : {
@@ -41,6 +57,16 @@
         }
       }
     },
+    "%@ quit unexpectedly" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ tự thoát đột ngột"
+          }
+        }
+      }
+    },
     "%@ rpm" : {
       "localizations" : {
         "vi" : {
@@ -57,6 +83,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ giây"
+          }
+        }
+      }
+    },
+    "%@ stopped answering" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ bị treo"
           }
         }
       }
@@ -151,6 +187,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld chu kỳ"
+          }
+        }
+      }
+    },
+    "%lld days" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld ngày"
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld day"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days"
+                }
+              }
+            }
           }
         }
       }
@@ -319,6 +383,16 @@
         }
       }
     },
+    "%lld times" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld lần"
+          }
+        }
+      }
+    },
     "%lld USB-C ports left" : {
       "localizations" : {
         "en" : {
@@ -453,6 +527,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "MacBook Air dùng chip Apple được thiết kế không có quạt."
+          }
+        }
+      }
+    },
+    "A part of the Mac itself reported an error. Once can be chance. If it comes back, have the Mac checked: with Apple Diagnostics first, then by a repair shop." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chính một bộ phận của máy đã báo lỗi. Một lần thì có thể là tình cờ. Nếu bị lại, hãy cho kiểm tra máy: chạy Apple Diagnostics trước, rồi mang ra thợ."
           }
         }
       }
@@ -705,6 +789,16 @@
         }
       }
     },
+    "An app" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Một app"
+          }
+        }
+      }
+    },
     "An organization manages this Mac" : {
       "localizations" : {
         "vi" : {
@@ -791,6 +885,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apple có thể đang ghi nhận máy này thuộc một tổ chức. Khi đó, dù ai đang giữ máy, cứ xoá xong là máy lại bị quản lý."
+          }
+        }
+      }
+    },
+    "Apps" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App"
+          }
+        }
+      }
+    },
+    "Apps that quit unexpectedly" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App tự thoát đột ngột"
+          }
+        }
+      }
+    },
+    "Apps that stopped answering" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App bị treo"
           }
         }
       }
@@ -951,6 +1075,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Phím chỉnh độ sáng"
+          }
+        }
+      }
+    },
+    "But the reports of macOS reach back only this far: %@. After an erase or a cleanup that says little." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhưng báo cáo của macOS chỉ còn giữ được chừng này: %@. Nếu máy vừa bị xoá hoặc vừa dọn dẹp thì điều đó không nói lên nhiều."
           }
         }
       }
@@ -1295,6 +1429,16 @@
         }
       }
     },
+    "Day by day, with the names of the apps." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Theo từng ngày, có cả tên app."
+          }
+        }
+      }
+    },
     "Dead or bright dots" : {
       "localizations" : {
         "vi" : {
@@ -1551,6 +1695,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mọi cổng USB-C phải nhận ra khi có thứ cắm vào."
+          }
+        }
+      }
+    },
+    "Everything" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tất cả"
           }
         }
       }
@@ -2015,6 +2169,16 @@
         }
       }
     },
+    "How far back the reports reach" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Báo cáo còn giữ được bao lâu"
+          }
+        }
+      }
+    },
     "How far the lid is open, at the moment of reading." : {
       "localizations" : {
         "vi" : {
@@ -2131,6 +2295,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Trong DeviceNurse, bấm Đọc lại. Dòng Khoá kích hoạt phải ghi là Tắt."
+          }
+        }
+      }
+    },
+    "Incidents" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sự cố"
           }
         }
       }
@@ -2343,6 +2517,38 @@
         }
       }
     },
+    "It stopped completely %lld times in %lld days. Do not pay before somebody has found out why." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "It stopped completely %1$lld times in %2$lld days. Do not pay before somebody has found out why."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cả máy bị sập %lld lần trong %lld ngày. Đừng trả tiền khi chưa biết vì sao."
+          }
+        }
+      }
+    },
+    "It stopped completely %lld times in %lld days. Make a backup, then run Apple Diagnostics or ask a repair shop." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "It stopped completely %1$lld times in %2$lld days. Make a backup, then run Apple Diagnostics or ask a repair shop."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cả máy bị sập %lld lần trong %lld ngày. Hãy sao lưu, rồi chạy Apple Diagnostics hoặc hỏi thợ."
+          }
+        }
+      }
+    },
     "It takes a minute. Nothing on the Mac is deleted." : {
       "localizations" : {
         "vi" : {
@@ -2399,6 +2605,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ngăn phần mềm sửa đổi chính macOS. Luôn bật, trừ khi có người cố ý tắt."
+          }
+        }
+      }
+    },
+    "Kernel panics" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cả máy bị sập (kernel panic)"
           }
         }
       }
@@ -2489,6 +2705,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Trái"
+          }
+        }
+      }
+    },
+    "Less than a day" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chưa tới một ngày"
           }
         }
       }
@@ -2600,6 +2826,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nước trong cổng cắm"
+          }
+        }
+      }
+    },
+    "List every incident" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kê từng sự cố"
           }
         }
       }
@@ -2795,6 +3031,16 @@
         }
       }
     },
+    "macOS has no report about this." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS không có báo cáo nào về việc này."
+          }
+        }
+      }
+    },
     "macOS has to say that it is good." : {
       "localizations" : {
         "vi" : {
@@ -2835,6 +3081,16 @@
         }
       }
     },
+    "macOS no longer answered, and the Mac started again to get out of it. Software can do that, and so can a failing part. What counts is whether it comes back." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS không còn phản hồi nên máy tự khởi động lại để thoát ra. Phần mềm có thể gây ra việc này, linh kiện sắp hỏng cũng vậy. Quan trọng là nó có bị lại hay không."
+          }
+        }
+      }
+    },
     "macOS runs inside an app here. Nothing on these pages says anything about the computer under it." : {
       "localizations" : {
         "vi" : {
@@ -2851,6 +3107,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "macOS tắt cảm biến khi nắp đóng, sau quá nhiều lần thử, và ngay sau khi khởi động lại."
+          }
+        }
+      }
+    },
+    "macOS throws old reports away by itself. What happened before that can’t be seen from here." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS tự xoá báo cáo cũ. Chuyện xảy ra trước đó thì không xem được ở đây."
           }
         }
       }
@@ -3035,6 +3301,16 @@
         }
       }
     },
+    "Nearly always a fault of the app, not of the Mac." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gần như luôn là lỗi của app, không phải của máy."
+          }
+        }
+      }
+    },
     "Needed for every call." : {
       "localizations" : {
         "vi" : {
@@ -3155,6 +3431,26 @@
         }
       }
     },
+    "No serious incident in %lld days" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không có sự cố nặng trong %lld ngày"
+          }
+        }
+      }
+    },
+    "No serious incident was found" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không thấy sự cố nặng nào"
+          }
+        }
+      }
+    },
     "No sign" : {
       "localizations" : {
         "vi" : {
@@ -3205,12 +3501,58 @@
         }
       }
     },
+    "Nobody shut it down before. Open the incident below to see what is known." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trước đó không ai tắt máy. Mở sự cố ở dưới để xem đã biết được gì."
+          }
+        }
+      }
+    },
     "None" : {
       "localizations" : {
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Không có"
+          }
+        }
+      }
+    },
+    "None in %lld days" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không có trong %lld ngày"
+          }
+        }
+      }
+    },
+    "None. One is worth a look, and %lld in %lld days are a problem. Those numbers are this app’s own choice." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "None. One is worth a look, and %1$lld in %2$lld days are a problem. Those numbers are this app’s own choice."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không lần nào. Một lần là nên xem, %lld lần trong %lld ngày là có vấn đề. Các con số này do app tự chọn."
+          }
+        }
+      }
+    },
+    "None. One is worth a look." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không lần nào. Một lần là nên xem."
           }
         }
       }
@@ -3561,6 +3903,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Có một dấu vết là nên hỏi. Không có dấu vết nào thì cũng chưa chứng minh được gì."
+          }
+        }
+      }
+    },
+    "Only an administrator may read the reports about the whole Mac. What happened to it is unknown, not nothing." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chỉ quản trị viên mới đọc được báo cáo về cả máy. Vì vậy chưa biết máy từng gặp gì, chứ không phải là chưa từng gặp gì."
           }
         }
       }
@@ -4011,6 +4363,16 @@
         }
       }
     },
+    "Restarts by itself" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy tự khởi động lại"
+          }
+        }
+      }
+    },
     "Results" : {
       "localizations" : {
         "vi" : {
@@ -4251,6 +4613,26 @@
         }
       }
     },
+    "Show" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiện"
+          }
+        }
+      }
+    },
+    "Show in Finder" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiện trong Finder"
+          }
+        }
+      }
+    },
     "Show the Pictures" : {
       "localizations" : {
         "vi" : {
@@ -4327,6 +4709,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chuyển động mượt"
+          }
+        }
+      }
+    },
+    "Software from somebody other than Apple was at work in the core of macOS: %@. Update or remove it, and see whether it happens again." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có phần mềm không phải của Apple chạy trong lõi của macOS: %@. Hãy cập nhật hoặc gỡ nó, rồi xem có bị lại không."
           }
         }
       }
@@ -4621,6 +5013,16 @@
         }
       }
     },
+    "That can come from an update or a driver, and from a failing part. Open the incident below to see what is known." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có thể do bản cập nhật hay trình điều khiển, cũng có thể do linh kiện sắp hỏng. Mở sự cố ở dưới để xem đã biết được gì."
+          }
+        }
+      }
+    },
     "The angle follows the lid" : {
       "localizations" : {
         "vi" : {
@@ -4637,6 +5039,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Góc đo phải đổi theo nắp máy."
+          }
+        }
+      }
+    },
+    "The app was closed because it no longer answered. The app or a busy Mac is the reason, seldom more." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App bị đóng vì không còn phản hồi. Lý do thường là chính app đó hoặc máy đang quá bận."
           }
         }
       }
@@ -4697,6 +5109,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lần kiểm ngày %@"
+          }
+        }
+      }
+    },
+    "The core of macOS met an error it could not go on with, and the whole Mac stopped. The reason can be a part of the Mac, a driver or macOS itself." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lõi của macOS gặp lỗi không thể chạy tiếp nên cả máy dừng lại. Lý do có thể là linh kiện, trình điều khiển hoặc chính macOS."
           }
         }
       }
@@ -4801,6 +5223,16 @@
         }
       }
     },
+    "The history could not be read" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không đọc được lịch sử"
+          }
+        }
+      }
+    },
     "The keys change the brightness" : {
       "localizations" : {
         "vi" : {
@@ -4851,6 +5283,16 @@
         }
       }
     },
+    "The Mac did not stop completely, and did not restart by itself." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy không bị sập lần nào và cũng không tự khởi động lại."
+          }
+        }
+      }
+    },
     "The Mac is tied to an Apple Account. After it is erased, macOS asks for that account: without its password nobody can use the Mac." : {
       "localizations" : {
         "vi" : {
@@ -4867,6 +5309,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Máy thu ba giây rồi phát lại."
+          }
+        }
+      }
+    },
+    "The Mac restarted by itself" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy tự khởi động lại"
+          }
+        }
+      }
+    },
+    "The Mac started again without being shut down, for example because macOS no longer answered." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy khởi động lại dù không ai tắt, chẳng hạn vì macOS không còn phản hồi."
           }
         }
       }
@@ -5007,6 +5469,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Đoạn thu chỉ nằm trong bộ nhớ và mất ngay sau đó."
+          }
+        }
+      }
+    },
+    "The report could not be read. macOS may have thrown it away in the meantime." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không đọc được báo cáo. Có thể macOS vừa xoá nó."
+          }
+        }
+      }
+    },
+    "The report does not say whether software or a part of the Mac was the reason. What counts is whether it comes back." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Báo cáo không cho biết lý do là phần mềm hay linh kiện. Quan trọng là nó có bị lại hay không."
+          }
+        }
+      }
+    },
+    "The reports about the whole Mac are missing here: only an administrator may read them." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ở đây thiếu báo cáo về cả máy: chỉ quản trị viên mới đọc được."
           }
         }
       }
@@ -5157,6 +5649,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Con số phải đổi theo phím bấm."
+          }
+        }
+      }
+    },
+    "The Whole Mac" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cả máy"
+          }
+        }
+      }
+    },
+    "The whole Mac stopped (kernel panic)" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cả máy bị sập (kernel panic)"
+          }
+        }
+      }
+    },
+    "The whole Mac stopped not long ago" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cả máy vừa bị sập gần đây"
           }
         }
       }
@@ -5339,6 +5861,16 @@
         }
       }
     },
+    "This is about the app, not about the Mac. Look for an update of the app." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đây là chuyện của app, không phải của máy. Hãy xem app có bản cập nhật không."
+          }
+        }
+      }
+    },
     "This is not a real Mac" : {
       "localizations" : {
         "vi" : {
@@ -5435,6 +5967,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Máy này vẫn còn bị khoá"
+          }
+        }
+      }
+    },
+    "This Mac keeps breaking down" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy này bị sập nhiều lần"
+          }
+        }
+      }
+    },
+    "This Mac restarted by itself" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy này đã tự khởi động lại"
           }
         }
       }
@@ -5819,6 +6371,16 @@
         }
       }
     },
+    "What happened, day by day" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã xảy ra những gì, theo từng ngày"
+          }
+        }
+      }
+    },
     "What it is held against" : {
       "localizations" : {
         "vi" : {
@@ -5835,6 +6397,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nghĩa là gì"
+          }
+        }
+      }
+    },
+    "What macOS wrote" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS ghi lại"
           }
         }
       }

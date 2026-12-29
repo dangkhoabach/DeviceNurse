@@ -34,10 +34,9 @@ struct ContentView: View {
             .toolbar {
                 PlainToolbarItem(placement: .navigation) { Text(verbatim: title).font(.system(size: 15, weight: .bold)).foregroundStyle(Theme.text).padding(.leading, 6) }
                 ToolbarGap()
-                if navigation.page == .overview, walk.current == nil {
-                    ToolbarItem(placement: .primaryAction) {
-                        Button("Save Report…") { navigation.page = .report(of: nil) }
-                    }
+                // Always there: a button that comes and goes makes AppKit lay out the whole bar again.
+                ToolbarItem(placement: .primaryAction) {
+                    Button("Save Report…") { navigation.page = .report(of: nil) }.disabled(isInReport || walk.current != nil)
                 }
                 ToolbarItem(placement: .primaryAction) {
                     Button { checkup.read() } label: {
@@ -59,6 +58,8 @@ struct ContentView: View {
         // Another page chosen in the sidebar ends the walk.
         .onChange(of: navigation.page) { walk.stop() }
     }
+
+    private var isInReport: Bool { if case .report = navigation.page { true } else { false } }
 
     private var title: String {
         if walk.current != nil { return words("Try It Yourself") }

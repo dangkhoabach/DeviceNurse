@@ -33,6 +33,7 @@ struct GroupView: View {
             if verdict != .notApplicable || group != .battery {
                 ForEach(Wording.sections(group), id: \.title) { LineTable(title: $0.title, ids: $0.ids, board: board) }
             }
+            if group == .incidents { IncidentTimeline() }
         }
         .padding(.horizontal, 22).padding(.top, 12).padding(.bottom, 22)
         .frame(maxWidth: .infinity, alignment: .leading)

@@ -32,6 +32,7 @@ extension Wording {
         case .screen, .keyboard, .sound: byHand(group, board)
         case .connections: connections(board)
         case .sensors: sensors(board)
+        case .incidents: incidents(board)
         }
     }
 
@@ -157,7 +158,7 @@ extension Wording {
                     (words("Protections of macOS"), protection), (words("Good to know"), people)]
         case .identity:
             return [(words("What this Mac is"), all)]
-        case .battery, .storage, .screen, .keyboard, .sound, .connections, .sensors:
+        case .battery, .storage, .screen, .keyboard, .sound, .connections, .sensors, .incidents:
             // What was noted during a test stands right under it.
             let counts = all.filter { Rules.isJudged($0) || $0.isNotedByHand }
             return [(words("What counts"), counts), (words("Good to know"), all.filter { !counts.contains($0) })].filter { !$0.1.isEmpty }

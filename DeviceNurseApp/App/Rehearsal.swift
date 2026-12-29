@@ -36,6 +36,32 @@ enum Rehearsal {
         }
     }
 
+    /// The incidents of the invented Mac, with three panics in the kind `panics`, and those of the whole Mac unread in the kind `guest`.
+    static var incidents: IncidentLog? {
+        guard let kind = value("sample") else { return nil }
+        let today = Calendar.current.startOfDay(for: .now)
+        func made(_ kind: Incident.Kind, _ app: String?, _ days: Double, _ hour: Double) -> Incident {
+            Incident(kind: kind, date: today - days * 86_400 + hour * 3_600, app: app, file: URL(filePath: "/rehearsal/\(kind.rawValue)-\(days)-\(hour)"))
+        }
+        let apps = [made(.crash, "Example Editor", 2, 9.2), made(.crash, "Example Editor", 2, 9.3), made(.crash, "Example Editor", 2, 11), made(.hang, "Photo Sorter", 2, 14.5),
+                    made(.crash, "Weather Bar", 9, 20.1), made(.crash, "Example Editor", 9, 8), made(.crash, "Notes Helper", 17, 16), made(.crash, "Weather Bar", 26, 7.4)]
+        let mac = kind == "panics" ? [made(.panic, nil, 2, 22.3), made(.restart, nil, 5, 3.6), made(.panic, nil, 9, 21.7), made(.panic, nil, 24, 23.1)] : []
+        return IncidentLog(apps + mac, start: today - 41 * 86_400, failure: kind == "guest" ? .noPermission : nil)
+    }
+
+    static var opensIncident: Bool { value("incident") != nil }
+
+    static func report(of incident: Incident) -> Data? {
+        guard value("sample") != nil else { return nil }
+        let text = switch incident.kind {
+        case .panic: #"{"bug_type":"210"}\#n{"panicString":"panic(cpu 0 caller 0xfffffe0011112222): \"AMCC0 DCS GROUP 0 CHANNEL 0 error: INTSTS 0x00000008\" @AppleH15PlatformErrorHandler.cpp:3374"}"#
+        case .restart: "{\"bug_type\":\"115\"}\nBoot faults: wdog,reset_in_1\n"
+        case .crash: #"{"bug_type":"309"}\#n{"procName":"\#(incident.app ?? "")","bundleInfo":{"CFBundleShortVersionString":"2.1"},"exception":{"type":"EXC_BREAKPOINT","signal":"SIGTRAP"},"termination":{"indicator":"Trace/BPT trap: 5"}}"#
+        case .hang: "Command:          \(incident.app ?? "")\nVersion:          4.0 (120)\nEvent:            hang\nDuration:         51.59s"
+        }
+        return Data(text.utf8)
+    }
+
     static func arrange(_ window: NSWindow) {
         guard let size = value("size")?.split(separator: "x").compactMap({ Double($0) }), size.count == 2 else { return }
         // Kept out of Stage Manager, which would make it a thumbnail.
@@ -63,6 +89,8 @@ enum Rehearsal {
             Line(.keyboardLayout, .text("ansi")), Line(.portList, .text("USB-C 1, USB-C 2, USB-C 3, HDMI, MagSafe 3, SD Card")),
             Line(.temperatureSensors, .number(45)), Line(.hottestSensor, .number(43.2)), Line(.fans, .number(2)), Line(.fanSpeed, .number(0)), Line(.fanTopSpeed, .number(6_800)),
             Line(.lidAngle, .number(110)), Line(.ambientLight, .number(163)), Line(.liquidInPort, .flag(false)),
+            Line(.panics, kind == "guest" ? .unreadable(.noPermission) : .number(kind == "panics" ? 3 : 0)), Line(.restarts, kind == "guest" ? .unreadable(.noPermission) : .number(kind == "panics" ? 1 : 0)),
+            Line(.crashes, .number(7)), Line(.hangs, .number(1)), Line(.incidentReach, .number(41)),
         ]
         let battery: [(CheckID, Reading)] = [
             (.batteryCapacity, .number(kind == "used" ? 78.4 : 96)), (.batteryCycles, .number(kind == "used" ? 1_012 : 143)), (.batteryDesignCycles, .number(1_000)), (.batteryCharge, .number(64)),

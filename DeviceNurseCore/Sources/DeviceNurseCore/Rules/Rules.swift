@@ -42,7 +42,8 @@ public struct Rules: Sendable {
              .systemIntegrity, .secureBoot, .signedSystemVolume,
              .batteryCapacity, .batteryCycles, .batteryCondition,
              .driveSMART, .driveWear, .driveWarnings, .driveMediaErrors,
-             .wifi, .bluetooth, .liquidInPort, .faultyKeys:
+             .wifi, .bluetooth, .liquidInPort, .faultyKeys,
+             .panics, .restarts:
             true
         default:
             id.isHandsOn || onlyRaisesSuspicion(id)
@@ -105,6 +106,11 @@ public struct Rules: Sendable {
         case (.liquidInPort, .flag(let wet)):
             return Judgement(wet ? .problem : .good)
         case (.faultyKeys, .number(let count)):
+            return Judgement(count > 0 ? .worthALook : .good, limit: 0)
+        case (.panics, .number(let count)):
+            let limit = Threshold.panicsProblem.value
+            return Judgement(count >= limit ? .problem : count > 0 ? .worthALook : .good, limit: limit)
+        case (.restarts, .number(let count)):
             return Judgement(count > 0 ? .worthALook : .good, limit: 0)
         case (_, .flag(let isFine)) where id.isHandsOn:
             return Judgement(isFine ? .good : .problem)

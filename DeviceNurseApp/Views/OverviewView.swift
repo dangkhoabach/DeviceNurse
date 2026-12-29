@@ -218,7 +218,7 @@ private struct Tile: View {
         case .connections:
             figure(.wifiStandard, beside: nil, fallback: .wifi)
             facts([.wifiSignal, .wifiRate, .bluetooth])
-        case .locks, .identity, .screen, .keyboard, .sound:
+        case .locks, .identity, .screen, .keyboard, .sound, .incidents:
             EmptyView()
         }
     }

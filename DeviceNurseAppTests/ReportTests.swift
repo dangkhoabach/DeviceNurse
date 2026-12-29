@@ -47,6 +47,19 @@ import Testing
         #expect(AppLocale.selected == .en)
     }
 
+    /// The names of apps say something about their user, so they are only in a report that was asked to list them.
+    @Test func incidentsAreListedOnlyWhenAskedFor() throws {
+        func made(_ kind: Incident.Kind, _ app: String?, _ seconds: Double) -> Incident {
+            Incident(kind: kind, date: Date(timeIntervalSince1970: 1_767_000_000 + seconds), app: app, file: URL(filePath: "/reports/\(seconds)"))
+        }
+        let log = IncidentLog([made(.crash, "Diary", 0), made(.crash, "Diary", 5), made(.panic, nil, 9)], start: nil), short = Wording.report(record("good"), in: .en), long = Wording.report(record("good"), in: .en, incidents: log)
+        #expect(!short.markdown.contains("Diary") && !long.summary.contains("Diary"))
+        #expect(long.markdown.contains("Diary quit unexpectedly (2 times)") && long.markdown.contains("The whole Mac stopped (kernel panic)"))
+        #expect(try #require(PDFDocument(data: ReportPDF.data(long))?.string).contains("Diary"))
+        // What counts is the same, however much is listed.
+        #expect(long.attention == short.attention && long.counts == short.counts)
+    }
+
     /// An owner reads nothing about a seller, and a Mac without a battery has no table of what it lacks.
     @Test func theReportFitsTheOneWhoAsks() throws {
         let desktop = Wording.report(record("desktop", .owning), in: .en)

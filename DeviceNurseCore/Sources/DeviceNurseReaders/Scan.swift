@@ -51,6 +51,8 @@ public enum Scan {
             return await offMain { ConnectionsReader.read(profile) }
         case .sensors:
             return await offMain { SensorsReader.read() }
+        case .incidents:
+            return await IncidentsReader.read().lines(at: .now)
         }
     }
 }

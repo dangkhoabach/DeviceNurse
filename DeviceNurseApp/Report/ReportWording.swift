@@ -7,11 +7,12 @@ extension Bundle {
 
 extension Wording {
     /// A check in words. What it holds is what gets written down: mask the record first.
-    static func report(_ record: CheckRecord, in language: AppLocale) -> Report {
-        AppLocale.speaking(language) { report(record) }
+    /// `incidents` are listed one by one when they are asked for: they name the apps somebody uses.
+    static func report(_ record: CheckRecord, in language: AppLocale, incidents: IncidentLog? = nil) -> Report {
+        AppLocale.speaking(language) { report(record, incidents) }
     }
 
-    private static func report(_ record: CheckRecord) -> Report {
+    private static func report(_ record: CheckRecord, _ incidents: IncidentLog?) -> Report {
         let board = record.board()
         func value(_ id: CheckID) -> String? { board.line(id).flatMap { $0.hasValue ? Wording.value($0) : nil } }
         let system = value(.systemVersion).map { "macOS " + $0.prefix { $0 != " " } }
@@ -22,7 +23,11 @@ extension Wording {
             checked: words("Checked on \(moment(record.date))") + ", " + (board.purpose == .buying ? words("judged for a buyer") : words("judged for the owner")),
             result: headline(board, isReading: false),
             counts: [Verdict.problem, .worthALook, .good, .untested].map { .init(verdict: $0, number: board.count($0), name: name($0)) },
-            parts: CheckGroup.allCases.filter { board.groups[$0] != nil }.map { part($0, board) },
+            parts: CheckGroup.allCases.filter { board.groups[$0] != nil }.map { group in
+                var part = part(group, board)
+                if group == .incidents, let incidents { part.rows += rows(incidents) }
+                return part
+            },
             labels: .init(attention: words("Not in order"), parts: words("Part by part"), details: words("Everything that was looked at"), notTested: words("Not tested"),
                           check: words("Check"), found: words("Found"), limit: words("What it is held against"), source: words("Source"),
                           page: words("Page \("#") of \("##")"), madeWith: words("Made with DeviceNurse \(record.appVersion), a free and open app"),
@@ -38,6 +43,15 @@ extension Wording {
                        // Nobody has looked yet, so it comes from nobody.
                        source: line.reading == .unreadable(.notTried) ? "" : name(line.source))
         })
+    }
+
+    private static func rows(_ log: IncidentLog) -> [Report.Row] {
+        log.days(in: .current).flatMap { day, events in
+            events.map { event in
+                let times = event.incidents.count
+                return Report.Row(verdict: nil, name: sentence(event.latest), value: self.day(day), note: times > 1 ? words("\(times) times") : nil, limit: nil, source: name(Source.machine))
+            }
+        }
     }
 
     private static func name(_ source: Source) -> String {

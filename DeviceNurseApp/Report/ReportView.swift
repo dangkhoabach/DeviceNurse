@@ -10,14 +10,24 @@ struct ReportView: View {
     private let checkup = Checkup.shared, history = History.shared, navigation = Navigation.shared
     @State private var language = AppLocale.selected
     @State private var showsSerial = false
+    @State private var listsIncidents = Self.listsAtStart
     @State private var made: Made?
     @State private var isCopied = false
+
+    private static var listsAtStart: Bool {
+        #if DEBUG
+        Rehearsal.opensIncident
+        #else
+        false
+        #endif
+    }
 
     /// What a report is made of. Another one is written as soon as something here changes.
     private struct Order: Equatable {
         var record: CheckRecord?
         var language: AppLocale
         var showsSerial: Bool
+        var listsIncidents: Bool
     }
 
     private struct Made {
@@ -48,7 +58,8 @@ struct ReportView: View {
             .padding(.horizontal, 22).padding(.top, 12)
             .disabled(made == nil)
             ScrollView {
-                VStack(spacing: 18) {
+                // Drawing a page takes a while: only those in sight.
+                LazyVStack(spacing: 18) {
                     if let made {
                         ForEach(Array(made.pages.enumerated()), id: \.offset) { index, page in
                             PageView(page: page).aspectRatio(ReportPDF.page.width / ReportPDF.page.height, contentMode: .fit)
@@ -62,7 +73,7 @@ struct ReportView: View {
                 .frame(maxWidth: 760).padding(.horizontal, 22).padding(.bottom, 22).frame(maxWidth: .infinity)
             }
         }
-        .task(id: Order(record: record, language: language, showsSerial: showsSerial)) { await make() }
+        .task(id: Order(record: record, language: language, showsSerial: showsSerial, listsIncidents: listsIncidents)) { await make() }
     }
 
     @ViewBuilder
@@ -76,6 +87,8 @@ struct ReportView: View {
         if record?.isMasked == false {
             Toggle("Whole serial number", isOn: $showsSerial).toggleStyle(.checkbox).font(.system(size: 13))
                 .help(Text("Without it the report shows only the last four characters, and can be posted in public."))
+            Toggle("List every incident", isOn: $listsIncidents).toggleStyle(.checkbox).font(.system(size: 13))
+                .help(Text("Day by day, with the names of the apps."))
         }
     }
 
@@ -91,7 +104,8 @@ struct ReportView: View {
 
     private func make() async {
         guard let record else { return made = nil }
-        let report = Wording.report(showsSerial ? record : record.masked(), in: language), fileName = report.fileName(on: record.date)
+        let incidents = listsIncidents ? await IncidentLog.current() : nil
+        let report = Wording.report(showsSerial ? record : record.masked(), in: language, incidents: incidents), fileName = report.fileName(on: record.date)
         let pdf = await Task.detached { ReportPDF.data(report) }.value
         guard !Task.isCancelled, let document = CGDataProvider(data: pdf as CFData).flatMap(CGPDFDocument.init) else { return }
         made = Made(report: report, pdf: pdf, pages: (1...max(1, document.numberOfPages)).compactMap(document.page), fileName: fileName)
