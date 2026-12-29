@@ -7,12 +7,12 @@ import Observation
 @Observable
 final class Navigation {
     enum Page: Hashable {
-        case overview, group(CheckGroup), settings
+        case overview, quick, group(CheckGroup), settings
         /// Of an earlier check, or of this one without a date.
         case report(of: Date?)
         case history
     }
-    enum Sheet: String, Identifiable { case seller, certainty; var id: Self { self } }
+    enum Sheet: String, Identifiable { case seller, certainty, notSetUp; var id: Self { self } }
 
     static let shared = Navigation()
     static let groups: [CheckGroup] = CheckGroup.allCases

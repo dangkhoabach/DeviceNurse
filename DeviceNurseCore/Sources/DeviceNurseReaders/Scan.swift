@@ -53,6 +53,12 @@ public enum Scan {
             return await offMain { SensorsReader.read() }
         case .incidents:
             return await IncidentsReader.read().lines(at: .now)
+        case .body:
+            return await offMain {
+                func toTry(_ isThere: Bool) -> Reading { isThere && !Mac.isVirtual ? .unreadable(.notTried) : .notApplicable }
+                return [Line(.bodyCase, toTry(true)), Line(.bodyHinge, toTry(Mac.isLaptop)), Line(.bodyScrews, toTry(true)),
+                        Line(.bodyCoating, toTry(Mac.isLaptop || Mac.hasOwnScreen)), Line(.bodyStory, toTry(true))]
+            }
         // Nothing here can be read: it takes work.
         case .load:
             return [CheckID.loadProcessor, .loadGraphics, .loadDrive].map { Line($0, .unreadable(.notTried)) }

@@ -3,7 +3,7 @@ import Foundation
 /// The parts of a Mac that are checked, in the order they are shown: a lock is the one thing that
 /// can make a Mac worthless to the person buying it.
 public enum CheckGroup: String, Sendable, Codable, CaseIterable {
-    case locks, identity, battery, storage, screen, keyboard, sound, connections, sensors, incidents, load
+    case locks, identity, battery, storage, screen, keyboard, sound, connections, sensors, body, incidents, load
 }
 
 /// Who a check is for. The same reading can mean two things: Activation Lock protects the Mac of

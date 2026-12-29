@@ -29,7 +29,7 @@ extension Wording {
         case .identity: identity(board)
         case .battery: battery(board)
         case .storage: drive(board)
-        case .screen, .keyboard, .sound: byHand(group, board)
+        case .screen, .keyboard, .sound, .body: byHand(group, board)
         case .connections: connections(board)
         case .sensors: sensors(board)
         case .incidents: incidents(board)
@@ -162,7 +162,7 @@ extension Wording {
         case .load:
             let measured = all.filter { !Rules.isJudged($0) }
             return [(words("What counts"), all.filter { !measured.contains($0) }), (words("What was measured"), measured)]
-        case .battery, .storage, .screen, .keyboard, .sound, .connections, .sensors, .incidents:
+        case .battery, .storage, .screen, .keyboard, .sound, .connections, .sensors, .body, .incidents:
             // What was noted during a test stands right under it.
             let counts = all.filter { Rules.isJudged($0) || $0.isNotedByTest }
             return [(words("What counts"), counts), (words("Good to know"), all.filter { !counts.contains($0) })].filter { !$0.1.isEmpty }

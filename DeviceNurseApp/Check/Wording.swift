@@ -16,6 +16,7 @@ enum Wording {
         case .sound: words("Sound and camera")
         case .connections: words("Connections")
         case .sensors: words("Sensors")
+        case .body: words("Case and past")
         case .incidents: words("Incidents")
         case .load: words("Hard work")
         }
@@ -32,6 +33,7 @@ enum Wording {
         case .sound: "speaker.wave.2"
         case .connections: "wifi"
         case .sensors: "thermometer.medium"
+        case .body: "eye"
         case .incidents: "clock.badge.exclamationmark"
         case .load: "flame"
         }
@@ -161,6 +163,12 @@ enum Wording {
         case .lightChange: words("Light sensor")
         case .partsAndService: words("Replaced parts")
 
+        case .bodyCase: words("Case")
+        case .bodyHinge: words("Hinge")
+        case .bodyScrews: words("Screws at the bottom")
+        case .bodyCoating: words("Coating of the screen")
+        case .bodyStory: words("Water and repairs")
+
         case .panics: words("Kernel panics")
         case .restarts: words("Restarts by itself")
         case .crashes: words("Apps that quit unexpectedly")
@@ -287,6 +295,12 @@ enum Wording {
         case .lightChange: words("Without it the screen no longer adapts to the room. It sits in the screen, so a new screen can be the reason.")
         case .partsAndService: words("Apple’s own list of what was replaced. A part that is not from Apple need not be bad, but the price should know about it.")
 
+        case .bodyCase: words("A dent at a corner tells of a fall. A bottom that bulges, or a trackpad that no longer clicks, can be a swollen battery.")
+        case .bodyHinge: words("A loose hinge lets the screen sink by itself, and is repaired together with the whole lid.")
+        case .bodyScrews: words("Scratched or missing screws show that somebody has opened this Mac.")
+        case .bodyCoating: words("The layer against reflections can wear off in spots and at the edges. It can’t be repaired, only replaced with the screen.")
+        case .bodyStory: words("A Mac that got wet can work for months before it fails. No app can read that.")
+
         case .panics: words("The core of macOS met an error it could not go on with, and the whole Mac stopped. The reason can be a part of the Mac, a driver or macOS itself.")
         case .restarts: words("The Mac started again without being shut down, for example because macOS no longer answered.")
         case .crashes: words("Nearly always a fault of the app, not of the Mac.")
@@ -349,6 +363,11 @@ enum Wording {
         case .panics: words("None. One is worth a look, and \(Int(Threshold.panicsProblem.value)) in \(Int(Threshold.incidentDays.value)) days are a problem. Those numbers are this app’s own choice.")
         case .restarts: words("None. One is worth a look.")
         case .partsAndService: words("Only genuine parts, or none replaced.")
+        case .bodyCase: words("No dent, no crack, and it lies flat.")
+        case .bodyHinge: words("The lid stays where it is put.")
+        case .bodyScrews: words("All of them there, none scratched.")
+        case .bodyCoating: words("No spots when the screen is dark.")
+        case .bodyStory: words("Never wet, and repairs with a receipt.")
         case .loadProcessor, .loadGraphics: words("Not a single wrong answer.")
         case .loadEnding: words("It must not go off, get too hot to go on, or lose its graphics.")
         case .loadDrive: words("Every byte as it was written.")
@@ -406,6 +425,7 @@ enum Wording {
         case .screenHDR: flag ? words("Yes") : words("No")
         case .loadProcessor, .loadGraphics: flag ? words("No mistake") : words("Wrong answer")
         case .loadDrive: flag ? words("Unchanged") : words("Changed")
+        case _ where id.group == .body: flag ? words("Good") : words("Worth a look")
         case _ where id.isHandsOn: flag ? words("Good") : words("Problem")
         default: flag ? words("On") : words("Off")
         }

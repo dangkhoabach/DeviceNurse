@@ -17,6 +17,8 @@ final class Checkup {
     private(set) var groups: [CheckGroup: [Line]] = [:]
     /// What somebody found out by hand, under the test it belongs to. Reading again does not undo it.
     private var answers: [CheckID: [Line]] = [:]
+    /// Somebody went through the Quick Check to its end.
+    private var isQuick = false
 
     var board: Board {
         Board(Self.merge(groups, answers), purpose: Preferences.shared.purpose)
@@ -26,7 +28,7 @@ final class Checkup {
     var record: CheckRecord? {
         guard let date, !isReading else { return nil }
         let lines = Self.merge(groups, answers)
-        return CheckRecord(date: date, appVersion: Bundle.main.version, purpose: Preferences.shared.purpose, lines: CheckGroup.allCases.flatMap { lines[$0] ?? [] })
+        return CheckRecord(date: date, appVersion: Bundle.main.version, purpose: Preferences.shared.purpose, isQuick: isQuick, lines: CheckGroup.allCases.flatMap { lines[$0] ?? [] })
     }
 
     static func merge(_ groups: [CheckGroup: [Line]], _ answers: [CheckID: [Line]]) -> [CheckGroup: [Line]] {
@@ -35,6 +37,11 @@ final class Checkup {
 
     func keep(_ lines: [Line], for test: CheckID) {
         answers[test] = lines
+        record.map(History.shared.keep)
+    }
+
+    func finishQuickCheck() {
+        isQuick = true
         record.map(History.shared.keep)
     }
 

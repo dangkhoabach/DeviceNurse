@@ -21,6 +21,11 @@ extension Wording {
         case .lidMovement: Headline(title: words("Move the lid"), advice: words("Open it wide and bring it halfway back. It should move evenly and stay where you leave it. Do not close it: the Mac would go to sleep."))
         case .lightChange: Headline(title: words("Cover the light sensor"), advice: words("It sits beside the camera. The number has to fall while your finger is on it."))
         case .partsAndService: Headline(title: words("Look up which parts were replaced"), advice: words("Macs with Apple silicon keep a list of repairs, which only System Settings can show."))
+        case .bodyCase: Headline(title: words("Look at the case from all sides"), advice: words("Look for dents at the corners and for cracks. Put the Mac on a flat table: it must not rock, and the bottom must not bulge."))
+        case .bodyHinge: Headline(title: words("Try the hinge"), advice: words("Lift the lid with one finger, then tip the Mac gently. The lid should move evenly, without a creak, and stay where it is."))
+        case .bodyScrews: Headline(title: words("Look at the screws at the bottom"), advice: words("Every screw should be there, sit flat and have a clean head."))
+        case .bodyCoating: Headline(title: words("Look along the dark screen"), advice: words("Let light fall on it from the side. Spots and stains that do not wipe off mean that the coating is worn."))
+        case .bodyStory: Headline(title: words("Ask about water and repairs"), advice: words("Ask whether anything was ever spilled on this Mac, and what was repaired, by whom. Let them show you the receipt."))
         default: Headline(title: name(id), advice: meaning(id))
         }
     }
@@ -30,7 +35,7 @@ extension Wording {
         switch id {
         case .keys, .ports: 80
         case .trackpad: 40
-        case .screenSpots, .screenEvenness, .partsAndService: 25
+        case .screenSpots, .screenEvenness, .partsAndService, .bodyStory: 25
         case .speakers, .headphones, .camera: 20
         default: 12
         }

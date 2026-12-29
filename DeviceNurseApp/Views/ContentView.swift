@@ -4,7 +4,7 @@ import SwiftUI
 /// The sidebar and the page chosen in it.
 struct ContentView: View {
     @Bindable private var navigation = Navigation.shared
-    private let checkup = Checkup.shared, walk = HandsOn.shared, load = LoadTest.shared
+    private let checkup = Checkup.shared, walk = HandsOn.shared, load = LoadTest.shared, quick = QuickCheck.shared
 
     var body: some View {
         NavigationSplitView {
@@ -13,12 +13,14 @@ struct ContentView: View {
             VStack(spacing: 0) {
                 if Installation.isPortable { PortableStrip() }
                 if load.isRunning { LoadStrip() }
+                if quick.isOpen { QuickStrip() }
                 ZStack {
                     if let test = walk.current {
                         HandsOnView(id: test).id(test)
                     } else {
                         switch navigation.page {
                         case .overview: OverviewView()
+                        case .quick: QuickView()
                         case .group(let group): GroupView(group: group).id(group)
                         case .report(let date): ReportView(date: date).id(date)
                         case .history: HistoryView()
@@ -63,15 +65,16 @@ struct ContentView: View {
         }
         .task { if checkup.duration == nil { checkup.read() } }
         // Another page chosen in the sidebar ends the walk.
-        .onChange(of: navigation.page) { walk.stop() }
+        .onChange(of: navigation.page) { if navigation.page != .quick || !quick.isOpen { walk.stop() } }
     }
 
     private var isInReport: Bool { if case .report = navigation.page { true } else { false } }
 
     private var title: String {
-        if walk.current != nil { return words("Try It Yourself") }
+        if walk.current != nil, !quick.isOpen { return words("Try It Yourself") }
         return switch navigation.page {
         case .overview: words("Overview")
+        case .quick: words("Quick Check")
         case .group(let group): Wording.name(group)
         case .report: words("Report")
         case .history: words("Earlier Checks")
@@ -101,6 +104,7 @@ private struct Sidebar: View {
         let board = checkup.board
         List(selection: Binding(get: { navigation.page }, set: { if let page = $0 { navigation.page = page } })) {
             row(.overview, words("Overview"), "list.bullet.clipboard", nil)
+            row(.quick, words("Quick Check"), "stopwatch", nil)
             Section {
                 ForEach(Navigation.groups, id: \.self) { group in
                     row(.group(group), Wording.name(group), Wording.symbol(group), board.verdict(group))

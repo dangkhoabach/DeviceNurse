@@ -40,6 +40,7 @@ struct RulesTests {
         (.loadGraphics, .flag(true), .good, .flag(false), .problem),
         (.loadDrive, .flag(true), .good, .flag(false), .problem),
         (.loadEnding, .text("finished"), nil, .text("tooHot"), .worthALook),
+        (.bodyCase, .flag(true), .good, .flag(false), .worthALook),
         (.loadEnding, .text("graphicsFault"), nil, .text("graphicsStopped"), .worthALook),
         (.loadEnding, .text("processorFault"), nil, .text("switchedOff"), .problem),
     ])

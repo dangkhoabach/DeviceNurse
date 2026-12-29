@@ -20,7 +20,7 @@ extension Wording {
         return Report(
             title: value(.modelName) ?? words("Mac"),
             facts: facts.map { $0.compactMap(\.self).joined(separator: " · ") }.filter { !$0.isEmpty },
-            checked: words("Checked on \(moment(record.date))") + ", " + (board.purpose == .buying ? words("judged for a buyer") : words("judged for the owner")),
+            checked: (record.isQuick ? words("Quick Check") + ". " : "") + words("Checked on \(moment(record.date))") + ", " + (board.purpose == .buying ? words("judged for a buyer") : words("judged for the owner")),
             result: headline(board, isReading: false),
             counts: [Verdict.problem, .worthALook, .good, .untested].map { .init(verdict: $0, number: board.count($0), name: name($0)) },
             parts: CheckGroup.allCases.filter { board.groups[$0] != nil }.map { group in

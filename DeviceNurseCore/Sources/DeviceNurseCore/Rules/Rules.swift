@@ -124,6 +124,9 @@ public struct Rules: Sendable {
             case .tooHot, .graphicsStopped: Judgement(.worthALook)
             default: Judgement(nil)
             }
+        // A dent or a missing screw makes a Mac cheaper, not useless.
+        case (_, .flag(let isFine)) where id.group == .body:
+            return Judgement(isFine ? .good : .worthALook)
         case (_, .flag(let isFine)) where id.isHandsOn:
             return Judgement(isFine ? .good : .problem)
 

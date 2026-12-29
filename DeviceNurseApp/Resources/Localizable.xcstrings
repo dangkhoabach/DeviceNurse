@@ -529,6 +529,16 @@
         }
       }
     },
+    "A dent at a corner tells of a fall. A bottom that bulges, or a trackpad that no longer clicks, can be a swollen battery." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Góc bị móp cho biết máy từng rơi. Đáy phồng, hoặc trackpad bấm không xuống, có thể là pin bị phồng."
+          }
+        }
+      }
+    },
     "A dot that stays dark or bright is a fault of the panel and does not heal. On a laptop only the whole screen can be replaced." : {
       "localizations" : {
         "vi" : {
@@ -589,12 +599,42 @@
         }
       }
     },
+    "A loose hinge lets the screen sink by itself, and is repaired together with the whole lid." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bản lề lỏng làm màn hình tự sụp xuống, và thường phải thay cả cụm nắp."
+          }
+        }
+      }
+    },
     "A Mac can’t judge these parts alone. Every test takes less than two minutes, and you can skip any of them." : {
       "localizations" : {
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Máy không thể tự đánh giá các phần này. Mỗi bài thử chưa tới hai phút, và bạn bỏ qua bài nào cũng được."
+          }
+        }
+      }
+    },
+    "A Mac that got wet can work for months before it fails. No app can read that." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy từng vào nước có thể chạy thêm vài tháng rồi mới hỏng. Không app nào đọc được điều này."
+          }
+        }
+      }
+    },
+    "A Mac that was erased can’t open apps yet, and that is the best moment to find out who it belongs to." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy vừa xoá sạch thì chưa mở app được, nhưng đây là lúc tốt nhất để biết máy thuộc về ai."
           }
         }
       }
@@ -897,6 +937,26 @@
         }
       }
     },
+    "All of Them" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thử hết"
+          }
+        }
+      }
+    },
+    "All of them there, none scratched." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đủ ốc, không con nào trầy."
+          }
+        }
+      }
+    },
     "Also on the box. Its first letter usually tells how the Mac was sold: M new, F refurbished by Apple, N as a replacement." : {
       "localizations" : {
         "vi" : {
@@ -1057,6 +1117,16 @@
         }
       }
     },
+    "Ask about water and repairs" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hỏi về nước và sửa chữa"
+          }
+        }
+      }
+    },
     "Ask for a Finger" : {
       "localizations" : {
         "vi" : {
@@ -1073,6 +1143,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hãy hỏi người bán về: %@."
+          }
+        }
+      }
+    },
+    "Ask whether anything was ever spilled on this Mac, and what was repaired, by whom. Let them show you the receipt." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hỏi máy có từng bị đổ nước không, đã sửa gì và sửa ở đâu. Xin xem hoá đơn sửa."
           }
         }
       }
@@ -1277,6 +1357,26 @@
         }
       }
     },
+    "Case" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vỏ máy"
+          }
+        }
+      }
+    },
+    "Case and past" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vỏ và lai lịch"
+          }
+        }
+      }
+    },
     "Change it in Settings" : {
       "localizations" : {
         "vi" : {
@@ -1347,6 +1447,16 @@
         }
       }
     },
+    "Check a used Mac in about ten minutes" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiểm một máy Mac cũ trong khoảng mười phút"
+          }
+        }
+      }
+    },
     "check the Touch ID sensor" : {
       "localizations" : {
         "vi" : {
@@ -1397,6 +1507,16 @@
         }
       }
     },
+    "Close the Quick Check" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đóng Kiểm nhanh"
+          }
+        }
+      }
+    },
     "Close to 100 °C is normal for a chip that works as hard as it can." : {
       "localizations" : {
         "vi" : {
@@ -1417,6 +1537,16 @@
         }
       }
     },
+    "Coating of the screen" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lớp phủ màn hình"
+          }
+        }
+      }
+    },
     "Compare it with what the seller wrote." : {
       "localizations" : {
         "vi" : {
@@ -1433,6 +1563,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "So với những gì người bán đã ghi. Phần lớn máy Mac không nâng cấp được bộ nhớ về sau."
+          }
+        }
+      }
+    },
+    "Compare the serial number with the one on the bottom of the case and on the box, and the rest with what the seller wrote." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So số sê-ri với số ở đáy máy và trên hộp, còn lại thì so với những gì người bán đã viết."
           }
         }
       }
@@ -1667,6 +1807,16 @@
         }
       }
     },
+    "Done in %@" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiểm xong trong %@"
+          }
+        }
+      }
+    },
     "Drive" : {
       "localizations" : {
         "vi" : {
@@ -1827,6 +1977,16 @@
         }
       }
     },
+    "Every core and the graphics calculate things with known answers. The Mac gets warm and loud. Save what is open in other apps first." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mọi lõi và phần đồ hoạ cùng tính những bài đã biết đáp án. Máy sẽ nóng và ồn. Hãy lưu việc đang mở ở app khác trước."
+          }
+        }
+      }
+    },
     "Every core gets work with a known answer, and halfway through the graphics join in. The Mac gets warm, its fans get loud and other apps get slow: that is meant to be. It stops by itself when it gets too hot, or when the battery is nearly empty." : {
       "localizations" : {
         "vi" : {
@@ -1883,6 +2043,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Máy Mac nào cũng có Wi-Fi và Bluetooth. Không tìm thấy nghĩa là máy bị hỏng phần đó."
+          }
+        }
+      }
+    },
+    "Every screw should be there, sit flat and have a clean head." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phải đủ ốc, ốc nằm phẳng và đầu ốc còn sạch."
           }
         }
       }
@@ -2217,6 +2387,16 @@
         }
       }
     },
+    "Go On" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiếp tục"
+          }
+        }
+      }
+    },
     "Goes back. What you answered so far is kept." : {
       "localizations" : {
         "vi" : {
@@ -2327,12 +2507,32 @@
         }
       }
     },
+    "Hard work, and a look at the case" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tải nặng, và xem vỏ máy"
+          }
+        }
+      }
+    },
     "Has to be the same as on the bottom of the Mac and on the box. With it, checkcoverage.apple.com tells what guarantee is left." : {
       "localizations" : {
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Phải trùng với số ở mặt đáy máy và trên hộp. Nhập số này vào checkcoverage.apple.com để xem còn bảo hành không."
+          }
+        }
+      }
+    },
+    "Have a charger or a USB disk ready for the ports, and headphones with a cable." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chuẩn bị sẵn bộ sạc hoặc ổ USB để thử cổng, và tai nghe có dây."
           }
         }
       }
@@ -2383,6 +2583,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ẩn phần giải thích"
+          }
+        }
+      }
+    },
+    "Hinge" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bản lề"
           }
         }
       }
@@ -2577,6 +2787,16 @@
         }
       }
     },
+    "If it asks for somebody’s Apple Account, it is locked. If it says Remote Management, it belongs to an organization. Do not pay." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nếu máy đòi tài khoản Apple của ai đó thì máy đang bị khoá. Nếu hiện “Quản lý từ xa” (Remote Management) thì máy thuộc về một tổ chức. Đừng trả tiền."
+          }
+        }
+      }
+    },
     "If it asks for somebody’s Apple Account, or says Remote Management, it is locked or belongs to an organization. Do not pay." : {
       "localizations" : {
         "vi" : {
@@ -2597,6 +2817,16 @@
         }
       }
     },
+    "If it goes on, make an account for the test, without an Apple Account. Then open DeviceNurse from a USB disk and do the Quick Check." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nếu máy cho đi tiếp, hãy tạo một tài khoản để thử, không cần tài khoản Apple. Rồi mở DeviceNurse từ ổ USB và chạy Kiểm nhanh."
+          }
+        }
+      }
+    },
     "In DeviceNurse, press Read Again. Activation Lock has to say Off." : {
       "localizations" : {
         "vi" : {
@@ -2613,6 +2843,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sự cố"
+          }
+        }
+      }
+    },
+    "Is this the Mac you were promised?" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đây có đúng là máy đã hẹn mua không?"
           }
         }
       }
@@ -3077,12 +3317,42 @@
         }
       }
     },
+    "Let Apple test the parts first. Shut the Mac down, hold the power button until the startup options appear, and press Command-D. On a Mac with Intel, switch it on and hold D." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cho Apple kiểm linh kiện trước. Tắt máy, giữ nút nguồn tới khi hiện các tuỳ chọn khởi động rồi nhấn Command-D. Máy dùng chip Intel thì bật máy rồi giữ phím D."
+          }
+        }
+      }
+    },
     "Let it start again and choose a language. Connect it to Wi-Fi: without a network it can’t ask Apple." : {
       "localizations" : {
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Để máy khởi động lại rồi chọn ngôn ngữ. Nối Wi-Fi cho máy: không có mạng thì máy không hỏi Apple được."
+          }
+        }
+      }
+    },
+    "Let it work, and look at the case" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cho máy chạy nặng, còn bạn xem vỏ máy"
+          }
+        }
+      }
+    },
+    "Let light fall on it from the side. Spots and stains that do not wipe off mean that the coating is worn." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Để ánh sáng chiếu nghiêng vào màn hình đang tối. Đốm hay vệt lau không đi nghĩa là lớp phủ đã bong."
           }
         }
       }
@@ -3123,6 +3393,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Góc mở màn hình"
+          }
+        }
+      }
+    },
+    "Lift the lid with one finger, then tip the Mac gently. The lid should move evenly, without a creak, and stay where it is." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mở nắp bằng một ngón tay, rồi nghiêng nhẹ máy. Nắp phải chuyển động đều, không kêu và đứng yên một chỗ."
           }
         }
       }
@@ -3239,12 +3519,52 @@
         }
       }
     },
+    "Locks and identity" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khoá và nhận dạng máy"
+          }
+        }
+      }
+    },
     "Look Again" : {
       "localizations" : {
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Xem lại"
+          }
+        }
+      }
+    },
+    "Look along the dark screen" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhìn nghiêng màn hình lúc tối"
+          }
+        }
+      }
+    },
+    "Look at the case from all sides" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xem vỏ máy từ mọi phía"
+          }
+        }
+      }
+    },
+    "Look at the screws at the bottom" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xem ốc ở đáy máy"
           }
         }
       }
@@ -3275,6 +3595,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tìm điểm ảnh bị lỗi"
+          }
+        }
+      }
+    },
+    "Look for dents at the corners and for cracks. Put the Mac on a flat table: it must not rock, and the bottom must not bulge." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tìm chỗ móp ở các góc và vết nứt. Đặt máy lên mặt bàn phẳng: máy không được bập bênh, đáy không được phồng."
           }
         }
       }
@@ -3345,6 +3675,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "macOS chỉ đề xuất bảo trì khi pin không còn đáng tin."
+          }
+        }
+      }
+    },
+    "macOS asks whether the app may use the camera and the microphone. Nothing of it is kept." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS sẽ hỏi có cho app dùng camera và micro không. App không lưu hình hay tiếng nào."
           }
         }
       }
@@ -3689,12 +4029,42 @@
         }
       }
     },
+    "Never wet, and repairs with a receipt." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chưa từng vào nước, sửa chữa thì có hoá đơn."
+          }
+        }
+      }
+    },
     "Newest macOS it can run" : {
       "localizations" : {
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "macOS mới nhất chạy được"
+          }
+        }
+      }
+    },
+    "Next" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiếp"
+          }
+        }
+      }
+    },
+    "Next: %@" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiếp theo: %@"
           }
         }
       }
@@ -3715,6 +4085,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Không có camera nào trả lời"
+          }
+        }
+      }
+    },
+    "No dent, no crack, and it lies flat." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không móp, không nứt, nằm phẳng trên bàn."
           }
         }
       }
@@ -3865,6 +4245,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chưa thấy dấu hiệu trên máy, nhưng chưa phải là bằng chứng."
+          }
+        }
+      }
+    },
+    "No spots when the screen is dark." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không có đốm khi màn hình tối."
+          }
+        }
+      }
+    },
+    "No time for an account? In the startup options choose Options, then Utilities, Terminal, and run devicenurse.sh from the USB disk. It reads the battery and the drive there, but not who the Mac belongs to." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không kịp tạo tài khoản? Trong các tuỳ chọn khởi động, chọn Tuỳ chọn, rồi Tiện ích, Terminal, và chạy devicenurse.sh từ ổ USB. Ở đó script đọc được pin và ổ đĩa, nhưng không biết máy thuộc về ai."
           }
         }
       }
@@ -4185,6 +4585,16 @@
         }
       }
     },
+    "of about 10 minutes" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "trong khoảng 10 phút"
+          }
+        }
+      }
+    },
     "Off" : {
       "localizations" : {
         "vi" : {
@@ -4365,6 +4775,16 @@
         }
       }
     },
+    "Only Apple’s servers know for certain who this Mac belongs to. Let the seller erase it and set it up with you before you pay." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chỉ máy chủ của Apple mới biết chắc máy thuộc về ai. Hãy để người bán xoá sạch rồi cài đặt máy cùng bạn trước khi trả tiền."
+          }
+        }
+      }
+    },
     "Only Apple’s servers know for certain, and a Mac asks them while it is set up." : {
       "localizations" : {
         "vi" : {
@@ -4391,6 +4811,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mở rộng ra rồi khép lại nửa chừng. Nắp phải di chuyển đều và đứng yên ở chỗ bạn dừng. Đừng đóng hẳn: máy sẽ ngủ."
+          }
+        }
+      }
+    },
+    "Open Settings" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mở Cài đặt"
           }
         }
       }
@@ -4477,6 +4907,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Đạt"
+          }
+        }
+      }
+    },
+    "Pause" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tạm dừng"
           }
         }
       }
@@ -4611,6 +5051,16 @@
         }
       }
     },
+    "Print…" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In…"
+          }
+        }
+      }
+    },
     "Problem" : {
       "localizations" : {
         "vi" : {
@@ -4687,6 +5137,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Các lớp bảo vệ của macOS"
+          }
+        }
+      }
+    },
+    "Quick Check" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiểm nhanh"
+          }
+        }
+      }
+    },
+    "Quick Check, 10 Minutes" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiểm nhanh 10 phút"
           }
         }
       }
@@ -4951,6 +5421,16 @@
         }
       }
     },
+    "Scratched or missing screws show that somebody has opened this Mac." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ốc trầy hoặc thiếu ốc cho thấy máy đã có người mở."
+          }
+        }
+      }
+    },
     "Screen" : {
       "localizations" : {
         "vi" : {
@@ -4977,6 +5457,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hồ sơ của Thời gian sử dụng"
+          }
+        }
+      }
+    },
+    "Screws at the bottom" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ốc ở đáy máy"
           }
         }
       }
@@ -5207,6 +5697,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Có những lỗi chỉ lộ ra khi máy nóng và bận: tính sai, tự tắt, quạt đứng yên."
+          }
+        }
+      }
+    },
+    "Some faults only show when a Mac is hot. The two minutes are enough to look at it from all sides." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Có lỗi chỉ lộ ra khi máy nóng. Hai phút là đủ để xem máy từ mọi phía."
           }
         }
       }
@@ -5451,12 +5951,32 @@
         }
       }
     },
+    "Start it again, choose a language and connect it to Wi-Fi. Without a network it can’t ask Apple." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bật lại máy, chọn ngôn ngữ và nối Wi-Fi. Không có mạng thì máy không hỏi Apple được."
+          }
+        }
+      }
+    },
     "Starts only a macOS that Apple has signed. Full Security is how every Mac leaves the factory." : {
       "localizations" : {
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chỉ khởi động macOS có chữ ký của Apple. Máy nào xuất xưởng cũng ở mức Bảo mật đầy đủ."
+          }
+        }
+      }
+    },
+    "Step by step, before you pay. You can skip any step: what was skipped is never called good." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Từng bước một, trước khi trả tiền. Bỏ qua bước nào cũng được: bước bỏ qua không bao giờ tính là tốt."
           }
         }
       }
@@ -5647,6 +6167,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chạy xong mới có kết luận. Trong lúc chờ, bạn cứ xem các trang khác."
+          }
+        }
+      }
+    },
+    "The app can’t give back its permission for the camera and the microphone. On a Mac that is not yours, switch it off in Privacy & Security." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App không tự trả lại quyền dùng camera và micro được. Nếu không phải máy của bạn, hãy tắt quyền đó trong Quyền riêng tư & Bảo mật."
           }
         }
       }
@@ -5931,12 +6461,32 @@
         }
       }
     },
+    "The layer against reflections can wear off in spots and at the edges. It can’t be repaired, only replaced with the screen." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lớp chống loá có thể bong từng đốm và ở mép. Lớp này không sửa được, chỉ có thay màn hình."
+          }
+        }
+      }
+    },
     "The left side is silent" : {
       "localizations" : {
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Loa bên trái bị câm"
+          }
+        }
+      }
+    },
+    "The lid stays where it is put." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nắp để đâu đứng yên ở đó."
           }
         }
       }
@@ -6187,6 +6737,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bộ xử lý tính sai."
+          }
+        }
+      }
+    },
+    "The Quick Check is paused" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiểm nhanh đang tạm dừng"
           }
         }
       }
@@ -6739,6 +7299,16 @@
         }
       }
     },
+    "This Mac Is Not Set Up Yet…" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máy chưa thiết lập…"
+          }
+        }
+      }
+    },
     "This Mac is still locked to someone" : {
       "localizations" : {
         "vi" : {
@@ -6879,6 +7449,16 @@
         }
       }
     },
+    "To the Summary" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tới phần tổng kết"
+          }
+        }
+      }
+    },
     "Tones are missing on the left" : {
       "localizations" : {
         "vi" : {
@@ -7009,6 +7589,26 @@
         }
       }
     },
+    "Try the hinge" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thử bản lề"
+          }
+        }
+      }
+    },
+    "Turn the sound up halfway, and close what is open on this Mac: at the end it has to work hard for two minutes." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chỉnh âm lượng khoảng một nửa và đóng những gì đang mở trên máy: ở bước cuối máy phải chạy nặng hai phút."
+          }
+        }
+      }
+    },
     "Typed twice or stayed down: %@" : {
       "localizations" : {
         "vi" : {
@@ -7125,6 +7725,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nhìn vạch trắng chạy ngang màn hình"
+          }
+        }
+      }
+    },
+    "Water and repairs" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nước và sửa chữa"
           }
         }
       }
@@ -7339,6 +7949,36 @@
         }
       }
     },
+    "What you answered so far is kept." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Những gì bạn đã trả lời vẫn được giữ."
+          }
+        }
+      }
+    },
+    "When the Mac still says Hello" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khi máy còn ở màn hình Hello"
+          }
+        }
+      }
+    },
+    "When you are done, erase it again: System Settings, General, Transfer or Reset, Erase All Content and Settings." : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xong thì xoá máy lại: Cài đặt hệ thống (System Settings), Cài đặt chung (General), Chuyển hoặc đặt lại (Transfer or Reset), Xoá tất cả nội dung và cài đặt (Erase All Content and Settings)."
+          }
+        }
+      }
+    },
     "Where it was read" : {
       "localizations" : {
         "vi" : {
@@ -7515,6 +8155,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Không tính hàng phím trên cùng, vì macOS có thể giữ các phím đó."
+          }
+        }
+      }
+    },
+    "Work for 2 Minutes" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chạy nặng 2 phút"
           }
         }
       }

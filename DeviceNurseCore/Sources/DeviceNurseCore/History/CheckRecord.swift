@@ -11,15 +11,18 @@ public struct CheckRecord: Sendable, Codable, Equatable, Identifiable {
     public let date: Date
     public let appVersion: String
     public let purpose: Purpose
+    /// Whether somebody went through the ten minutes for buyers, and not through every test there is.
+    public let isQuick: Bool
     public private(set) var lines: [Line]
 
     public var id: Date { date }
 
-    public init(date: Date, appVersion: String, purpose: Purpose, lines: [Line]) {
+    public init(date: Date, appVersion: String, purpose: Purpose, isQuick: Bool = false, lines: [Line]) {
         format = Self.newestFormat
         self.date = Date(timeIntervalSince1970: date.timeIntervalSince1970.rounded(.down))
         self.appVersion = appVersion
         self.purpose = purpose
+        self.isQuick = isQuick
         self.lines = lines
     }
 
@@ -32,6 +35,7 @@ public struct CheckRecord: Sendable, Codable, Equatable, Identifiable {
         date = try values.decode(Date.self, forKey: .date)
         appVersion = try values.decode(String.self, forKey: .appVersion)
         purpose = try values.decode(Purpose.self, forKey: .purpose)
+        isQuick = try values.decode(Bool.self, forKey: .isQuick)
         // A line this version does not know is left out, and the rest of the check stays readable.
         lines = try values.decode([Known].self, forKey: .lines).compactMap(\.line)
     }

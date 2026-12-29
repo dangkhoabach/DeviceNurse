@@ -25,7 +25,7 @@ struct OverviewView: View {
                     VStack(spacing: 14) { row(Array(tiles.prefix(2)), board); row(Array(tiles.dropFirst(2)), board) }
                 }
                 let open = board.toTry
-                if !open.isEmpty { ToTryCard(tests: open, title: words("\(open.count) checks need your eyes, ears and hands"), advice: words("They take about \(Wording.minutes(open)) minutes. You can skip any of them.")) }
+                if !open.isEmpty { ToTryCard(tests: open, title: words("\(open.count) checks need your eyes, ears and hands"), advice: words("They take about \(Wording.minutes(open)) minutes. You can skip any of them."), offersQuickCheck: true) }
             }
             .padding(.horizontal, 22).padding(.top, 12).padding(.bottom, 22)
         }
@@ -59,7 +59,7 @@ struct OverviewView: View {
     }
 }
 
-private struct Legend: View {
+struct Legend: View {
     let board: Board
 
     var body: some View {
@@ -82,6 +82,7 @@ struct ToTryCard: View {
     let tests: [CheckID]
     let title: String
     let advice: String
+    var offersQuickCheck = false
 
     var body: some View {
         HStack(spacing: 14) {
@@ -92,7 +93,18 @@ struct ToTryCard: View {
             }
             .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 12)
-            MainButton("Start") { HandsOn.shared.start(tests) }.controlSize(.large)
+            HStack(spacing: 10) {
+                if !offersQuickCheck {
+                    MainButton("Start") { HandsOn.shared.start(tests) }
+                } else if Preferences.shared.purpose == .buying {
+                    Button("All of Them") { HandsOn.shared.start(tests) }.sideButton()
+                    MainButton("Quick Check, 10 Minutes") { Navigation.shared.page = .quick }
+                } else {
+                    Button("Quick Check, 10 Minutes") { Navigation.shared.page = .quick }.sideButton()
+                    MainButton("All of Them") { HandsOn.shared.start(tests) }
+                }
+            }
+            .controlSize(.large)
         }
         .padding(.horizontal, 16).padding(.vertical, 13)
         .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Theme.strongLine, style: StrokeStyle(lineWidth: 1.5, dash: [5, 4])))
@@ -101,7 +113,7 @@ struct ToTryCard: View {
 }
 
 /// The locks come first and largest: they alone can make a Mac worthless.
-private struct LocksCard: View {
+struct LocksCard: View {
     let board: Board
     private let navigation = Navigation.shared
 
@@ -218,7 +230,7 @@ private struct Tile: View {
         case .connections:
             figure(.wifiStandard, beside: nil, fallback: .wifi)
             facts([.wifiSignal, .wifiRate, .bluetooth])
-        case .locks, .identity, .screen, .keyboard, .sound, .incidents, .load:
+        case .locks, .identity, .screen, .keyboard, .sound, .body, .incidents, .load:
             EmptyView()
         }
     }

@@ -68,7 +68,7 @@ extension CheckID {
         case .headphones: "Core Audio"
         case .camera: "AVCaptureSession"
         case .portList, .ports, .portsAnswered: "ioreg -c IOPort\nConnectionActive"
-        case .screenSpots, .screenEvenness, .keyboardBacklight, .partsAndService: nil
+        case .screenSpots, .screenEvenness, .keyboardBacklight, .partsAndService, .bodyCase, .bodyHinge, .bodyScrews, .bodyCoating, .bodyStory: nil
 
         case .wifi, .wifiSignal, .wifiNoise, .wifiRate, .wifiStandard: "CoreWLAN"
         case .bluetooth: "system_profiler SPBluetoothDataType\ncontroller_state"

@@ -17,6 +17,7 @@ enum Rehearsal {
         if let language = value("language").flatMap(AppLocale.init) { Preferences.shared.language = language }
         if let purpose = value("purpose").flatMap(Purpose.init) { Preferences.shared.purpose = purpose }
         switch value("page") {
+        case "quick": Navigation.shared.page = .quick
         case "settings": Navigation.shared.page = .settings
         case "report": Navigation.shared.page = .report(of: nil)
         case "history": Navigation.shared.page = .history
@@ -26,6 +27,7 @@ enum Rehearsal {
         if let tests = value("test") { HandsOn.shared.start(tests.split(separator: ",").compactMap { CheckID(rawValue: String($0)) }) }
         if let line = value("open").flatMap(CheckID.init) { Navigation.shared.open = [line] }
         if let load = value("load") { rehearse(load) }
+        if let step = value("step") { QuickCheck.shared.rehearse(step) }
         Navigation.shared.sheet = value("sheet").flatMap(Navigation.Sheet.init)
     }
 
@@ -115,6 +117,7 @@ enum Rehearsal {
             .screenSpots: .flag(false), .screenEvenness: .flag(true), .screenSmoothness: .flag(true), .screenMeasuredRate: .number(120), .screenBrightnessKeys: .unreadable(.skipped),
             .keys: .flag(true), .keysAnswered: .text("65/65"), .faultyKeys: .number(2), .keyboardBacklight: .flag(true), .trackpad: .flag(true), .trackpadArea: .number(98.3), .touchID: .unreadable(.notSetUp),
             .camera: .unreadable(.notAllowed), .ports: .flag(true), .portsAnswered: .text("USB-C 1, USB-C 2, USB-C 3, MagSafe 3"), .lidMovement: .flag(true), .lightChange: .flag(true),
+            .bodyCase: .flag(false), .bodyHinge: .flag(true), .bodyScrews: .flag(true),
         ]
         lines += CheckID.allCases.filter { $0.isHandsOn || tried[$0] != nil }.map { Line($0, tried[$0] ?? .unreadable(.notTried), source: tried[$0] == nil ? .machine : .person) }
         lines += battery.map { Line($0.0, kind == "desktop" ? .notApplicable : $0.1) }

@@ -5,6 +5,7 @@ import SwiftUI
 struct HandsOnView: View {
     let id: CheckID
     @Bindable private var walk = HandsOn.shared
+    private let quick = QuickCheck.shared
 
     var body: some View {
         // Takes the size the window gives. Text that asks for its full height here would stretch the whole window.
@@ -19,7 +20,8 @@ struct HandsOnView: View {
                     }
                     .fixedSize(horizontal: false, vertical: true)
                     Spacer(minLength: 0)
-                    Stopwatch(start: walk.started)
+                    // The Quick Check has one clock for all of it.
+                    if !quick.isOpen { Stopwatch(start: walk.started) }
                 }
                 field
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -49,7 +51,7 @@ struct HandsOnView: View {
         case .lidMovement: LidTest()
         case .lightChange: LightTest()
         case .partsAndService: PartsTest()
-        default: LookTest(id: id, symbol: "light.max")
+        default: LookTest(id: id, symbol: id.group == .body ? "eye" : "light.max")
         }
     }
 
@@ -58,7 +60,7 @@ struct HandsOnView: View {
 
     private var answers: some View {
         HStack(spacing: 10) {
-            Button("Stop") { walk.stop() }.sideButton().help(Text("Goes back. What you answered so far is kept."))
+            Button(quick.isOpen ? "Pause" : "Stop") { walk.stop() }.sideButton().help(Text("Goes back. What you answered so far is kept."))
             Spacer(minLength: 12)
             Button { walk.answer(.skipped) } label: { label("Skip", "S") }
                 .sideButton().keyboardShortcut(hasShortcuts ? KeyboardShortcut("s", modifiers: []) : nil)
@@ -82,7 +84,7 @@ struct HandsOnView: View {
 }
 
 /// How long this test has taken. Only this small text is drawn again every second.
-private struct Stopwatch: View {
+struct Stopwatch: View {
     let start: Date
 
     var body: some View {

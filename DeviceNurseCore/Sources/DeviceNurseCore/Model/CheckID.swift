@@ -120,6 +120,13 @@ public enum CheckID: String, Sendable, Codable, CaseIterable {
     case lightChange = "sensors.lightChange"
     case partsAndService = "sensors.partsAndService"
 
+    // What only somebody who holds the Mac can see, or ask
+    case bodyCase = "body.case"
+    case bodyHinge = "body.hinge"
+    case bodyScrews = "body.screws"
+    case bodyCoating = "body.coating"
+    case bodyStory = "body.story"
+
     // What macOS wrote down when something went wrong
     case panics = "incidents.panics"
     case restarts = "incidents.restarts"
@@ -172,7 +179,8 @@ public enum CheckID: String, Sendable, Codable, CaseIterable {
         case .screenSpots, .screenEvenness, .screenSmoothness, .screenBrightnessKeys,
              .keys, .keyboardBacklight, .trackpad, .touchID,
              .speakers, .microphone, .soundMeasurement, .headphones, .camera,
-             .ports, .lidMovement, .lightChange, .partsAndService: true
+             .ports, .lidMovement, .lightChange, .partsAndService,
+             .bodyCase, .bodyHinge, .bodyScrews, .bodyCoating, .bodyStory: true
         default: false
         }
     }

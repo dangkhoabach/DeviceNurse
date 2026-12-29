@@ -23,13 +23,16 @@ final class HandsOn {
     private var notes: [Line] = []
     /// Why this test can't be done here. Kept instead of "skipped".
     private var obstacle: Reading?
+    /// What comes after the last test, unless somebody stops before.
+    private var next: (() -> Void)?
 
     var current: CheckID? { queue.indices.contains(position) ? queue[position] : nil }
 
     init(keep: @escaping ([Line], CheckID) -> Void) { self.keep = keep }
 
-    func start(_ tests: [CheckID]) {
+    func start(_ tests: [CheckID], then next: (() -> Void)? = nil) {
         queue = tests
+        self.next = next
         move(to: 0)
     }
 
@@ -61,10 +64,13 @@ final class HandsOn {
 
     private func move(to position: Int) {
         self.position = position
-        if position >= queue.count { queue = [] }
         started = .now
         isReady = false
         notes = []
         obstacle = nil
+        if position >= queue.count {
+            queue = []
+            next?()
+        }
     }
 }
