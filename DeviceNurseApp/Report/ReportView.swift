@@ -50,9 +50,9 @@ struct ReportView: View {
                     Spacer(minLength: 0)
                     MainButton("Save PDF…") { made.map { save($0.pdf, $0.fileName, .pdf) } }.controlSize(.large)
                 }
-                ViewThatFits(in: .horizontal) {
-                    HStack(spacing: 10) { options; Spacer(minLength: 12); ways }
-                    VStack(alignment: .leading, spacing: 10) { HStack(spacing: 10) { options }; HStack(spacing: 10) { ways } }
+                OneOrTwoRows {
+                    HStack(spacing: 10) { options }
+                    HStack(spacing: 10) { ways }
                 }
             }
             .padding(.horizontal, 22).padding(.top, 12)
@@ -133,6 +133,27 @@ struct ReportView: View {
             do { try data.write(to: url, options: .atomic) } catch { NSAlert(error: error).beginSheetModal(for: window) }
         }
     }
+}
+
+/// Two groups at both ends of one row, or one below the other where that is too narrow. `ViewThatFits` would
+/// build and measure every button twice, which made the page slow to open.
+private struct OneOrTwoRows: Layout {
+    private static let gap: CGFloat = 12, spacing: CGFloat = 10
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let sizes = subviews.map { $0.sizeThatFits(.unspecified) }, widest = sizes.map(\.width).max() ?? 0
+        let row = Self.row(sizes), width = max(proposal.width ?? row, widest)
+        return CGSize(width: width, height: row <= width ? sizes.map(\.height).max() ?? 0 : sizes.map(\.height).reduce(0, +) + Self.spacing)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        guard let first = subviews.first, let last = subviews.last else { return }
+        let fits = Self.row(subviews.map { $0.sizeThatFits(.unspecified) }) <= bounds.width
+        first.place(at: CGPoint(x: bounds.minX, y: fits ? bounds.midY : bounds.minY), anchor: fits ? .leading : .topLeading, proposal: .unspecified)
+        last.place(at: CGPoint(x: fits ? bounds.maxX : bounds.minX, y: fits ? bounds.midY : bounds.maxY), anchor: fits ? .trailing : .bottomLeading, proposal: .unspecified)
+    }
+
+    private static func row(_ sizes: [CGSize]) -> CGFloat { sizes.map(\.width).reduce(gap, +) }
 }
 
 /// For the share menu of macOS, which gives it to the app that was chosen.

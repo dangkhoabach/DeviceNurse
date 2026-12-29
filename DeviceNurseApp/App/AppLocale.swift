@@ -23,9 +23,12 @@ enum AppLocale: String, CaseIterable, Identifiable {
 
     /// For text built as a `String`: `String(localized:)` alone reads the
     /// system's language and ignores `\.locale`.
-    @MainActor static var bundle: Bundle {
-        Bundle.main.path(forResource: selected.rawValue, ofType: "lproj").flatMap(Bundle.init(path:)) ?? .main
-    }
+    @MainActor static var bundle: Bundle { bundles[selected] ?? .main }
+
+    /// Looked up once: a page asks for a hundred texts.
+    private static let bundles = Dictionary(uniqueKeysWithValues: allCases.compactMap { language in
+        Bundle.main.path(forResource: language.rawValue, ofType: "lproj").flatMap(Bundle.init(path:)).map { (language, $0) }
+    })
 }
 
 /// Text for menus, alerts and AppKit, in the app's language.
