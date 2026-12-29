@@ -47,6 +47,8 @@ green= yellow= red= gray= bold= plain=
 style() { [ -t 1 ] && green=$'\e[32m' yellow=$'\e[33m' red=$'\e[31m' gray=$'\e[90m' bold=$'\e[1m' plain=$'\e[0m'; }
 
 problems=0 looks=0 goods=0 unknowns=0
+# Set when nobody can say yet whether the Mac is locked or managed: nothing else counts for more to a buyer.
+unsure=
 
 # row VERDICT NAME VALUE [NOTE]. A line without a verdict is only there to be known.
 row() {
@@ -148,9 +150,13 @@ locks() {
   value=$(value "$profile" ":$hardware:_items:0:activation_lock_status")
   case $value in activation_lock_enabled) value=yes ;; activation_lock_disabled) value=no ;; *) value= ;; esac
   if [ -z "$value" ] && [ -n "$chipless" ]; then absent "$(t 'Activation Lock' 'Khoá kích hoạt')"
-  else flag "$value" "$(t 'Activation Lock' 'Khoá kích hoạt')" problem "$on" good "$off"; fi
+  else
+    [ -n "$value" ] || unsure=yes
+    flag "$value" "$(t 'Activation Lock' 'Khoá kích hoạt')" problem "$on" good "$off"
+  fi
 
-  flag "$(enrolled 'MDM enrollment:')" "$(t 'Managed by an organization' 'Bị một tổ chức quản lý')" problem "$yes" good "$no"
+  value=$(enrolled 'MDM enrollment:'); [ -n "$value" ] || unsure=yes
+  flag "$value" "$(t 'Managed by an organization' 'Bị một tổ chức quản lý')" problem "$yes" good "$no"
   value=$(enrolled 'Enrolled via DEP:')
   if [ "$value" = no ]; then
     row '' "$(t 'Assigned to an organization at Apple' 'Đăng ký cho một tổ chức tại Apple')" "$(t 'No sign' 'Chưa thấy')" "$(t 'that is not proof' 'chưa phải là bằng chứng')"
@@ -254,7 +260,8 @@ drive() {
 }
 
 # How often this Mac stopped completely, and how often it restarted without a reason: the two numbers in one line.
-# macOS also notes the restart that follows a panic. That is one incident, not two.
+# macOS also notes the restart that follows a panic. That is one incident, not two. But a panic explains no more than
+# the one restart next to it: after another one, the report of that panic may be gone.
 count_incidents() {
   local file files=()
   for file in "$logs"/*.* "$logs"/Retired/*.*; do
@@ -291,11 +298,15 @@ count_incidents() {
     END {
       first = now - days * 86400
       for (i = 1; i <= p; i++) if (panics[i] >= first) stopped++
-      for (j = 1; j <= r; j++) {
-        alone = restarts[j] >= first
-        for (i = 1; i <= p; i++) { gap = restarts[j] - panics[i]; if (gap < 300 && gap > -300) alone = 0 }
-        restarted += alone
-      }
+      do {
+        nearest = 300
+        for (i = 1; i <= p; i++) for (j = 1; j <= r; j++) if (!(i in explains) && !(j in echo)) {
+          gap = restarts[j] - panics[i]; if (gap < 0) gap = -gap
+          if (gap < nearest) { nearest = gap; panic = i; restart = j }
+        }
+        if (nearest < 300) { explains[panic]; echo[restart] }
+      } while (nearest < 300)
+      for (j = 1; j <= r; j++) if (!(j in echo) && restarts[j] >= first) restarted++
       print stopped + 0, restarted + 0
     }' /dev/null "${files[@]}"
 }
@@ -321,7 +332,7 @@ result() {
   if [ "$virtual" = 1 ]; then text=$(t 'This is not a real Mac' 'Đây không phải máy Mac thật')
   elif [ $problems -eq 1 ]; then text=$(t 'One problem to solve before you pay' 'Có một vấn đề phải xử lý trước khi trả tiền')
   elif [ $problems -gt 1 ]; then text=$(t "$problems problems to solve before you pay" "Có $problems vấn đề phải xử lý trước khi trả tiền")
-  elif [ -n "$recovery" ]; then text=$(t 'Who holds this Mac is still unknown' 'Chưa biết máy này còn thuộc về ai')
+  elif [ -n "$unsure" ]; then text=$(t 'Still unknown: whether this Mac is locked, or belongs to somebody else' 'Chưa biết máy có bị khoá hay còn thuộc về ai khác không')
   elif [ $looks -eq 1 ]; then text=$(t 'No problem found, one thing is worth a look' 'Không thấy vấn đề, có một điểm nên xem')
   elif [ $looks -gt 1 ]; then text=$(t "No problem found, $looks things are worth a look" "Không thấy vấn đề, có $looks điểm nên xem")
   else text=$(t 'Everything that was read is good' 'Mọi thứ đọc được đều tốt'); fi

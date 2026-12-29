@@ -131,6 +131,14 @@ import Testing
         #expect(Wording.headline(board("used", .owning), isReading: false) == "No problem found, 3 things are worth a look")
         #expect(Wording.headline(board("good", .buying), isReading: false) == "Everything that was read is good")
         #expect(Wording.headline(board("good", .buying, [.virtualMachine: .flag(true)]), isReading: false) == "This is not a real Mac")
+        // A buyer has to know first that the lock was not read, whatever else there is. A real problem still comes before it.
+        let unread = [CheckID.activationLock: Reading.unreadable(.missing)], unknown = "Still unknown: whether this Mac is locked, or belongs to somebody else"
+        #expect(Wording.headline(board("good", .buying, unread), isReading: false) == unknown)
+        #expect(Wording.headline(board("good", .buying, unread.merging([.findMy: .flag(true)]) { $1 }), isReading: false) == unknown)
+        #expect(Wording.headline(board("good", .buying, [.mdmEnrollment: .unreadable(.missing)]), isReading: false) == unknown)
+        #expect(Wording.headline(board("good", .buying, unread.merging([.driveSMART: .flag(false)]) { $1 }), isReading: false) == "One problem to solve before you pay")
+        #expect(Wording.headline(board("good", .buying, [.activationLock: .notApplicable]), isReading: false) == "Everything that was read is good")
+        #expect(Wording.headline(board("good", .owning, unread), isReading: false) == "Everything that was read is good")
         // While it still reads, only a problem with the locks is worth saying.
         #expect(Wording.headline(board("good", .buying), isReading: true) == "Reading this Mac…")
         #expect(Wording.headline(board("used", .buying), isReading: true) == "One problem to solve before you pay")
@@ -147,6 +155,7 @@ import Testing
         #expect(title(.buying, [.automatedEnrollment: .flag(true)]) == "This Mac belongs to an organization")
         #expect(title(.buying, [.blockedAppleServers: .number(1)]) == "This Mac is kept from asking who it belongs to")
         #expect(title(.buying, [.activationLock: .unreadable(.missing)]) == "Not all of the locks could be read")
+        #expect(title(.buying, [.activationLock: .unreadable(.missing), .findMy: .flag(true)]) == "Not all of the locks could be read")
         #expect(title(.owning, [.activationLock: .flag(true)]) == "Protected, and managed by nobody else")
         #expect(title(.owning, [.mdmEnrollment: .flag(true)]) == "An organization manages this Mac")
 

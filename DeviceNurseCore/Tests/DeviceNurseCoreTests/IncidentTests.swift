@@ -127,6 +127,17 @@ struct IncidentTests {
         #expect(IncidentLog([Self.made(.crash, 1, "A"), Self.made(.crash, 1, "A")], start: nil).incidents.count == 2)
     }
 
+    /// The Mac went down twice within a minute, and one of the two reports is gone.
+    @Test func aPanicExplainsOnlyTheRestartNextToIt() {
+        func after(_ seconds: Double, _ kind: Incident.Kind) -> Incident { Incident(kind: kind, date: Self.now + seconds, app: nil, file: URL(filePath: "/\(kind)\(seconds)")) }
+        let first = after(0, .panic), firstEcho = after(2, .restart), second = after(64, .panic), secondEcho = after(66, .restart)
+        #expect(IncidentLog([firstEcho, secondEcho, second], start: nil).incidents == [second, firstEcho])
+        #expect(IncidentLog([secondEcho, firstEcho, first], start: nil).incidents == [secondEcho, first])
+        #expect(IncidentLog([secondEcho, firstEcho, second, first], start: nil).incidents == [second, first])
+        #expect(IncidentLog([second, first, secondEcho], start: nil).incidents == [second, first])
+        #expect(IncidentLog([first, after(299, .restart)], start: nil).incidents.count == 1 && IncidentLog([first, after(300, .restart)], start: nil).incidents.count == 2)
+    }
+
     @Test func onlyTheLastThirtyDaysCount() {
         let log = IncidentLog([Self.made(.panic, 29), Self.made(.panic, 31), Self.made(.crash, 1, "A"), Self.made(.hang, 1, "A")], start: Self.now - 40.5 * 86_400)
         #expect(log.lines(at: Self.now).map(\.reading) == [.number(1), .number(0), .number(1), .number(1), .number(40)])

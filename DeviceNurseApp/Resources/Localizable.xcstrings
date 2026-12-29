@@ -6041,6 +6041,16 @@
         }
       }
     },
+    "Still unknown: whether this Mac is locked, or belongs to somebody else" : {
+      "localizations" : {
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chưa biết máy có bị khoá hay còn thuộc về ai khác không"
+          }
+        }
+      }
+    },
     "Stop" : {
       "localizations" : {
         "vi" : {

@@ -17,10 +17,16 @@ extension Wording {
         case (.buying, 2..., _): words("\(problems) problems to solve before you pay")
         case (.owning, 1, _): words("One problem to look into")
         case (.owning, 2..., _): words("\(problems) problems to look into")
+        case (.buying, _, _) where isUnsure(board): words("Still unknown: whether this Mac is locked, or belongs to somebody else")
         case (_, _, 1): words("No problem found, one thing is worth a look")
         case (_, _, 2...): words("No problem found, \(looks) things are worth a look")
         default: words("Everything that was read is good")
         }
+    }
+
+    /// Nobody can say yet whether the Mac is locked or managed. Nothing else counts for more to a buyer.
+    private static func isUnsure(_ board: Board) -> Bool {
+        [CheckID.activationLock, .mdmEnrollment].contains { board.judgement($0)?.verdict == .untested }
     }
 
     static func headline(_ group: CheckGroup, _ board: Board) -> Headline {
@@ -58,11 +64,11 @@ extension Wording {
                             advice: words("On a Mac from work or school that is normal. If you bought it for yourself, ask where it came from."))
         }
         switch board.verdict(.locks) {
-        case .worthALook:
+        case .worthALook where !(isBuying && isUnsure(board)):
             let names = (board.groups[.locks] ?? []).filter { board.judgement($0.id)?.verdict == .worthALook }.map { name($0.id) }.joined(separator: ", ")
             return isBuying ? Headline(title: words("No lock, but there are questions"), advice: words("Ask the seller about: \(names)."))
                 : Headline(title: words("Something here is worth a look"), advice: words("Look at: \(names)."))
-        case .untested:
+        case .worthALook, .untested:
             return Headline(title: words("Not all of the locks could be read"), advice: words("Read again. A line that stays empty is neither a good sign nor a bad one."))
         default: break
         }

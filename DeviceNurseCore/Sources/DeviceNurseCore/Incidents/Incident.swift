@@ -94,12 +94,17 @@ public struct IncidentLog: Sendable, Equatable {
     public let failure: ReadFailure?
 
     public init(_ found: [Incident], start: Date?, failure: ReadFailure? = nil) {
-        // The Mac also notes the restart that follows a panic. That is one incident, not two.
-        let panics = found.filter { $0.kind == .panic }.map(\.date)
-        incidents = found.filter { incident in
-            incident.kind != .restart || !panics.contains { abs(incident.date.timeIntervalSince($0)) < 300 }
+        // The Mac also notes the restart that follows a panic. That is one incident, not two. But a panic explains
+        // no more than the one restart next to it: after another one, the report of that panic may be gone.
+        let restarts = found.filter { $0.kind == .restart }
+        var pairs = found.filter { $0.kind == .panic }.flatMap { panic in restarts.map { (panic: panic.id, restart: $0.id, gap: abs($0.date.timeIntervalSince(panic.date))) } }
+            .filter { $0.gap < 300 }.sorted { $0.gap < $1.gap }
+        var echoes: Set<URL> = []
+        while let next = pairs.first {
+            echoes.insert(next.restart)
+            pairs.removeAll { $0.panic == next.panic || $0.restart == next.restart }
         }
-        .sorted { $0.date > $1.date }
+        incidents = found.filter { !echoes.contains($0.id) }.sorted { $0.date > $1.date }
         self.start = start
         self.failure = failure
     }

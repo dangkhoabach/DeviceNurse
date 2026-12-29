@@ -122,11 +122,30 @@ import Testing
     @Test func aPanicWhoseReportIsGoneStillCounts() throws {
         var stage = Stage(), readings = Self.free
         readings[.panics] = .number(1)
-        let name = "panic-full-\(Date.now.addingTimeInterval(-86_400 * 2).formatted(Date.VerbatimFormatStyle(format: "\(year: .defaultDigits)-\(month: .twoDigits)-\(day: .twoDigits)-\(hour: .twoDigits(clock: .twentyFourHour, hourCycle: .zeroBased))\(minute: .twoDigits)\(second: .twoDigits)", timeZone: .current, calendar: Calendar(identifier: .gregorian)))).0002.panic"
+        let name = Self.panicFile(-86_400 * 2)
         stage.lastPanic = name
         try compare(try script(stage), readings)
         stage.reports = [("Retired/" + name, "210", -86_400 * 2)]
         try compare(try script(stage), readings)
+    }
+
+    /// The Mac went down twice within a minute, and only the note about the second time is left.
+    @Test func aPanicExplainsOnlyTheRestartNextToIt() throws {
+        var stage = Stage(), readings = Self.free
+        let day = -86_400.0
+        stage.lastPanic = Self.panicFile(day)
+        stage.reports = [("ResetCounter-A.diag", "115", day - 62), ("ResetCounter-B.diag", "115", day + 2)]
+        (readings[.panics], readings[.restarts]) = (.number(1), .number(1))
+        try compare(try script(stage), readings)
+        // With both reports it is two panics, and nothing else.
+        stage.reports! += [("Kernel_A.panic", "210", day - 64)]
+        (readings[.panics], readings[.restarts]) = (.number(2), .number(0))
+        try compare(try script(stage), readings)
+    }
+
+    /// The name macOS gives the report of a panic so many seconds from now.
+    private static func panicFile(_ ago: Double) -> String {
+        "panic-full-\(Date.now.addingTimeInterval(ago).formatted(Date.VerbatimFormatStyle(format: "\(year: .defaultDigits)-\(month: .twoDigits)-\(day: .twoDigits)-\(hour: .twoDigits(clock: .twentyFourHour, hourCycle: .zeroBased))\(minute: .twoDigits)\(second: .twoDigits)", timeZone: .current, calendar: Calendar(identifier: .gregorian)))).0002.panic"
     }
 
     /// A tool that never answers, one that says something new, files that are not there: none of it is good, and none of it is zero.
@@ -135,7 +154,24 @@ import Testing
         (stage.lock, stage.enrollment, stage.integrity, stage.volume, stage.startup) = (nil, "Something new\n", "unknown", "", nil)
         (stage.vault, stage.condition, stage.smart, stage.battery, stage.isLaptop) = (nil, "Odd", "Not Supported", [:], true)
         (stage.traces, stage.hosts, stage.profiles, stage.findMy, stage.reports) = (nil, nil, nil, nil, nil)
-        try compare(try script(stage), Dictionary(uniqueKeysWithValues: Self.lines.map { ($0, .unreadable(.missing)) }), sameAnswer: false)
+        try compare(try script(stage), Dictionary(uniqueKeysWithValues: Self.lines.map { ($0, .unreadable(.missing)) }))
+    }
+
+    /// Whoever reads only the last sentence must not take an unread lock for an open one.
+    @Test func anUnreadLockIsNotGood() throws {
+        var stage = Stage(), readings = Self.free
+        stage.lock = nil
+        readings[.activationLock] = .unreadable(.missing)
+        let script = try script(stage)
+        try compare(script, readings)
+        #expect(try run(script, "--lang", "en").contains("\nStill unknown: whether this Mac is locked, or belongs to somebody else\n"))
+
+        // Nor does something else that is worth a look hide it.
+        stage = Stage()
+        (stage.enrollment, stage.findMy) = ("Something new\n", true)
+        readings = Self.free
+        (readings[.mdmEnrollment], readings[.automatedEnrollment], readings[.findMy]) = (.unreadable(.missing), .unreadable(.missing), .flag(true))
+        try compare(try self.script(stage), readings)
     }
 
     /// No lock chip, no battery, and the numbers of a laptop with Intel where they are kept there.
@@ -155,7 +191,7 @@ import Testing
         var stage = Stage()
         stage.isRecovery = true
         let output = try run(try script(stage), "--lang", "en")
-        #expect(output.contains("Who holds this Mac is still unknown") && output.contains("Set it up with a network"))
+        #expect(output.contains("\nStill unknown: whether this Mac is locked, or belongs to somebody else\n") && output.contains("Set it up with a network"))
         for name in ["Activation Lock", "Managed by an organization", "Traces of an organization", "Apple servers blocked on this Mac", "Find My", "Secure startup", "Profiles installed by hand", "Kernel panics"] {
             #expect(output.contains("  ? \(name) "), "\(name): \(output)")
         }
