@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>AppReleaseDate</key>
-	<string>2026-12-29</string>
+	<string>2026-12-30</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleExecutable</key>
@@ -28,6 +28,8 @@
 	<string>To play back what the microphone hears and to measure the speakers. No recording is kept or sent.</string>
 	<key>SUFeedURL</key>
 	<string>https://updates.dangkhoabach.vn/devicenurse/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>NF9s5rR312eCx9x8BUOIYBfrQ9jFLk4+9LOC9zk+MrM=</string>
 	<key>SUScheduledCheckInterval</key>
 	<integer>86400</integer>
 </dict>
