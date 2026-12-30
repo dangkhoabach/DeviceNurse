@@ -19,7 +19,6 @@ TRIAL=0
 SCHEME="DeviceNurseApp"
 PROJECT="DeviceNurse.xcodeproj"
 APP_NAME="DeviceNurse"
-HELP_FOLDER="If the App Does Not Open"
 INFO_PLIST="DeviceNurseApp/Info.plist"
 # The team every release is signed by; a different one would cost every user
 # their permissions.
@@ -202,24 +201,18 @@ for ARCH in arm64 x86_64; do
   thin_app "$ARCH"
 
   echo "==> Creating DMG ($CHIP)"
-  # The script goes along for a Mac on which nobody can allow the app.
-  STAGE="$BUILD_DIR/dmg-$ARCH"
-  mkdir -p "$STAGE/$HELP_FOLDER"
-  cp -R "$THIN_PATH" "$STAGE/"
-  cp scripts/devicenurse.sh "scripts/Check This Mac.command" "scripts/READ ME.txt" "$STAGE/$HELP_FOLDER/"
   DMG_PATH="$OUT_DIR/DeviceNurse-$VERSION-$CHIP.dmg"
   rm -f "$DMG_PATH"
   create-dmg \
     --volname "$APP_NAME" \
     --window-pos 200 120 \
-    --window-size 660 480 \
+    --window-size 660 400 \
     --icon-size 100 \
-    --icon "$APP_NAME.app" 160 140 \
+    --icon "$APP_NAME.app" 160 185 \
     --hide-extension "$APP_NAME.app" \
-    --app-drop-link 500 140 \
-    --icon "$HELP_FOLDER" 330 310 \
+    --app-drop-link 460 185 \
     "$DMG_PATH" \
-    "$STAGE"
+    "$THIN_PATH"
 
   echo "==> Signing update with Sparkle ($CHIP)"
   # -p prints only the raw EdDSA signature — exactly what the admin panel's

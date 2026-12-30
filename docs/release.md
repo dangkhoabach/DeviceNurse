@@ -44,8 +44,8 @@ chip (`ditto --arch`) → a DMG and a Sparkle signature for each. Output lands i
 `release-output/<version>/` (gitignored): a `.dmg` and `.sig` per chip, `devicenurse.sh`, the symbols, and
 the universal `.app` for `scripts/install-local.sh`.
 
-Each DMG also holds the folder *If the App Does Not Open*, with the script for the Terminal and a note
-in both languages.
+A DMG holds the app and nothing else. The script for the Terminal goes to the GitHub release as a file of
+its own.
 
 The version must be `MAJOR.MINOR.PATCH` and not lower than the current one, since Sparkle never
 offers a lower one. If anything fails after the version was written, `Info.plist` is restored.

@@ -86,15 +86,15 @@ macOS puts on what a browser has downloaded; it stays on the app when you copy i
 
 | Way | Password of an administrator |
 |---|---|
-| The script `devicenurse.sh`, started from the Terminal, from a USB disk or from the downloaded disk image | Not needed |
+| The script `devicenurse.sh`, started from the Terminal, also from a USB disk | Not needed |
 | The script, pasted as one line | Not needed |
-| The app or `Check This Mac.command` on a USB disk, without the mark | Not needed |
+| The app on a USB disk, without the mark | Not needed |
 | The app from a downloaded disk image, or copied from there to a USB disk | Needed |
 
 **The script** is the way that always worked. Open Terminal, type `bash` and a space, drag `devicenurse.sh`
-into the window and press Return. It is in the folder *If the App Does Not Open* of the disk image and on
-the [Releases](https://github.com/dangkhoabach/DeviceNurse/releases) page. On a standard account macOS may ask
-whether Terminal may read the USB disk.
+into the window and press Return. It is a file of its own on the
+[Releases](https://github.com/dangkhoabach/DeviceNurse/releases) page: put it on a USB disk before you go. On a
+standard account macOS may ask whether Terminal may read the disk.
 
 <details>
 <summary><strong>With a network and no USB disk: one line</strong></summary>
@@ -112,19 +112,20 @@ This runs whatever is at that address without your having seen it. If you would 
 <summary><strong>A USB disk from which the app opens at once</strong></summary>
 
 Prepare it at home, on your own Mac. A file fetched with `curl` doesn't get the mark, so macOS doesn't stop
-the app on the other Mac. It also means that macOS no longer asks you about it: compare the checksum with
-the one on the Releases page first.
+the app on the other Mac. It also means that macOS no longer asks you about it: compare the checksums with
+the ones on the Releases page first.
 
 ```bash
 cd /Volumes/USB        # the name of your disk
-curl -fLO https://github.com/dangkhoabach/DeviceNurse/releases/download/v1.0.0/DeviceNurse-1.0.0-AppleSilicon.dmg
-shasum -a 256 DeviceNurse-1.0.0-AppleSilicon.dmg
+curl -fLO https://github.com/dangkhoabach/DeviceNurse/releases/download/v1.0.1/DeviceNurse-1.0.1-AppleSilicon.dmg
+curl -fLO https://github.com/dangkhoabach/DeviceNurse/releases/download/v1.0.1/devicenurse.sh
+shasum -a 256 DeviceNurse-1.0.1-AppleSilicon.dmg devicenurse.sh
 ```
 
-Open the disk image and copy DeviceNurse and the folder *If the App Does Not Open* to the disk. For Intel
-Macs take the file that ends in `Intel` as well, and keep the two apps in folders of their own.
+Open the disk image and copy DeviceNurse to the disk, next to the script. For Intel Macs take the file that ends
+in `Intel` as well, and keep the two apps in folders of their own.
 
-Do this only with a disk of your own and a file whose checksum is right. Never switch off Gatekeeper, on
+Do this only with a disk of your own and files whose checksums are right. Never switch off Gatekeeper, on
 anybody's Mac.
 
 </details>
